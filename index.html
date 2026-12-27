@@ -50,6 +50,80 @@ const towerTop=new THREE.Mesh(new THREE.BoxGeometry(13,25,13),material(0x8797a4)
 const towerSpire=new THREE.Mesh(new THREE.CylinderGeometry(.25,1.1,24,8),material(0x9aabb5));towerSpire.position.set(landmarkX,130,landmarkZ);scene.add(towerSpire);
 blocks.push({x:landmarkX,z:landmarkZ,h:142,w:30,d:30,top:141.5,mesh:towerBase});
 
+
+// BROOKLYN EXPANSION — East River, Brooklyn Bridge, and brownstone blocks.
+scene.fog=new THREE.Fog(0x9abbd1,150,620);camera.far=1000;camera.updateProjectionMatrix();
+const riverMat=material(0x24566c,.24,.28);
+const eastRiver=new THREE.Mesh(new THREE.PlaneGeometry(100,860),riverMat);
+eastRiver.rotation.x=-Math.PI/2;eastRiver.position.set(330,-.34,0);scene.add(eastRiver);
+// Waterfront edges and piers.
+const pierMat=material(0x746b5d,.82,.04);
+for(const z of [-150,-75,75,150]){
+ const pier=new THREE.Mesh(new THREE.BoxGeometry(30,.7,12),pierMat);pier.position.set(292,-.05,z);scene.add(pier);
+}
+// Brooklyn Bridge deck, stone towers, suspension cables and vertical hangers.
+const bridgeStone=material(0x9b9484,.78,.08),bridgeSteel=material(0x354a58,.38,.62);
+const bridgeDeck=new THREE.Mesh(new THREE.BoxGeometry(142,1.1,15),bridgeStone);bridgeDeck.position.set(330,13.5,0);bridgeDeck.castShadow=true;bridgeDeck.receiveShadow=true;scene.add(bridgeDeck);
+const bridgeRoad=new THREE.Mesh(new THREE.BoxGeometry(140,.12,8),roadMat);bridgeRoad.position.set(330,14.1,0);scene.add(bridgeRoad);
+for(const z of [-5.7,5.7]){const rail=new THREE.Mesh(new THREE.BoxGeometry(140,1.1,.35),bridgeSteel);rail.position.set(330,15,z);scene.add(rail)}
+for(const x of [300,360]){
+ for(const z of [-5.4,5.4]){
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(2.6,31,2.6),bridgeStone);leg.position.set(x,28,z);leg.castShadow=true;scene.add(leg);
+ }
+ const cross=new THREE.Mesh(new THREE.BoxGeometry(3,2.5,13),bridgeStone);cross.position.set(x,42,0);scene.add(cross);
+ const arch=new THREE.Mesh(new THREE.BoxGeometry(3,8,2),bridgeStone);arch.position.set(x,47,0);scene.add(arch);
+}
+function bridgeCable(points){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],p[1],p[2])));const cable=new THREE.Mesh(new THREE.TubeGeometry(curve,90,.22,6,false),bridgeSteel);scene.add(cable)}
+for(const z of [-5.4,5.4]){
+ bridgeCable([[270,16,z],[285,24,z],[300,47,z],[330,34,z],[360,47,z],[375,24,z],[390,16,z]]);
+ for(let x=278;x<=382;x+=5){const sag=33+14*Math.pow(Math.abs(x-330)/60,2);const hanger=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,Math.max(1,sag-15),5),bridgeSteel);hanger.position.set(x,(sag+15)/2,z);scene.add(hanger)}
+}
+// Brooklyn's narrower street grid and sidewalks.
+const bkRoad=material(0x343b40,.96,0),bkWalk=material(0x85827b,.9,0);
+for(let x=390;x<=510;x+=60){
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(13,620),bkRoad);road.rotation.x=-Math.PI/2;road.position.set(x,-.39,0);scene.add(road);
+ const sidewalk=new THREE.Mesh(new THREE.PlaneGeometry(5,620),bkWalk);sidewalk.rotation.x=-Math.PI/2;sidewalk.position.set(x-9,-.35,0);scene.add(sidewalk);
+}
+for(let z=-240;z<=240;z+=60){
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(260,13),bkRoad);road.rotation.x=-Math.PI/2;road.position.set(450,-.38,z);scene.add(road);
+ const sidewalk=new THREE.Mesh(new THREE.PlaneGeometry(260,5),bkWalk);sidewalk.rotation.x=-Math.PI/2;sidewalk.position.set(450,-.34,z+9);scene.add(sidewalk);
+}
+// Instanced four-storey brownstone rowhouses: narrow façades, brick variety, windows and stoops.
+const brownstoneColors=[0x75483d,0x8c5547,0x66504a,0x9a6653,0x6d4140,0x98735f];
+const bkHouseGeo=new THREE.BoxGeometry(1,1,1);
+const bkHouses=new THREE.InstancedMesh(bkHouseGeo,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.88}),100);
+const bkWindows=new THREE.InstancedMesh(new THREE.BoxGeometry(.13,1.65,1.15),material(0x9fc8d8,.18,.42),700);
+const bkDoors=new THREE.InstancedMesh(new THREE.BoxGeometry(.18,2.8,1.35),material(0x263c4b,.5,.12),100);
+const bkStoops=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,.55,2.5),pierMat,100);
+const bkDummy=new THREE.Object3D();let bkCount=0,bkWinCount=0,bkDoorCount=0,bkStoopCount=0;
+for(let bx=390;bx<=510;bx+=60)for(let bz=-240;bz<=240;bz+=60){
+ for(let n=0;n<3;n++){
+  const z=bz+(n-1)*10,depth=23+rand()*3,height=14+rand()*3,width=8.2;
+  const houseX=bx-9.5;
+  bkDummy.position.set(houseX,height/2-.5,z);bkDummy.scale.set(depth,height,width);bkDummy.updateMatrix();
+  bkHouses.setMatrixAt(bkCount,bkDummy.matrix);bkHouses.setColorAt(bkCount,new THREE.Color(brownstoneColors[Math.floor(rand()*brownstoneColors.length)]));bkCount++;
+  blocks.push({x:houseX,z,h:height,w:depth,d:width,top:height-.5,mesh:{material:{color:{setHex:()=>{}}}}});
+  // Front elevation faces the river / Manhattan (negative X).
+  for(let floorNo=0;floorNo<4;floorNo++)for(const dz of [-2.35,2.35]){
+   bkDummy.position.set(houseX-depth/2-.1,3.1+floorNo*3.05,z+dz);bkDummy.scale.set(1,1,1);bkDummy.updateMatrix();
+   if(bkWinCount<700)bkWindows.setMatrixAt(bkWinCount++,bkDummy.matrix);
+  }
+  bkDummy.position.set(houseX-depth/2-.18,1.65,z);bkDummy.scale.set(1,1,1);bkDummy.updateMatrix();bkDoors.setMatrixAt(bkDoorCount++,bkDummy.matrix);
+  bkDummy.position.set(houseX-depth/2-1.2,.15,z);bkDummy.scale.set(1,1,1);bkDummy.updateMatrix();bkStoops.setMatrixAt(bkStoopCount++,bkDummy.matrix);
+ }
+}
+bkHouses.count=bkCount;bkWindows.count=bkWinCount;bkDoors.count=bkDoorCount;bkStoops.count=bkStoopCount;
+scene.add(bkHouses,bkWindows,bkDoors,bkStoops);
+for(const mesh of [bkHouses,bkWindows,bkDoors,bkStoops])mesh.instanceMatrix.needsUpdate=true;
+// Street trees and parked cars along the Brooklyn residential blocks.
+const bkTreeTrunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.28,.38,3,6),material(0x59432f),36);
+const bkTreeCrowns=new THREE.InstancedMesh(new THREE.SphereGeometry(2.1,7,6),material(0x39734c),36);
+for(let i=0;i<36;i++){const tx=378+(i%6)*25,tz=-205+Math.floor(i/6)*68;bkDummy.position.set(tx,1,tz);bkDummy.scale.set(1,1,1);bkDummy.updateMatrix();bkTreeTrunks.setMatrixAt(i,bkDummy.matrix);bkDummy.position.set(tx,4,tz);bkDummy.scale.set(1,1,1);bkDummy.updateMatrix();bkTreeCrowns.setMatrixAt(i,bkDummy.matrix)}
+scene.add(bkTreeTrunks,bkTreeCrowns);
+// Brooklyn waterfront park / promenade.
+const bkPark=new THREE.Mesh(new THREE.PlaneGeometry(42,230),material(0x41664d,.94,0));bkPark.rotation.x=-Math.PI/2;bkPark.position.set(400,-.28,0);scene.add(bkPark);
+const bkPromenade=new THREE.Mesh(new THREE.BoxGeometry(8,.35,240),material(0xb7aa91,.82,.04));bkPromenade.position.set(382,-.12,0);scene.add(bkPromenade);
+
 const hero=new THREE.Group();scene.add(hero);const red=material(0xb5162b,.46,.12),blue=material(0x173e79,.52,.08),white=material(0xffffff,.3,.08);let torso=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.95,5,10),red);torso.position.y=1.55;hero.add(torso);const legs=[],arms=[];let head=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),red);head.position.y=2.45;hero.add(head);for(let s of [-1,1]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),white);eye.scale.set(.7,1.3,.35);eye.position.set(s*.16,2.5,.32);hero.add(eye);let arm=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.7,4,8),red);arm.position.set(s*.58,1.6,0);arm.rotation.z=s*.2;hero.add(arm);arms.push(arm);let hip=new THREE.Group();hip.position.set(s*.22,1.02,0);hero.add(hip);let leg=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.8,4,8),blue);leg.position.y=-.43;hip.add(leg);legs.push(hip)}
 let pos=new THREE.Vector3(0,-.5,18),vel=new THREE.Vector3(),yaw=0,anchor=null,rope=null,zipTarget=null,zipLine=null,web=false,boost=false,climbing=false,climbTouch=false,onGround=false,missionDone=false,webTether=null,personLine=null;const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')web=true;if(e.code==='KeyE')climbing=true;if(e.code==='KeyF')webStrike();if(e.code==='KeyG')togglePeopleWeb()});addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')web=false;if(e.code==='KeyE')climbing=false});
 const wb=document.getElementById('web'),bb=document.getElementById('boost'),cb=document.getElementById('climb'),hb=document.getElementById('hit'),pb=document.getElementById('people');wb.onpointerdown=()=>web=true;wb.onpointerup=wb.onpointercancel=()=>web=false;bb.onpointerdown=()=>boost=true;bb.onpointerup=bb.onpointercancel=()=>boost=false;cb.onpointerdown=()=>climbTouch=true;cb.onpointerup=cb.onpointercancel=()=>climbTouch=false;hb.onclick=webStrike;pb.onclick=togglePeopleWeb;
