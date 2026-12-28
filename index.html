@@ -300,11 +300,30 @@ const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1200);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xcdeaff,0x334354,1.8));
 const sun=new THREE.DirectionalLight(0xffedcf,3.1);sun.position.set(-100,150,90);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-150;sun.shadow.camera.right=150;sun.shadow.camera.top=150;sun.shadow.camera.bottom=-150;scene.add(sun);
+
 const mat=(color,rough=.65,metal=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,...extra});
+// Procedural PBR surface maps: tileable micro-detail for concrete, asphalt and masonry.
+function surfaceMaps(kind,repeatX=4,repeatY=4){
+ const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ let base=kind==='asphalt'?105:kind==='brick'?158:kind==='concrete'?174:130;
+ g.fillStyle='rgb('+base+','+base+','+base+')';g.fillRect(0,0,256,256);
+ let seed=kind==='asphalt'?71:kind==='brick'?91:kind==='concrete'?43:17;
+ const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+ if(kind==='brick'){
+  for(let y=0;y<256;y+=32){const offset=(Math.floor(y/32)%2)*32;for(let x=-32+offset;x<288;x+=64){g.fillStyle='rgb('+Math.floor(125+rnd()*65)+','+Math.floor(125+rnd()*65)+','+Math.floor(125+rnd()*65)+')';g.fillRect(x+1,y+1,61,29);}}
+ }else{
+  for(let i=0;i<kind==='asphalt'?4200:2300;i++){const v=Math.floor(90+rnd()*150);g.fillStyle='rgba('+v+','+v+','+v+','+(kind==='asphalt'?.22:.16)+')';const x=rnd()*256,y=rnd()*256,r=kind==='asphalt'?rnd()*1.8+.3:rnd()*2.6+.4;g.fillRect(x,y,r,r);}
+ }
+ const color=new THREE.CanvasTexture(c);color.wrapS=color.wrapT=THREE.RepeatWrapping;color.repeat.set(repeatX,repeatY);color.colorSpace=THREE.SRGBColorSpace;color.anisotropy=4;
+ const gray=document.createElement('canvas');gray.width=gray.height=256;const rg=gray.getContext('2d');rg.drawImage(c,0,0);const rough=new THREE.CanvasTexture(gray);rough.wrapS=rough.wrapT=THREE.RepeatWrapping;rough.repeat.set(repeatX,repeatY);rough.anisotropy=4;
+ return {map:color,roughnessMap:rough,bumpMap:color,bumpScale:kind==='asphalt'?.055:kind==='brick'?.09:.035};
+}
+const concretePBR=surfaceMaps('concrete',3,3),brickPBR=surfaceMaps('brick',2,3),asphaltPBR=surfaceMaps('asphalt',9,40);
+
 // Procedural environment map for broad PBR-style reflections.
 const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d'),grad=ex.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#77a9cf');grad.addColorStop(.48,'#e2e8e5');grad.addColorStop(.6,'#87989c');grad.addColorStop(1,'#263947');ex.fillStyle=grad;ex.fillRect(0,0,512,256);for(const x of [70,190,330,455]){const g=ex.createRadialGradient(x,70,2,x,70,70);g.addColorStop(0,'rgba(255,245,215,.95)');g.addColorStop(1,'rgba(255,245,215,0)');ex.fillStyle=g;ex.fillRect(x-75,0,150,150)}const env=new THREE.CanvasTexture(ec);env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.SRGBColorSpace;scene.environment=env;scene.environmentIntensity=.85;
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),mat(0x354650,.94));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-const roadMat=mat(0x252c33,.96),sideMat=mat(0x858b8b,.9),curbMat=mat(0xb8b9ae,.92),windowMat=new THREE.MeshStandardMaterial({color:0xa8d9ee,emissive:0x47718b,emissiveIntensity:.52,roughness:.25,metalness:.22});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),mat(0x354650,.94,0,{...concretePBR}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+const roadMat=mat(0x252c33,.96,0,{...asphaltPBR}),sideMat=mat(0x858b8b,.9,0,{...concretePBR}),curbMat=mat(0xb8b9ae,.92,0,{...concretePBR}),windowMat=new THREE.MeshStandardMaterial({color:0xa8d9ee,emissive:0x47718b,emissiveIntensity:.52,roughness:.25,metalness:.22});
 const lineMat=mat(0xd8d4b8,.8),roofMat=mat(0x333d43,.85),lampMat=mat(0x202a31,.45,.55),treeMat=mat(0x315c43,.9);
 const roadGroup=new THREE.Group();scene.add(roadGroup);
 for(let n=-5;n<=5;n++){
@@ -322,7 +341,7 @@ for(let n=-8;n<=8;n++){const z=n*58;const road=new THREE.Mesh(new THREE.PlaneGeo
 let seed=2026;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 const palette=[0x465b68,0x667783,0x8a8175,0x526b78,0x777f7d,0x3f5364,0x9a9387,0x59656b];
 const dummy=new THREE.Object3D();const cityColliders=[];
-const buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78,metalness:.18}),180);
+const buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78,metalness:.18,...brickPBR}),180);
 const windows=new THREE.InstancedMesh(new THREE.BoxGeometry(1.35,1.65,.12),windowMat,14000);
 const roofs=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),roofMat,260);
 const trim=new THREE.InstancedMesh(new THREE.BoxGeometry(.32,1,.22),new THREE.MeshStandardMaterial({color:0xb2b7b4,roughness:.55,metalness:.28}),2200);
