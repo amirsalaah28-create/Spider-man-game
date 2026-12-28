@@ -5,8 +5,23 @@
 #hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 2px 5px #000;font-size:12px;z-index:2}
 #status{color:#bdeaff;text-align:right}#cross{position:fixed;left:50%;top:45%;width:20px;height:20px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
 #cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #111}#cross:before{width:2px;height:20px;left:9px}#cross:after{height:2px;width:20px;top:9px}
-#start{position:fixed;inset:0;display:grid;place-items:center;background:#071321d9;z-index:5}#panel{padding:25px 22px;text-align:center;background:#142b42;border:1px solid #79bce8;border-radius:18px;max-width:350px;margin:18px}
-button{border:1px solid #bdeaff66;border-radius:12px;background:#d92742;color:white;font-weight:bold;padding:14px 17px;font-size:13px;touch-action:manipulation}
+#start{position:fixed;inset:0;display:none;place-items:center;background:linear-gradient(115deg,#06101bfa,#10283deF 58%,#050b13fa);z-index:5;overflow:hidden}
+#starkSplash{position:fixed;inset:0;background:#000;display:grid;place-items:center;z-index:20;opacity:1;transition:opacity 1s ease}
+#starkSplash span{font-family:Arial,sans-serif;color:#fff;font-size:clamp(25px,5vw,48px);font-weight:500;letter-spacing:.22em;text-align:center}
+#mainMenu{position:relative;width:min(680px,92vw);padding:30px 22px;text-align:center;background:linear-gradient(145deg,#071321d9,#102c45c9);border:1px solid #8acdf077;box-shadow:0 18px 70px #0009;clip-path:polygon(0 0,96% 0,100% 8%,100% 100%,4% 100%,0 92%)}
+#mainMenu h1{font-size:clamp(28px,6vw,54px);letter-spacing:.12em;margin:5px 0 4px;text-shadow:0 0 18px #42b8ff99}
+#mainMenu .sub{color:#9bc8e7;letter-spacing:.25em;font-size:10px;margin-bottom:25px}
+#menuButtons{display:grid;gap:12px;max-width:420px;margin:0 auto}
+.menuBtn{position:relative;overflow:hidden;text-align:left;padding:17px 20px 17px 28px;border:1px solid #9fdfff77;border-radius:2px;background:linear-gradient(90deg,#b71931eF,#7b1428eF 65%,#152f49);font-size:15px;letter-spacing:.12em;box-shadow:0 5px 18px #0006}
+.menuBtn:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#d9f4ff}
+.menuBtn:active{transform:scale(.98);filter:brightness(1.25)}
+#settingsBtn{position:absolute;right:16px;top:14px;border:1px solid #9fdfff88;background:#071321dd;border-radius:50%;width:46px;height:46px;padding:0;font-size:22px}
+#menuPanel{display:none;position:fixed;inset:0;z-index:9;background:#020811dd;place-items:center;padding:20px}
+#menuPanel .inner{width:min(420px,92vw);background:#10263b;border:1px solid #8acdf0;padding:25px;text-align:center;box-shadow:0 12px 50px #000}
+#menuPanel h2{letter-spacing:.12em}
+#menuPanel p{color:#c0d8e8;line-height:1.5}
+#menuPanel button{margin:6px}
+button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:white;font-weight:bold;padding:14px 17px;font-size:13px;touch-action:manipulation}
 #enter{font-size:16px;padding:15px 25px}
 #controls{position:fixed;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:3}
 #stick{width:116px;height:116px;border:2px solid #c5eaff99;border-radius:50%;background:#477da455;pointer-events:auto;touch-action:none;position:relative}
@@ -14,14 +29,23 @@ button{border:1px solid #bdeaff66;border-radius:12px;background:#d92742;color:wh
 #actions{display:grid;grid-template-columns:repeat(2,auto);gap:8px;pointer-events:auto}#actions button{min-width:70px}
 @media(min-width:800px){#stick{width:140px;height:140px}#dot{left:47px;top:47px}#actions button{font-size:14px;padding:17px 23px}}
 </style></head><body>
-<div id="hud"><b>SPIDER-MAN · FIRST LIGHT 3D</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
-<div id="start"><div id="panel"><h1>FIRST LIGHT</h1><p>Instanced city · PBR-style surfaces · atmospheric lighting · web pull test.</p><button id="enter">ENTER THE CITY</button></div></div>
+<div id="starkSplash"><span>STARK INDUSTRIES</span></div>
+<div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
+<div id="start"><button id="settingsBtn" aria-label="Settings">⚙</button><div id="mainMenu">
+<h1>SPIDER-MAN</h1><div class="sub">FIRST LIGHT · NEW YORK</div>
+<div id="menuButtons">
+<button class="menuBtn" id="freeSwing">FREE SWINGING</button>
+<button class="menuBtn" id="storyMode">STORY MODE</button>
+<button class="menuBtn" id="battleMode">BATTLE MODE</button>
+<button class="menuBtn" id="suitsMode">SUITS</button>
+</div></div></div>
+<div id="menuPanel"><div class="inner" id="panelContent"></div></div>
 <div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=> {
 const status=document.getElementById('status'),overlay=document.getElementById('start');
-if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('enter').disabled=true;return}
+if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
 const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc5dc);scene.fog=new THREE.FogExp2(0x9fc5dc,.00165);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1200);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
@@ -62,7 +86,16 @@ const forward=new THREE.Vector3();
 function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(targets,false);if(!hits.length){status.textContent='AIM AT A GOLD OBJECT · THEN WEB PULL';return}pulled=hits[0].object;status.textContent='WEB ATTACHED · OBJECT REELING IN'}
 function jump(){if(grounded){jumpV=9;grounded=false}}
 document.getElementById('web').addEventListener('click',fireWeb);document.getElementById('jump').addEventListener('click',jump);
-document.getElementById('enter').addEventListener('click',()=>{started=true;overlay.remove();status.textContent='CITY READY · AIM AT A GOLD OBJECT';});
+const splash=document.getElementById('starkSplash');
+setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},950)},1900);
+const panel=document.getElementById('menuPanel'),panelContent=document.getElementById('panelContent');
+function openPanel(title,body,buttons){panelContent.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+buttons+'<p><button id="panelBack">BACK</button></p>';panel.style.display='grid';document.getElementById('panelBack').onclick=()=>panel.style.display='none';}
+document.getElementById('freeSwing').onclick=()=>{started=true;overlay.style.display='none';status.textContent='FREE SWINGING · CITY READY';};
+document.getElementById('storyMode').onclick=()=>openPanel('STORY MODE','Story mode is being built. Your choices will shape the story and its ending.','<button id="storyStart">START STORY</button>');
+document.getElementById('battleMode').onclick=()=>openPanel('BATTLE MODE','Combat training arena · coming in the next gameplay build.','<button id="battleStart">TRAINING</button>');
+document.getElementById('suitsMode').onclick=()=>openPanel('SUITS','Suit selection preview. More suits will be added as the game grows.','<button id="classicSuit">CLASSIC SUIT · SELECTED</button>');
+document.getElementById('settingsBtn').onclick=()=>openPanel('SETTINGS','Game settings','<button id="qualityHigh">HIGH QUALITY</button><button id="qualityLow">PERFORMANCE</button><button id="soundToggle">SOUND: OFF</button>');
+document.getElementById('menuPanel').addEventListener('click',e=>{if(e.target.id==='storyStart')openPanel('STORY MODE','The story campaign is not playable yet. This is a menu preview, not a finished campaign.','');if(e.target.id==='battleStart')openPanel('BATTLE MODE','Battle arena is not playable yet.','');if(e.target.id==='classicSuit')openPanel('SUITS','Classic suit selected. Suit changes will be added with character models.','');if(e.target.id==='qualityHigh'){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));openPanel('SETTINGS','High quality selected.','');}if(e.target.id==='qualityLow'){renderer.setPixelRatio(1);openPanel('SETTINGS','Performance mode selected.','');}if(e.target.id==='soundToggle')openPanel('SETTINGS','Sound is currently off.','');});
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')jump();if(e.code==='KeyE')fireWeb()});addEventListener('keyup',e=>keys[e.code]=false);
 const stick=document.getElementById('stick'),dot=document.getElementById('dot');let dragging=false;
 function setJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,m=Math.min(40,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);joy={x:Math.cos(a)*m/40,y:Math.sin(a)*m/40};dot.style.transform='translate('+joy.x*40+'px,'+joy.y*40+'px)'}
