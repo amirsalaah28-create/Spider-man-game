@@ -259,9 +259,9 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   ctx.drawImage(original,0,0,330,286,75,78,195,190);
   ctx.restore();
   // Keep the left area black and shorten the metallic rule above MIR.
-  ctx.drawImage(original,330,72,650,34,300,72,600,25);
+  ctx.drawImage(original,330,72,650,34,275,72,600,25);
   // Enlarge only the original metallic MIR lettering; omit the duplicate A.
-  ctx.drawImage(original,460,108,450,122,300,101,600,146);
+  ctx.drawImage(original,460,108,450,122,275,101,600,146);
   // Keep INDUSTRIES from the untouched source at its original baseline.
   ctx.drawImage(original,320,230,620,62,350,230,620,62);
   logoImage.src=canvas.toDataURL('image/png');
