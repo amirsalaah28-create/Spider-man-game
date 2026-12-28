@@ -343,6 +343,7 @@ function loadPhotoPBR(asset,resolution,targets,bumpScale=.12){
 const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d'),grad=ex.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#77a9cf');grad.addColorStop(.48,'#e2e8e5');grad.addColorStop(.6,'#87989c');grad.addColorStop(1,'#263947');ex.fillStyle=grad;ex.fillRect(0,0,512,256);for(const x of [70,190,330,455]){const g=ex.createRadialGradient(x,70,2,x,70,70);g.addColorStop(0,'rgba(255,245,215,.95)');g.addColorStop(1,'rgba(255,245,215,0)');ex.fillStyle=g;ex.fillRect(x-75,0,150,150)}const env=new THREE.CanvasTexture(ec);env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.SRGBColorSpace;scene.environment=env;scene.environmentIntensity=.85;
 const groundMat=mat(0x354650,.94,0,{...concretePBR}),roadMat=mat(0x252c33,.96,0,{...asphaltPBR}),sideMat=mat(0x858b8b,.9,0,{...concretePBR}),curbMat=mat(0xb8b9ae,.92,0,{...concretePBR}),windowMat=new THREE.MeshStandardMaterial({color:0xa8d9ee,emissive:0x47718b,emissiveIntensity:.52,roughness:.25,metalness:.22});
 const lineMat=mat(0xd8d4b8,.8),roofMat=mat(0x333d43,.85),lampMat=mat(0x202a31,.45,.55),treeMat=mat(0x315c43,.9);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
 const roadGroup=new THREE.Group();scene.add(roadGroup);
 for(let n=-5;n<=5;n++){
  const x=n*58;
