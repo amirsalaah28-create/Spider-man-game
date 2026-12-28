@@ -505,13 +505,66 @@ for(const mesh of [buildings,windows,roofs,trim,trees,trunks,lamps,lampHeads]){m
 // Atmospheric shafts: transparent light volumes (a lightweight volumetric-light approximation).
 const beamMat=new THREE.MeshBasicMaterial({color:0xffefc4,transparent:true,opacity:.075,depthWrite:false,side:THREE.DoubleSide});
 for(let i=0;i<5;i++){const beam=new THREE.Mesh(new THREE.ConeGeometry(18+i*5,170,24,1,true),beamMat);beam.position.set(-95+i*48,82,-90-i*28);beam.rotation.z=Math.PI;scene.add(beam)}
-// Smooth high-segment hero geometry; browser WebGL does not expose hardware ray tracing or a true subdivision modifier.
-const hero=new THREE.Group();scene.add(hero);const suit=mat(0xb51f35,.38,.16),blue=mat(0x173e78,.42,.12),white=mat(0xf1f6ff,.2,.12);
-const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.95,8,20),suit);torso.position.y=1.55;torso.castShadow=true;hero.add(torso);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.37,32,24),suit);head.position.y=2.47;hero.add(head);
-for(const side of [-1,1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.12,20,14),white);eye.scale.set(.7,1.25,.35);eye.position.set(side*.15,2.5,.31);hero.add(eye)}
-const legs=[];for(const side of [-1,1]){const pivot=new THREE.Group();pivot.position.set(side*.22,1.05,0);hero.add(pivot);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.78,7,16),blue);leg.position.y=-.43;pivot.add(leg);legs.push(pivot)}
-for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.72,7,16),suit);arm.position.set(side*.58,1.65,0);arm.rotation.z=side*.2;hero.add(arm)}
+// Detailed smooth Spider-Man hero: dense smooth geometry + layered anatomy (subdivision-style finish).
+// Three.js WebGL has no Blender-style Subdivision Surface modifier, so hero meshes use dense smooth geometry.
+const hero=new THREE.Group();scene.add(hero);
+const suit=new THREE.MeshStandardMaterial({color:0xb5162d,roughness:.34,metalness:.12});
+const blue=new THREE.MeshStandardMaterial({color:0x102f61,roughness:.4,metalness:.12});
+const white=new THREE.MeshStandardMaterial({color:0xf4f8ff,roughness:.2,metalness:.08});
+const darkWeb=new THREE.MeshStandardMaterial({color:0x111820,roughness:.5,metalness:.12});
+const shadowRed=new THREE.MeshStandardMaterial({color:0x7e1022,roughness:.42,metalness:.08});
+const smooth=(geo,material,parent,pos,scale)=>{geo.computeVertexNormals();const m=new THREE.Mesh(geo,material);if(pos)m.position.set(...pos);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+const ball=(material,pos,scale,parent=hero)=>smooth(new THREE.SphereGeometry(1,32,24),material,parent,pos,scale);
+const capsule=(material,r,len,pos,parent=hero)=>smooth(new THREE.CapsuleGeometry(r,len,10,24),material,parent,pos);
+const torso=new THREE.Group();hero.add(torso);
+ball(suit,[0,1.58,0],[.52,.76,.31],torso);
+ball(suit,[0,2.02,0],[.66,.34,.32],torso);
+ball(blue,[0,1.02,0],[.43,.3,.29],torso);
+for(const side of [-1,1]){
+ ball(shadowRed,[side*.235,1.91,.275],[.235,.19,.075],torso);
+ ball(suit,[side*.235,1.91,.292],[.22,.17,.072],torso);
+ for(let row=0;row<3;row++)ball(suit,[side*.125,1.62-row*.17,.292],[.112,.073,.045],torso);
+ ball(blue,[side*.405,1.48,.015],[.13,.49,.24],torso);
+}
+capsule(suit,.19,.12,[0,2.27,0]);
+ball(suit,[0,2.66,0],[.39,.49,.34]);
+ball(suit,[0,2.43,.055],[.31,.22,.30]);
+function eyeLens(side,material,offset=0){
+ const shape=new THREE.Shape();shape.moveTo(-.155,.075);shape.quadraticCurveTo(-.11,.16,.015,.145);shape.quadraticCurveTo(.14,.12,.17,.015);shape.quadraticCurveTo(.105,-.055,-.015,-.065);shape.quadraticCurveTo(-.12,-.045,-.155,.075);
+ const mesh=smooth(new THREE.ShapeGeometry(shape,20),material,hero,[side*.185,2.72,.307+offset]);mesh.scale.set(side===1?1:-1,1,1);return mesh;
+}
+eyeLens(-1,darkWeb);eyeLens(1,darkWeb);eyeLens(-1,white,.012);eyeLens(1,white,.012);
+const arms=[];
+for(const side of [-1,1]){
+ ball(suit,[side*.61,2.04,0],[.27,.29,.27]);
+ const upper=capsule(suit,.19,.48,[side*.69,1.72,0]);upper.rotation.z=-side*.13;
+ ball(shadowRed,[side*.73,1.42,0],[.19,.19,.19]);
+ const fore=capsule(suit,.155,.47,[side*.76,1.16,.025]);fore.rotation.z=-side*.08;
+ ball(blue,[side*.78,.88,.02],[.17,.16,.17]);capsule(blue,.13,.18,[side*.79,.72,.02]);
+ arms.push({upper,fore});
+}
+const legs=[];
+for(const side of [-1,1]){
+ const leg=new THREE.Group();leg.position.set(side*.235,1.02,0);hero.add(leg);
+ ball(blue,[0,-.25,0],[.235,.43,.25],leg);
+ capsule(blue,.18,.48,[0,-.67,0],leg);
+ ball(suit,[0,-.61,.12],[.19,.18,.17],leg);
+ ball(blue,[0,-.91,.07],[.2,.16,.29],leg);
+ legs.push(leg);
+}
+const webMat=new THREE.LineBasicMaterial({color:0x241b22,transparent:true,opacity:.62});
+function webLine(points,parent=hero){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));parent.add(new THREE.Line(g,webMat));}
+for(let k=-2;k<=2;k++){const x=k*.105;webLine([[x,2.98,.12],[x*.9,2.82,.29],[x*.72,2.62,.326],[x*.55,2.49,.29]]);}
+for(const y of [2.58,2.72,2.86]){const pts=[];for(let k=-4;k<=4;k++){const x=k*.075;pts.push([x,y+Math.abs(x)*.12,.32-Math.abs(x)*.13]);}webLine(pts);}
+for(let k=-2;k<=2;k++){const x=k*.12;webLine([[x,2.18,.27],[x*.9,2.02,.315],[x*.72,1.84,.34],[x*.6,1.65,.32]]);}
+for(const y of [1.72,1.88,2.04]){const pts=[];for(let k=-4;k<=4;k++){const x=k*.105;pts.push([x,y+Math.abs(x)*.08,.34-Math.abs(x)*.12]);}webLine(pts);}
+const emblem=new THREE.Group();emblem.position.set(0,1.93,.365);hero.add(emblem);
+ball(darkWeb,[0,0,0],[.075,.12,.035],emblem);
+for(const side of [-1,1]){
+ const limb=new THREE.Mesh(new THREE.CylinderGeometry(.018,.012,.28,8),darkWeb);limb.position.set(side*.09,-.03,.005);limb.rotation.z=side*.62;emblem.add(limb);
+ const limb2=new THREE.Mesh(new THREE.CylinderGeometry(.018,.012,.24,8),darkWeb);limb2.position.set(side*.09,.12,.005);limb2.rotation.z=-side*.68;emblem.add(limb2);
+}
+hero.scale.setScalar(1.08);
 // A few clear web-pull targets. Aim with the center reticle; WEB PULL reels the selected object to the player.
 const targets=[];const targetMat=mat(0xe4a83a,.32,.24,{emissive:0x4b2100,emissiveIntensity:.22});
 for(let i=0;i<9;i++){const box=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.4,2.4),targetMat.clone());box.position.set((i%3-1)*10,1.2,-22-Math.floor(i/3)*17);box.castShadow=true;box.userData.webTarget=true;scene.add(box);targets.push(box)}
@@ -637,8 +690,8 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  const blocked=(x,z)=>cityColliders.some(b=>x>b.x-b.halfW&&x<b.x+b.halfW&&z>b.z-b.halfD&&z<b.z+b.halfD);
  const nextX=Math.max(-300,Math.min(300,player.x+moveX));if(!blocked(nextX,player.z))player.x=nextX;
  const nextZ=Math.max(-400,Math.min(400,player.z+moveZ));if(!blocked(player.x,nextZ))player.z=nextZ;if(!grounded){player.y+=jumpV*dt;jumpV-=22*dt;if(player.y<=0){player.y=0;jumpV=0;grounded=true}}
-if(pulled){const dest=player.clone().add(new THREE.Vector3(0,1.4,-2));pulled.position.lerp(dest,Math.min(1,dt*2.6));if(pulled.position.distanceTo(dest)<1.4){pulled.position.copy(dest);pulled=null;status.textContent=gameLanguage==='ar'?'تم سحب الهدف إليك · وجّه مجددًا':gameLanguage==='fr'?'Cible attirée · visez à nouveau':gameLanguage==='es'?'Objetivo atraído · apunta otra vez':'TARGET PULLED TO YOU · AIM AGAIN'}}
-hero.position.copy(player);hero.rotation.y=yaw;const camPos=player.clone().add(new THREE.Vector3(Math.sin(yaw)*1.2,5.2,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),yaw));camera.position.lerp(camPos,Math.min(1,dt*5));camera.lookAt(player.clone().add(new THREE.Vector3(0,1.6,-3).applyAxisAngle(new THREE.Vector3(0,1,0),yaw)));
+if(pulled){const dest=player.clone().add(new THREE.Vector3(0,1.65,-2));pulled.position.lerp(dest,Math.min(1,dt*2.6));if(pulled.position.distanceTo(dest)<1.4){pulled.position.copy(dest);pulled=null;status.textContent=gameLanguage==='ar'?'تم سحب الهدف إليك · وجّه مجددًا':gameLanguage==='fr'?'Cible attirée · visez à nouveau':gameLanguage==='es'?'Objetivo atraído · apunta otra vez':'TARGET PULLED TO YOU · AIM AGAIN'}}
+hero.position.copy(player);hero.rotation.y=yaw;const camPos=player.clone().add(new THREE.Vector3(Math.sin(yaw)*1.2,5.2,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),yaw));camera.position.lerp(camPos,Math.min(1,dt*5));camera.lookAt(player.clone().add(new THREE.Vector3(0,1.85,-3).applyAxisAngle(new THREE.Vector3(0,1,0),yaw)));
 if(pulled){const pts=[player.clone().add(new THREE.Vector3(0,2,0)),pulled.position.clone()];if(webLine)scene.remove(webLine);webLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),webLineMat);scene.add(webLine)}else if(webLine){scene.remove(webLine);webLine.geometry.dispose();webLine=null}
 }renderer.render(scene,camera)}
 animate();
