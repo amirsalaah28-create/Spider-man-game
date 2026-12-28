@@ -60,13 +60,51 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #fullscreenBtn svg{width:23px;height:23px}
 @media(max-height:520px){#fullscreenBtn{right:70px!important;top:10px!important;bottom:auto!important}#settingsBtn{top:10px!important}}
 
+
+/* Persistent in-game top controls: same size, same finish, same visual weight. */
+#gameTopButtons{position:fixed;top:14px;right:16px;z-index:10001;display:flex;gap:9px;align-items:center}
+#gameTopButtons #settingsBtn,#gameTopButtons #fullscreenBtn{
+ position:static!important;inset:auto!important;
+ width:46px!important;height:46px!important;min-width:46px;min-height:46px;
+ padding:0!important;margin:0!important;border-radius:50%!important;
+ border:1px solid #9fdfff88!important;background:#071321dd!important;
+ color:#fff!important;box-shadow:0 0 16px #9bcfff33!important;
+ display:grid!important;place-items:center!important;backdrop-filter:blur(8px);
+}
+#gameTopButtons #settingsBtn{font-size:22px!important}
+#gameTopButtons #fullscreenBtn{font-size:22px!important}
+#gameTopButtons #fullscreenBtn svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gameTopButtons button:active{transform:scale(.94);filter:brightness(1.25)}
+#menuPanel{z-index:10000;background:rgba(1,6,13,.86);backdrop-filter:blur(12px);padding:18px}
+#menuPanel .inner{width:min(760px,94vw);max-height:90dvh;overflow:auto;background:linear-gradient(145deg,#142a40f5,#071321f7 72%);border:1px solid #8dcdf077;border-radius:18px;padding:clamp(18px,3vw,30px);text-align:left;box-shadow:0 22px 80px #000c}
+.settingsHead{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #8dcdf044;padding-bottom:16px;margin-bottom:18px}
+.settingsEyebrow{color:#8fdcff;font-size:10px;font-weight:800;letter-spacing:.28em}
+.settingsTitle{font-size:clamp(22px,4vw,32px);font-weight:900;letter-spacing:.12em;margin-top:5px}
+.settingsTag{border:1px solid #7bbfe655;color:#ccecff;border-radius:20px;padding:7px 11px;font-size:10px;letter-spacing:.13em}
+.settingsGrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.settingsCard{border:1px solid #8ecaf044;background:linear-gradient(135deg,#17324bcc,#091522e8);border-radius:13px;padding:16px;min-width:0}
+.settingsCard h3{font-size:14px;letter-spacing:.12em;margin:0 0 7px;color:#f4f8fc}
+.settingsCard p{font-size:11px;color:#a9c4d8;line-height:1.5;margin:0 0 13px}
+.qualityChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.settingsChoice{padding:11px 5px!important;background:#0a1826!important;border:1px solid #79b7df66!important;border-radius:8px!important;color:#d8e9f6!important;font-size:10px!important;letter-spacing:.08em}
+.settingsChoice.active{background:#155071!important;border-color:#b5e8ff!important;box-shadow:inset 0 0 0 1px #b5e8ff55,0 0 13px #39bfff22}
+.cameraSetting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#dcebf6;font-size:12px}
+.cameraSetting input[type=range]{width:54%;accent-color:#7dd6ff}
+.cameraSetting input[type=checkbox]{width:19px;height:19px;accent-color:#278dbb}
+#cameraValue{color:#9de2ff;font-weight:800;min-width:24px;text-align:right}
+.settingsActions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.settingsAction{min-width:145px;padding:13px 17px!important;border-radius:9px!important;letter-spacing:.09em!important}
+#mainMenuAction{background:#172e43!important;border:1px solid #9ddcff88!important}
+#backToGame{background:#a91f38!important;border:1px solid #ffabb988!important}
+@media(max-width:620px){#settingsBtn,#fullscreenBtn{width:46px!important;height:46px!important}#gameTopButtons{top:10px;right:10px;gap:7px}.settingsGrid{grid-template-columns:1fr}.settingsActions{display:grid;grid-template-columns:1fr 1fr}.settingsAction{min-width:0}.settingsTag{display:none}}
+
 </style></head><body>
 <div id="starkSplash"><div class="amirMark">
 <img id="starkLogo" alt="AMIR INDUSTRIES original metallic logo"><span class="amirMIR">MIR</span><span class="amirTopLine"></span><span class="amirBottomLine"></span></div></div>
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
 <div class="menuShot active" id="shotA"></div><div class="menuShot" id="shotB"></div>
-</div><button id="settingsBtn" aria-label="Settings">⚙</button><div id="mainMenu">
+</div><div id="mainMenu">
 <h1>SPIDER-MAN</h1><div class="sub">FIRST LIGHT · NEW YORK</div>
 <div id="menuButtons">
 <button class="menuBtn" id="freeSwing">FREE SWINGING</button>
@@ -75,7 +113,7 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 <button class="menuBtn" id="suitsMode">SUITS</button>
 </div></div></div>
 <div id="menuPanel"><div class="inner" id="panelContent"></div></div>
-<div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div><button id="fullscreenBtn" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
+<div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div><div id="gameTopButtons"><button id="settingsBtn" aria-label="Settings" title="Settings">⚙</button><button id="fullscreenBtn" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=> {
@@ -181,14 +219,44 @@ document.getElementById('freeSwing').onclick=()=>{started=true;overlay.style.dis
 document.getElementById('storyMode').onclick=()=>openPanel('STORY MODE','Story mode is being built. Your choices will shape the story and its ending.','<button id="storyStart">START STORY</button>');
 document.getElementById('battleMode').onclick=()=>openPanel('BATTLE MODE','Combat training arena · coming in the next gameplay build.','<button id="battleStart">TRAINING</button>');
 document.getElementById('suitsMode').onclick=()=>openPanel('SUITS','Suit selection preview. More suits will be added as the game grows.','<button id="classicSuit">CLASSIC SUIT · SELECTED</button>');
-document.getElementById('settingsBtn').onclick=()=>openPanel('SETTINGS','Game settings','<button id="qualityHigh">HIGH QUALITY</button><button id="qualityLow">PERFORMANCE</button><button id="soundToggle">SOUND: OFF</button>');
+let cameraSensitivity=0.006,invertCamera=false,currentQuality='MEDIUM';
+function applyGraphics(level){
+ currentQuality=level;
+ const cfg={LOW:{ratio:1,shadows:false},MEDIUM:{ratio:1.25,shadows:true},HIGH:{ratio:Math.min(devicePixelRatio||1,1.7),shadows:true}}[level];
+ renderer.setPixelRatio(cfg.ratio);renderer.shadowMap.enabled=cfg.shadows;renderer.shadowMap.needsUpdate=true;
+ panelContent.querySelectorAll('[data-quality]').forEach(btn=>btn.classList.toggle('active',btn.dataset.quality===level));
+ const tag=panelContent.querySelector('#qualityStatus');if(tag)tag.textContent=level+' GRAPHICS';
+}
+function openSettingsMenu(){
+ panelContent.innerHTML=`
+ <div class="settingsHead"><div><div class="settingsEyebrow">AMIR INDUSTRIES · SYSTEM</div><div class="settingsTitle">GAME SETTINGS</div></div><div class="settingsTag" id="qualityStatus">${currentQuality} GRAPHICS</div></div>
+ <div class="settingsGrid">
+  <section class="settingsCard"><h3>GRAPHICS</h3><p>Choose the visual quality and shadow detail for the game.</p>
+   <div class="qualityChoices"><button class="settingsChoice" data-quality="LOW">LOW</button><button class="settingsChoice" data-quality="MEDIUM">MEDIUM</button><button class="settingsChoice" data-quality="HIGH">HIGH</button></div>
+  </section>
+  <section class="settingsCard"><h3>CAMERA</h3><p>Adjust how quickly the camera turns while you drag the screen.</p>
+   <div class="cameraSetting"><label for="cameraSensitivity">Sensitivity</label><input id="cameraSensitivity" type="range" min="3" max="12" step="1" value="${Math.round(cameraSensitivity*1000)}"><span id="cameraValue">${Math.round(cameraSensitivity*1000)}</span></div>
+   <label class="cameraSetting" for="invertCamera"><span>Reverse horizontal look</span><input id="invertCamera" type="checkbox" ${invertCamera?'checked':''}></label>
+  </section>
+ </div>
+ <div class="settingsActions"><button class="settingsAction" id="mainMenuAction">MAIN MENU</button><button class="settingsAction" id="backToGame">BACK TO GAME</button></div>`;
+ panel.style.display='grid';
+ panelContent.querySelectorAll('[data-quality]').forEach(btn=>btn.addEventListener('click',()=>applyGraphics(btn.dataset.quality)));
+ applyGraphics(currentQuality);
+ const sensitivity=panelContent.querySelector('#cameraSensitivity');
+ sensitivity.addEventListener('input',()=>{cameraSensitivity=Number(sensitivity.value)/1000;panelContent.querySelector('#cameraValue').textContent=sensitivity.value;});
+ panelContent.querySelector('#invertCamera').addEventListener('change',e=>{invertCamera=e.target.checked;});
+ panelContent.querySelector('#backToGame').onclick=()=>{panel.style.display='none';};
+ panelContent.querySelector('#mainMenuAction').onclick=()=>{panel.style.display='none';started=false;overlay.style.display='grid';status.textContent='MAIN MENU';};
+}
+document.getElementById('settingsBtn').onclick=openSettingsMenu;
 document.getElementById('menuPanel').addEventListener('click',e=>{if(e.target.id==='storyStart')openPanel('STORY MODE','The story campaign is not playable yet. This is a menu preview, not a finished campaign.','');if(e.target.id==='battleStart')openPanel('BATTLE MODE','Battle arena is not playable yet.','');if(e.target.id==='classicSuit')openPanel('SUITS','Classic suit selected. Suit changes will be added with character models.','');if(e.target.id==='qualityHigh'){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));openPanel('SETTINGS','High quality selected.','');}if(e.target.id==='qualityLow'){renderer.setPixelRatio(1);openPanel('SETTINGS','Performance mode selected.','');}if(e.target.id==='soundToggle')openPanel('SETTINGS','Sound is currently off.','');});
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')jump();if(e.code==='KeyE')fireWeb()});addEventListener('keyup',e=>keys[e.code]=false);
 const stick=document.getElementById('stick'),dot=document.getElementById('dot');let dragging=false;
 function setJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,m=Math.min(40,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);joy={x:Math.cos(a)*m/40,y:Math.sin(a)*m/40};dot.style.transform='translate('+joy.x*40+'px,'+joy.y*40+'px)'}
 stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e.pointerId);setJoy(e)});stick.addEventListener('pointermove',e=>{if(dragging)setJoy(e)});function stop(){dragging=false;joy={x:0,y:0};dot.style.transform='translate(0,0)'}stick.addEventListener('pointerup',stop);stick.addEventListener('pointercancel',stop);
 // Drag the right side of the screen to turn the camera and aim.
-let look=false,lastX=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.38){look=true;lastX=e.clientX}});addEventListener('pointerup',()=>look=false);addEventListener('pointermove',e=>{if(look){yaw-=(e.clientX-lastX)*.006;lastX=e.clientX}});
+let look=false,lastX=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.38){look=true;lastX=e.clientX}});addEventListener('pointerup',()=>look=false);addEventListener('pointermove',e=>{if(look){yaw-=(e.clientX-lastX)*cameraSensitivity*(invertCamera?-1:1);lastX=e.clientX}});
 const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);if(started){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;const fw=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)),rt=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));player.addScaledVector(fw,f*17*dt);player.addScaledVector(rt,s*17*dt);player.x=Math.max(-300,Math.min(300,player.x));player.z=Math.max(-400,Math.min(400,player.z));if(!grounded){player.y+=jumpV*dt;jumpV-=22*dt;if(player.y<=0){player.y=0;jumpV=0;grounded=true}}
 if(pulled){const dest=player.clone().add(new THREE.Vector3(0,1.4,-2));pulled.position.lerp(dest,Math.min(1,dt*2.6));if(pulled.position.distanceTo(dest)<1.4){pulled.position.copy(dest);pulled=null;status.textContent='TARGET PULLED TO YOU · AIM AGAIN'}}
