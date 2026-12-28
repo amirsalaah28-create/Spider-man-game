@@ -312,7 +312,7 @@ function surfaceMaps(kind,repeatX=4,repeatY=4){
  if(kind==='brick'){
   for(let y=0;y<256;y+=32){const offset=(Math.floor(y/32)%2)*32;for(let x=-32+offset;x<288;x+=64){g.fillStyle='rgb('+Math.floor(125+rnd()*65)+','+Math.floor(125+rnd()*65)+','+Math.floor(125+rnd()*65)+')';g.fillRect(x+1,y+1,61,29);}}
  }else{
-  for(let i=0;i<kind==='asphalt'?4200:2300;i++){const v=Math.floor(90+rnd()*150);g.fillStyle='rgba('+v+','+v+','+v+','+(kind==='asphalt'?.22:.16)+')';const x=rnd()*256,y=rnd()*256,r=kind==='asphalt'?rnd()*1.8+.3:rnd()*2.6+.4;g.fillRect(x,y,r,r);}
+  for(let i=0,count=kind==='asphalt'?4200:2300;i<count;i++){const v=Math.floor(90+rnd()*150);g.fillStyle='rgba('+v+','+v+','+v+','+(kind==='asphalt'?.22:.16)+')';const x=rnd()*256,y=rnd()*256,r=kind==='asphalt'?rnd()*1.8+.3:rnd()*2.6+.4;g.fillRect(x,y,r,r);}
  }
  const color=new THREE.CanvasTexture(c);color.wrapS=color.wrapT=THREE.RepeatWrapping;color.repeat.set(repeatX,repeatY);color.colorSpace=THREE.SRGBColorSpace;color.anisotropy=4;
  const gray=document.createElement('canvas');gray.width=gray.height=256;const rg=gray.getContext('2d');rg.drawImage(c,0,0);const rough=new THREE.CanvasTexture(gray);rough.wrapS=rough.wrapT=THREE.RepeatWrapping;rough.repeat.set(repeatX,repeatY);rough.anisotropy=4;
