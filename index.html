@@ -62,7 +62,7 @@ for(const z of [-210,-120,0,120,210]){const pier=new THREE.Mesh(new THREE.BoxGeo
 // Queensboro Bridge: steel cantilever deck and two trussed towers across the East River.
 const qSteel=material(0x3e5968,.34,.72),qStone=material(0x8d938e,.72,.12);
 const qDeck=new THREE.Mesh(new THREE.BoxGeometry(142,1.15,16),qSteel);qDeck.position.set(330,17,-180);qDeck.castShadow=true;scene.add(qDeck);
-const qRoad=new THREE.Mesh(new THREE.BoxGeometry(140,.14,9),roadMat);qRoad.position.set(330,17.7,-180);scene.add(qRoad);
+const qBridgeRoad=new THREE.Mesh(new THREE.BoxGeometry(140,.14,9),roadMat);qBridgeRoad.position.set(330,17.7,-180);scene.add(qBridgeRoad);
 for(const x of [292,368]){
  for(const z of [-186, -174]){const post=new THREE.Mesh(new THREE.BoxGeometry(2.5,32,2.5),qSteel);post.position.set(x,33,z);scene.add(post)}
  const top=new THREE.Mesh(new THREE.BoxGeometry(3,2.4,16),qSteel);top.position.set(x,49,-180);scene.add(top);
