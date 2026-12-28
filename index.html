@@ -7,10 +7,17 @@
 #cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #111}#cross:before{width:2px;height:20px;left:9px}#cross:after{height:2px;width:20px;top:9px}
 #start{position:fixed;inset:0;display:none;place-items:center;background:linear-gradient(115deg,#06101bfa,#10283deF 58%,#050b13fa);z-index:5;overflow:hidden}
 #starkSplash{position:fixed;inset:0;background:#000;display:grid;place-items:center;z-index:20;opacity:1;transition:opacity 1s ease}
-#starkLogo{width:min(430px,78vw);height:auto;filter:drop-shadow(0 0 12px #9ecfff55)}
+#starkLogo{width:min(620px,86vw);height:auto;filter:drop-shadow(0 3px 12px #aab8c8aa)}
+#starkSplash .starkMark{width:100%;display:grid;place-items:center}
+#starkSplash .starkName{display:none}
 #menuBackdrop{position:absolute;inset:0;overflow:hidden;background:#07101b}
-.menuShot{position:absolute;inset:0;background-size:cover;background-position:center 35%;opacity:0;transform:scale(1.035);transition:opacity 1.5s ease,transform 8s ease}
-.menuShot.active{opacity:1;transform:scale(1)}
+.menuShot{position:absolute;inset:0;background-size:cover;background-position:center 35%;opacity:0;transform:scale(1.025);transition:opacity 1.25s ease,transform 6.5s ease}
+.menuShot.active{opacity:1;transform:scale(1.08)}
+#mainMenu:before{content:"";display:block;width:62px;height:3px;background:#e43b51;margin:0 0 16px;box-shadow:0 0 15px #f33}
+#mainMenu h1{font-size:clamp(30px,5.5vw,48px);font-weight:900;font-style:italic;letter-spacing:.08em;margin:5px 0 8px;text-shadow:0 3px 15px #000}
+#mainMenu .sub{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#e9edf4;margin-bottom:27px;text-shadow:0 2px 8px #000}
+.menuBtn{font-size:15px;font-weight:800;letter-spacing:.16em;text-shadow:0 2px 5px #000;padding:17px 20px 17px 27px}
+.menuBtn:before{width:4px;background:#e9e9e9}
 #start:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,8,16,.94) 0%,rgba(3,10,20,.76) 31%,rgba(3,10,20,.2) 72%,rgba(3,10,20,.28) 100%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 48%,rgba(0,0,0,.18));pointer-events:none}
 #mainMenu{position:absolute;z-index:1;left:clamp(22px,6vw,92px);top:50%;transform:translateY(-50%);width:min(340px,82vw);padding:16px 10px;text-align:left;background:transparent;border:0;box-shadow:none;clip-path:none}
 #mainMenu h1{font-size:clamp(27px,5vw,43px);letter-spacing:.1em;margin:5px 0 4px;text-shadow:0 0 18px #42b8ff99}
@@ -36,13 +43,14 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 @media(min-width:800px){#stick{width:140px;height:140px}#dot{left:47px;top:47px}#actions button{font-size:14px;padding:17px 23px}}
 </style></head><body>
 <div id="starkSplash"><div class="starkMark">
-<svg id="starkLogo" viewBox="0 0 520 230" role="img" aria-label="Stark Industries logo">
-<g fill="none" stroke="#f4f8ff" stroke-width="5">
-<circle cx="260" cy="83" r="62"/><circle cx="260" cy="83" r="48" stroke-width="2.5"/>
-<path d="M260 20V146M197 83H323M215 38L305 128M305 38L215 128" stroke-width="2.5"/>
-<path d="M260 33L274 70L312 83L274 96L260 133L246 96L208 83L246 70Z" stroke-width="3"/>
-<path d="M160 166H360M180 178H340" stroke-width="3"/>
-</g><text x="260" y="211" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7" text-anchor="middle">STARK INDUSTRIES</text></svg>
+<svg id="starkLogo" viewBox="0 0 900 190" role="img" aria-label="Stark Industries cinematic wordmark">
+<defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#b9c1ca"/><stop offset="1" stop-color="#f7f9fc"/></linearGradient></defs>
+<g fill="url(#steel)" transform="skewX(-13)">
+<path d="M86 42H716L840 5 757 65H86Z"/>
+<text x="82" y="137" font-family="Arial Black,Arial,sans-serif" font-size="94" font-weight="900" letter-spacing="-4">STARK</text>
+<text x="438" y="137" font-family="Arial Black,Arial,sans-serif" font-size="55" font-weight="900" letter-spacing="-1">INDUSTRIES</text>
+<path d="M438 151H802L767 169H438Z"/>
+</g></svg>
 <div class="starkName">STARK INDUSTRIES</div></div></div>
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
@@ -103,17 +111,18 @@ function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.i
 function jump(){if(grounded){jumpV=9;grounded=false}}
 document.getElementById('web').addEventListener('click',fireWeb);document.getElementById('jump').addEventListener('click',jump);
 const splash=document.getElementById('starkSplash');
-const menuShots=[
-'https://gmedia.playstation.com/is/image/SIEPDC/marvels-spiderman-remastered-screenshot-01-disclaimer-en-01oct20',
-'https://gmedia.playstation.com/is/image/SIEPDC/marvels-spiderman-remastered-screenshot-02-disclaimer-en-01oct20',
-'https://gmedia.playstation.com/is/image/SIEPDC/marvels-spiderman-remastered-screenshot-04-disclaimer-en-01oct20'
-];
+// Self-contained illustrated game-style backdrops: no remote image host required.
+const svgScene=(kind)=>{const common='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081426"/><stop offset=".58" stop-color="#263b56"/><stop offset="1" stop-color="#d05a50"/></linearGradient><linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffcb8c" stop-opacity=".85"/><stop offset="1" stop-color="#ff795c" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sky)"/><circle cx="1220" cy="210" r="145" fill="url(#glow)"/>';let scene='';
+if(kind===0){scene='<g fill="#101c2b"><path d="M0 500h150v-210h100v130h90V260h120v240h90V330h100v170h100V220h120v280h90V310h110v190h130V270h100v230h110v400H0Z"/><path d="M720 520l110-260 110 260Z" fill="#24374c"/></g><g stroke="#e6b58b" stroke-width="7" opacity=".5"><path d="M80 550h145m-145 45h145M390 540h110m-110 50h110M1050 540h120m-120 50h120"/></g><g transform="translate(780 240) rotate(-22)"><path d="M-18 5L-70 80 -32 100 5 42 60 95 92 72 35 0Z" fill="#b51f35"/><circle cy="-28" r="28" fill="#b51f35"/><path d="M-4 -35l-18 10 18 7 18-7Z" fill="#eaf4ff"/><path d="M-12 20L-100 -160" stroke="#fff" stroke-width="3" fill="none"/></g><path d="M0 800Q400 690 800 800T1600 770" fill="none" stroke="#e9a18a" stroke-width="4" opacity=".5"/>'}
+else if(kind===1){scene='<g fill="#14243a"><rect x="130" y="130" width="950" height="560" rx="18"/><rect x="1080" y="180" width="400" height="510" rx="12"/></g><g stroke="#8bb4d1" stroke-width="12" fill="#233b55"><rect x="190" y="190" width="400" height="250"/><rect x="630" y="190" width="390" height="250"/></g><path d="M190 440h830" stroke="#9fc4df" stroke-width="10"/><g fill="#b6c9d9"><rect x="240" y="490" width="320" height="22" rx="8"/><rect x="650" y="490" width="300" height="22" rx="8"/></g><g transform="translate(1220 570)"><circle cx="0" cy="-155" r="54" fill="#c38c6b"/><path d="M-52-110Q0-150 55-110L90 100H-90Z" fill="#1d3555"/><path d="M-38-166l30 10 30-10" stroke="#18283d" stroke-width="12" fill="none"/></g><g fill="#f2c36d"><circle cx="1180" cy="170" r="7"/><circle cx="1240" cy="170" r="7"/><circle cx="1300" cy="170" r="7"/></g>'}
+else{scene='<g fill="#13253a"><path d="M0 530h160v-270h130v270h100V180h150v350h110V290h150v240h100V210h150v320h100V320h150v210h200v370H0Z"/></g><path d="M0 720L1600 610" stroke="#e4a6a0" stroke-width="8" opacity=".4"/><g transform="translate(880 370) rotate(18)"><circle cy="-55" r="35" fill="#b91e35"/><path d="M-35-25L-75 90 -25 115 15 25 85 95 120 60 40-30Z" fill="#b91e35"/><path d="M-5-60l-24 12 24 9 24-9Z" fill="#eaf4ff"/><path d="M-12-20L-190-260" stroke="#fff" stroke-width="4" fill="none"/></g><path d="M690 0Q770 180 850 300" stroke="#eaf4ff" stroke-width="3" fill="none" opacity=".7"/>'}
+return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">'+common+scene+'</svg>')};
+const menuShots=[svgScene(0),svgScene(1),svgScene(2)];
 const shotA=document.getElementById('shotA'),shotB=document.getElementById('shotB');let shotIndex=0,showA=true;
-shotA.style.backgroundImage='url("'+menuShots[0]+'")';
-shotB.style.backgroundImage='url("'+menuShots[1]+'")';
+shotA.style.backgroundImage='url("'+menuShots[0]+'")';shotB.style.backgroundImage='url("'+menuShots[1]+'")';
 function rotateMenuShot(){shotIndex=(shotIndex+1)%menuShots.length;const incoming=showA?shotB:shotA;incoming.style.backgroundImage='url("'+menuShots[shotIndex]+'")';incoming.classList.add('active');(showA?shotA:shotB).classList.remove('active');showA=!showA;}
 setInterval(rotateMenuShot,6500);
-setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},950)},2200);
+setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},950)},10000);
 const panel=document.getElementById('menuPanel'),panelContent=document.getElementById('panelContent');
 function openPanel(title,body,buttons){panelContent.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+buttons+'<p><button id="panelBack">BACK</button></p>';panel.style.display='grid';document.getElementById('panelBack').onclick=()=>panel.style.display='none';}
 document.getElementById('freeSwing').onclick=()=>{started=true;overlay.style.display='none';status.textContent='FREE SWINGING · CITY READY';};
