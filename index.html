@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100dvh;overflow:hidden;background:#02060b;color:white;font-family:Arial}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}canvas{display:block;touch-action:none}
 #hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 2px 5px #000;font-size:12px;z-index:2}
-#status{color:#bdeaff;text-align:right}#cross{position:fixed;left:50%;top:45%;width:20px;height:20px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+#status{color:#bdeaff;text-align:right}#fps{position:fixed;top:34px;right:12px;z-index:4;color:#9fffd0;background:#03120dcc;border:1px solid #72e6ad66;border-radius:6px;padding:4px 7px;font:700 11px Arial;pointer-events:none}#cross{position:fixed;left:50%;top:45%;width:20px;height:20px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
 #cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #111}#cross:before{width:2px;height:20px;left:9px}#cross:after{height:2px;width:20px;top:9px}
 #start{position:fixed;inset:0;min-height:100dvh;display:none;place-items:center;background:#02060b;z-index:5;overflow:hidden}
 #starkSplash{position:fixed;inset:0;min-height:100dvh;background:#000;display:grid;place-items:center;z-index:20;opacity:1;transition:opacity 1s ease;touch-action:manipulation}
@@ -234,7 +234,7 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 <path d="M160 166H360M180 178H340" stroke-width="3"/>
 </g><text x="260" y="211" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7" text-anchor="middle">AMIR INDUSTRIES</text></svg></div>
 
-<div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
+<div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="fps">FPS --</div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
 <div class="menuShot active" id="shotA"></div><div class="menuShot" id="shotB"></div>
 </div><div id="mainMenu">
@@ -323,18 +323,40 @@ const concretePBR=surfaceMaps('concrete',3,3),brickPBR=surfaceMaps('brick',2,3),
 // the real albedo, OpenGL normal and roughness maps replace them asynchronously after the scene opens.
 const photoTextureLoader=new THREE.TextureLoader();
 photoTextureLoader.setCrossOrigin('anonymous');
-function loadPhotoPBR(asset,resolution,targets,bumpScale=.12){
- const base='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+resolution+'/';
- const loadMap=(suffix)=>new Promise((resolve,reject)=>photoTextureLoader.load(base+asset+'_'+suffix+'_'+resolution+'.jpg',resolve,undefined,reject));
+function loadPhotoPBR(asset,sourceResolution,targetSize,targets){
+ const base='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+sourceResolution+'/';
+ const loadMap=(suffix)=>new Promise((resolve,reject)=>photoTextureLoader.load(base+asset+'_'+suffix+'_'+sourceResolution+'.jpg',resolve,undefined,reject));
  Promise.all([loadMap('diff'),loadMap('nor_gl'),loadMap('rough')]).then(([albedo,normal,rough])=>{
+  const resized=new Map();
+  const prep=(source,isColor=false)=>{
+   let image=source.image;
+   if(targetSize&&image.width!==targetSize){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=targetSize;
+    const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(image,0,0,targetSize,targetSize);image=canvas;
+   }
+   const t=source.clone();t.image=image;t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;
+   t.repeat.set(targets[0].repeatX,targets[0].repeatY);
+   t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   if(isColor)t.colorSpace=THREE.SRGBColorSpace;
+   return t;
+  };
   for(const target of targets){
-   const prep=(source,isColor=false)=>{const t=source.clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(target.repeatX,target.repeatY);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());if(isColor)t.colorSpace=THREE.SRGBColorSpace;return t;};
-   target.material.map=prep(albedo,true);
-   target.material.normalMap=prep(normal);
-   target.material.roughnessMap=prep(rough);
-   target.material.bumpMap=null;
-   target.material.normalScale.set(.8,.8);
-   target.material.needsUpdate=true;
+   const prepTarget=(source,isColor=false)=>{
+    let image=source.image;
+    if(targetSize&&image.width!==targetSize){
+     let canvas=resized.get(image);
+     if(!canvas){canvas=document.createElement('canvas');canvas.width=canvas.height=targetSize;canvas.getContext('2d',{alpha:false}).drawImage(image,0,0,targetSize,targetSize);resized.set(image,canvas);}
+     image=canvas;
+    }
+    const t=source.clone();t.image=image;t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;
+    t.repeat.set(target.repeatX,target.repeatY);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    if(isColor)t.colorSpace=THREE.SRGBColorSpace;
+    return t;
+   };
+   target.material.map=prepTarget(albedo,true);
+   target.material.normalMap=prepTarget(normal);
+   target.material.roughnessMap=prepTarget(rough);
+   target.material.bumpMap=null;target.material.normalScale.set(.8,.8);target.material.needsUpdate=true;
   }
  }).catch(err=>console.warn('Photographic PBR texture unavailable; keeping lightweight fallback:',asset,err));
 }
@@ -362,11 +384,11 @@ const palette=[0x465b68,0x667783,0x8a8175,0x526b78,0x777f7d,0x3f5364,0x9a9387,0x
 const dummy=new THREE.Object3D();const cityColliders=[];
 const buildingMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78,metalness:.08,...brickPBR});
 const buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),buildingMat,180);
-// Load photographic maps without blocking gameplay: asphalt/concrete at 1K for tablet performance,
-// brick masonry at 2K for visible building facades.
-loadPhotoPBR('aerial_asphalt_01','1k',[{material:roadMat,repeatX:2,repeatY:90}],.07);
-loadPhotoPBR('concrete','1k',[{material:groundMat,repeatX:9,repeatY:9},{material:sideMat,repeatX:2,repeatY:90},{material:curbMat,repeatX:1,repeatY:90}],.055);
-loadPhotoPBR('brick_wall_005','2k',[{material:buildingMat,repeatX:1.5,repeatY:2.4}],.11);
+// High-resolution photographic PBR: 3K facade maps (downsampled from Poly Haven 4K source)
+// and 2K ground/road maps. Downloads remain asynchronous; procedural fallbacks render first.
+loadPhotoPBR('aerial_asphalt_01','2k',2048,[{material:roadMat,repeatX:2,repeatY:90}]);
+loadPhotoPBR('concrete','2k',2048,[{material:groundMat,repeatX:9,repeatY:9},{material:sideMat,repeatX:2,repeatY:90},{material:curbMat,repeatX:1,repeatY:90}]);
+loadPhotoPBR('brick_wall_005','4k',3072,[{material:buildingMat,repeatX:1.5,repeatY:2.4}]);
 const windows=new THREE.InstancedMesh(new THREE.BoxGeometry(1.35,1.65,.12),windowMat,14000);
 const roofs=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),roofMat,260);
 const trim=new THREE.InstancedMesh(new THREE.BoxGeometry(.32,1,.22),new THREE.MeshStandardMaterial({color:0xb2b7b4,roughness:.55,metalness:.28}),2200);
@@ -528,8 +550,8 @@ function setJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.w
 stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e.pointerId);setJoy(e)});stick.addEventListener('pointermove',e=>{if(dragging)setJoy(e)});function stop(){dragging=false;joy={x:0,y:0};dot.style.transform='translate(0,0)'}stick.addEventListener('pointerup',stop);stick.addEventListener('pointercancel',stop);
 // Drag the right side of the screen to turn the camera and aim.
 let look=false,lastX=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.38){look=true;lastX=e.clientX}});addEventListener('pointerup',()=>look=false);addEventListener('pointermove',e=>{if(look){yaw-=(e.clientX-lastX)*cameraSensitivity*(invertCamera?-1:1);lastX=e.clientX}});
-const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);if(started){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;const fw=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)),rt=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));const moveX=(fw.x*f+rt.x*s)*17*dt,moveZ=(fw.z*f+rt.z*s)*17*dt;
+const clock=new THREE.Clock();let fpsFrames=0,fpsLast=performance.now();
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);fpsFrames++;const fpsNow=performance.now();if(fpsNow-fpsLast>=1000){document.getElementById('fps').textContent='FPS '+Math.round(fpsFrames*1000/(fpsNow-fpsLast));fpsFrames=0;fpsLast=fpsNow;}if(started){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;const fw=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)),rt=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));const moveX=(fw.x*f+rt.x*s)*17*dt,moveZ=(fw.z*f+rt.z*s)*17*dt;
  // Solid building footprints: resolve each axis separately so Spider-Man slides along walls instead of passing through them.
  const blocked=(x,z)=>cityColliders.some(b=>x>b.x-b.halfW&&x<b.x+b.halfW&&z>b.z-b.halfD&&z<b.z+b.halfD);
  const nextX=Math.max(-300,Math.min(300,player.x+moveX));if(!blocked(nextX,player.z))player.x=nextX;
