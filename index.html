@@ -237,6 +237,9 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 (()=> {
 const status=document.getElementById('status'),overlay=document.getElementById('start');
 const logoImage=document.getElementById('starkLogo');
+const splash=document.getElementById('starkSplash');
+setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},850)},3200);
+if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
 const logoParts=['./assets/amir-logo-1.txt','./assets/amir-logo-2.txt','./assets/amir-logo-3.txt','./assets/amir-logo-4a.txt','./assets/amir-logo-4b.txt','./assets/amir-logo-5.txt'];
 Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)throw new Error('logo part missing');return response.text();})))
 .then(parts=>{
@@ -251,12 +254,12 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   ctx.drawImage(original,470,0,530,320,330,0,530,320);
   logoImage.src=canvas.toDataURL('image/png');
  };
- original.onerror=()=>{document.getElementById('status').textContent='LOGO IMAGE FAILED TO LOAD';};
+ original.onerror=()=>{logoImage.style.display='none';};
  original.src=source;
 })
-.catch(()=>{document.getElementById('status').textContent='LOGO IMAGE FAILED TO LOAD';});
+.catch(()=>{logoImage.style.display='none';});
 
-if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
+
 const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc5dc);scene.fog=new THREE.FogExp2(0x9fc5dc,.00165);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1200);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
@@ -297,7 +300,7 @@ const forward=new THREE.Vector3();
 function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(targets,false);if(!hits.length){status.textContent='AIM AT A GOLD OBJECT · THEN WEB PULL';return}pulled=hits[0].object;status.textContent='WEB ATTACHED · OBJECT REELING IN'}
 function jump(){if(grounded){jumpV=9;grounded=false}}
 document.getElementById('web').addEventListener('click',fireWeb);document.getElementById('jump').addEventListener('click',jump);
-const splash=document.getElementById('starkSplash');
+
 const fullscreenBtn=document.getElementById('fullscreenBtn');
 fullscreenBtn.addEventListener('click',async()=>{
  try{
@@ -330,7 +333,7 @@ const shotA=document.getElementById('shotA'),shotB=document.getElementById('shot
 shotA.style.backgroundImage='url("'+menuShots[0]+'")';shotB.style.backgroundImage='url("'+menuShots[1]+'")';
 function rotateMenuShot(){shotIndex=(shotIndex+1)%menuShots.length;const incoming=showA?shotB:shotA;incoming.style.backgroundImage='url("'+menuShots[shotIndex]+'")';incoming.classList.add('active');(showA?shotA:shotB).classList.remove('active');showA=!showA;}
 setInterval(rotateMenuShot,6500);
-setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},850)},3200);
+
 const panel=document.getElementById('menuPanel'),panelContent=document.getElementById('panelContent');
 const modeHint=document.getElementById('modeHint');
 const modeButtons=[...document.querySelectorAll('.menuBtn')];
