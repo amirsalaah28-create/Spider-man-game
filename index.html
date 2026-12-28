@@ -212,7 +212,7 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #starkSplash{background:#000!important;display:grid;place-items:center}
 #starkLogo{display:block;width:min(1120px,96vw);height:auto;max-height:78vh;object-fit:contain;filter:none}
 </style></head><body>
-<div id="starkSplash"><img id="starkLogo" alt="AMIR Industries metallic logo"></div>
+
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
 <div class="menuShot active" id="shotA"></div><div class="menuShot" id="shotB"></div>
@@ -230,18 +230,6 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 <script>
 (()=> {
 const status=document.getElementById('status'),overlay=document.getElementById('start');
-const logoImage=document.getElementById('starkLogo');
-const logoParts=['./assets/amir-logo-1.txt','./assets/amir-logo-2.txt','./assets/amir-logo-3.txt','./assets/amir-logo-4a.txt','./assets/amir-logo-4b.txt','./assets/amir-logo-5.txt'];
-Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)throw new Error('logo part missing');return response.text();})))
-.then(parts=>{
- const source='data:image/webp;base64,'+parts.map(part=>part.trim()).join('');
- const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 320"><image x="0" y="0" width="1000" height="320" xlink:href="'+source+'"/><rect x="330" y="0" width="670" height="320" fill="#000"/><svg x="330" y="0" width="530" height="230" viewBox="470 0 530 230"><image x="0" y="0" width="1000" height="320" xlink:href="'+source+'"/></svg><svg x="330" y="55" width="670" height="45" viewBox="330 55 670 45" preserveAspectRatio="none"><image x="0" y="0" width="1000" height="320" xlink:href="'+source+'"/></svg><svg x="330" y="230" width="670" height="90" viewBox="330 230 670 90"><image x="0" y="0" width="1000" height="320" xlink:href="'+source+'"/></svg></svg>';
- logoImage.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-})
-.catch(error=>{status.textContent='LOGO IMAGE FAILED TO LOAD';});
-
-
-
 if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
 const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc5dc);scene.fog=new THREE.FogExp2(0x9fc5dc,.00165);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1200);
@@ -316,7 +304,7 @@ const shotA=document.getElementById('shotA'),shotB=document.getElementById('shot
 shotA.style.backgroundImage='url("'+menuShots[0]+'")';shotB.style.backgroundImage='url("'+menuShots[1]+'")';
 function rotateMenuShot(){shotIndex=(shotIndex+1)%menuShots.length;const incoming=showA?shotB:shotA;incoming.style.backgroundImage='url("'+menuShots[shotIndex]+'")';incoming.classList.add('active');(showA?shotA:shotB).classList.remove('active');showA=!showA;}
 setInterval(rotateMenuShot,6500);
-setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},950)},4000);
+setTimeout(()=>{overlay.style.display='grid';status.textContent='SELECT A MODE';},500);
 const panel=document.getElementById('menuPanel'),panelContent=document.getElementById('panelContent');
 const modeHint=document.getElementById('modeHint');
 const modeButtons=[...document.querySelectorAll('.menuBtn')];
