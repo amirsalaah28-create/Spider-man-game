@@ -254,7 +254,7 @@ button{ -webkit-tap-highlight-color:transparent; }
 <button class="menuBtn" id="storyMode">STORY MODE</button>
 <button class="menuBtn" id="battleMode">BATTLE MODE</button>
 <button class="menuBtn" id="suitsMode">SUITS</button>
-</div></div></div>
+</div><div id="modeHint" aria-live="polite"></div></div></div>
 <div id="menuPanel"><div class="inner" id="panelContent"></div></div>
 <div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div><div id="gameTopButtons"><button id="fpsBtn" aria-label="Toggle FPS monitor" aria-pressed="true">FPS</button><button id="rtBtn" aria-label="Toggle RT-style reflections" aria-pressed="true">RT FX</button><button id="settingsBtn" aria-label="Settings" >⚙</button><button id="fullscreenBtn" aria-label="Toggle fullscreen" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -616,12 +616,7 @@ function showModeHint(btn){modeHint.textContent=btn.dataset.title+' — '+btn.da
 modeButtons.forEach(btn=>{
  btn.addEventListener('mouseenter',()=>showModeHint(btn));
  btn.addEventListener('focus',()=>showModeHint(btn));
- btn.addEventListener('mouseleave',()=>{if(!modeButtons.includes(document.activeElement))modeHint.classList.remove('visible')});
- let holdTimer=null,longHeld=false;
- btn.addEventListener('pointerdown',()=>{longHeld=false;holdTimer=setTimeout(()=>{longHeld=true;showModeHint(btn);if(navigator.vibrate)navigator.vibrate(25);},550);});
- const cancelHold=()=>{if(holdTimer)clearTimeout(holdTimer);holdTimer=null;};
- btn.addEventListener('pointerup',cancelHold);btn.addEventListener('pointercancel',cancelHold);btn.addEventListener('pointerleave',cancelHold);
- btn.addEventListener('click',e=>{if(longHeld){e.preventDefault();e.stopImmediatePropagation();longHeld=false;}},true);
+ btn.addEventListener('mouseleave',()=>{if(!modeButtons.includes(document.activeElement)&&modeHint)modeHint.classList.remove('visible')});
 });
 
 function openPanel(title,body,buttons){panelContent.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+buttons+'<p><button id="panelBack">BACK</button></p>';panel.style.display='grid';translateUI(panelContent);document.getElementById('panelBack').onclick=()=>panel.style.display='none';}
