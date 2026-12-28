@@ -246,12 +246,9 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=320;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,1000,320);
   ctx.drawImage(original,0,0,1000,320);
-  // Remove the second, uncircled A and shift the original MIR artwork directly beside the circled A.
+  // Keep the circled A; move the complete original M-I-R artwork, rules and INDUSTRIES line left as one untouched crop.
   ctx.fillStyle='#000';ctx.fillRect(330,0,670,320);
-  ctx.drawImage(original,470,0,530,230,330,0,530,230);
-  // Retain the original metallic top rule and INDUSTRIES baseline from the source artwork.
-  ctx.drawImage(original,330,55,670,45,330,55,670,45);
-  ctx.drawImage(original,330,230,670,90,330,230,670,90);
+  ctx.drawImage(original,470,0,530,320,330,0,530,320);
   logoImage.src=canvas.toDataURL('image/png');
  };
  original.onerror=()=>{document.getElementById('status').textContent='LOGO IMAGE FAILED TO LOAD';};
