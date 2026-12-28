@@ -7,7 +7,7 @@
 #cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #111}#cross:before{width:2px;height:20px;left:9px}#cross:after{height:2px;width:20px;top:9px}
 #start{position:fixed;inset:0;min-height:100dvh;display:none;place-items:center;background:#02060b;z-index:5;overflow:hidden}
 #starkSplash{position:fixed;inset:0;min-height:100dvh;background:#000;display:grid;place-items:center;z-index:20;opacity:1;transition:opacity 1s ease;touch-action:manipulation}
-#starkLogo{width:min(820px,94vw);height:auto;filter:drop-shadow(0 0 22px #d7e4f355)}\n#starkSplash .amirMark{width:100%;display:grid;place-items:center}\n#fullscreenBtn{position:fixed;right:18px;bottom:18px;z-index:30;width:54px;height:54px;padding:0;border:1px solid #d5e5f5aa;border-radius:50%;background:#071321eF;color:#fff;box-shadow:0 0 18px #9bcfff55;display:grid;place-items:center;font-size:24px;backdrop-filter:blur(8px)}\n#fullscreenBtn:active{transform:scale(.94);filter:brightness(1.3)}\n#fullscreenBtn svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#starkLogo{width:min(820px,94vw);height:auto;filter:drop-shadow(0 0 22px #d7e4f355)}\n#starkSplash .amirMark{width:100%;display:grid;place-items:center}\n#fullscreenBtn{position:fixed;right:22px;bottom:calc(env(safe-area-inset-bottom, 0px) + 92px);z-index:10000;width:58px;height:58px;padding:0;border:1px solid #d5e5f5aa;border-radius:50%;background:#071321eF;color:#fff;box-shadow:0 0 18px #9bcfff55;display:grid;place-items:center;font-size:24px;backdrop-filter:blur(8px)}\n#fullscreenBtn:active{transform:scale(.94);filter:brightness(1.3)}\n@media(max-height:520px){#fullscreenBtn{bottom:calc(env(safe-area-inset-bottom, 0px) + 58px)}}\n#fullscreenBtn svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #starkSplash .vm1rMark{width:100%;display:grid;place-items:center}
 #starkSplash .vm1rName{display:none}
 #menuBackdrop{position:absolute;inset:0;overflow:hidden;background:#07101b}
@@ -43,22 +43,22 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 @media(min-width:800px){#stick{width:140px;height:140px}#dot{left:47px;top:47px}#actions button{font-size:14px;padding:17px 23px}}
 </style></head><body>
 <div id="starkSplash"><div class="amirMark">
-<svg id="starkLogo" viewBox="0 0 1000 300" role="img" aria-label="AMIR Industries chrome emblem">
+<svg id="starkLogo" viewBox="0 0 1000 330" role="img" aria-label="AMIR Industries chrome emblem">
 <defs>
- <linearGradient id="amirSteel" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="#aeb9c5"/><stop offset=".53" stop-color="#f7fbff"/><stop offset=".78" stop-color="#8996a5"/><stop offset="1" stop-color="#edf3fa"/></linearGradient>
- <filter id="amirGlow" x="-30%" y="-35%" width="160%" height="170%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="amirSteel" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#ffffff"/><stop offset=".22" stop-color="#aeb8c4"/><stop offset=".48" stop-color="#f9fcff"/><stop offset=".72" stop-color="#7e8997"/><stop offset="1" stop-color="#eaf0f7"/></linearGradient>
+ <filter id="amirGlow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
+<!-- The ring and angular A form the first letter of AMIR; only MIR is typeset beside it. -->
 <g fill="none" stroke="url(#amirSteel)" stroke-linecap="square" stroke-linejoin="miter">
- <!-- The Avengers-inspired A is the A in AMIR: one emblem, no duplicate letter. -->
- <path d="M78 225 A112 112 0 1 1 280 91" stroke-width="9" opacity=".9"/>
- <path d="M95 236 A112 112 0 0 0 282 235" stroke-width="9" opacity=".9"/>
- <path d="M105 242 L190 45 L275 242 M145 158 H235" stroke-width="25" filter="url(#amirGlow)"/>
- <!-- The ring's open end becomes the top streak, finishing in an R-like downstroke. -->
- <path d="M260 77 H925 L866 132" stroke-width="12" filter="url(#amirGlow)"/>
+ <path d="M105 236 A116 116 0 1 1 290 91" stroke-width="10"/>
+ <path d="M116 246 A116 116 0 0 0 290 244" stroke-width="10"/>
+ <path d="M115 252 L202 43 L289 252 M153 164 H251" stroke-width="23" filter="url(#amirGlow)"/>
+ <!-- Open ring becomes the long upper blade and its angled R-like finish. -->
+ <path d="M270 78 H930 L872 142" stroke-width="12" filter="url(#amirGlow)"/>
 </g>
-<text x="330" y="218" fill="url(#amirSteel)" stroke="#dce5ee" stroke-width="1" paint-order="stroke" font-family="Arial Black,Impact,sans-serif" font-size="174" font-weight="900" letter-spacing="3">MIR</text>
-<path d="M325 245 H875 L850 258 H340Z" fill="url(#amirSteel)" opacity=".88"/>
-<text x="605" y="292" text-anchor="middle" fill="#dce5ee" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="17">INDUSTRIES</text>
+<text x="292" y="222" fill="url(#amirSteel)" stroke="#dce5ee" stroke-width="1.1" paint-order="stroke" font-family="Arial Black,Impact,sans-serif" font-size="174" font-weight="900" letter-spacing="-7" textLength="560" lengthAdjust="spacingAndGlyphs">MIR</text>
+<path d="M298 251 H875 L849 266 H318Z" fill="url(#amirSteel)" opacity=".94"/>
+<text x="600" y="309" text-anchor="middle" fill="url(#amirSteel)" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="15">INDUSTRIES</text>
 </svg></div></div>
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
