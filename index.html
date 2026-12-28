@@ -207,9 +207,27 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
   #starkSplash .amirTopLine{left:35%;width:61%;top:19%}
   #starkSplash .amirBottomLine{left:39%;width:55%;top:91%}
 }
+
+/* Clean rebuild: one unified vector wordmark on a pure black splash. */
+#starkSplash{background:#000!important;display:grid;place-items:center}
+#amirWordmark{display:block;width:min(1120px,94vw);height:auto;max-height:78vh;overflow:visible}
+#starkLogo,#starkSplash .amirMIR,#starkSplash .amirIndustries,#starkSplash .amirTopLine,#starkSplash .amirBottomLine{display:none!important}
 </style></head><body>
-<div id="starkSplash"><div class="amirMark">
-<img id="starkLogo" alt="AMIR Industries metallic emblem"><span class="amirMIR">MIR</span><span class="amirIndustries">INDUSTRIES</span><span class="amirTopLine"></span><span class="amirBottomLine"></span></div></div>
+<div id="starkSplash"><svg id="amirWordmark" viewBox="0 0 1200 360" role="img" aria-label="AMIR Industries">
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#8999a8"/><stop offset=".42" stop-color="#f8fbff"/><stop offset=".62" stop-color="#647382"/><stop offset=".82" stop-color="#e7eef5"/><stop offset="1" stop-color="#778795"/></linearGradient>
+ <filter id="metalGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 .55 0 0 0 0 .72 0 0 0 0 .9 0 0 0 .55 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#metalGlow)" stroke="url(#steel)" fill="none" stroke-linejoin="round">
+ <circle cx="190" cy="174" r="125" stroke-width="13"/>
+ <path d="M95 265 L190 63 L285 265 M137 178 H244" stroke-width="17"/>
+ <path d="M72 222 C126 286 222 307 303 235 C345 198 354 140 385 104" stroke-width="9"/>
+</g>
+<text x="350" y="240" fill="url(#steel)" stroke="#aebdca" stroke-width="1.2" paint-order="stroke" font-family="Arial Black,Impact,sans-serif" font-size="205" font-style="italic" font-weight="900" letter-spacing="-8">MIR</text>
+<path d="M350 76 L1040 76 L1020 88 L360 88 Z" fill="url(#steel)"/>
+<text x="395" y="302" fill="url(#steel)" font-family="Arial,sans-serif" font-size="31" font-weight="800" letter-spacing="18">INDUSTRIES</text>
+<path d="M390 321 L1025 321 L1008 328 L400 328 Z" fill="url(#steel)"/>
+</svg></div>
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
 <div class="menuShot active" id="shotA"></div><div class="menuShot" id="shotB"></div>
@@ -227,11 +245,7 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 <script>
 (()=> {
 const status=document.getElementById('status'),overlay=document.getElementById('start');
-const logoImage=document.getElementById('starkLogo');
-const logoParts=['./assets/amir-logo-1.txt','./assets/amir-logo-2.txt','./assets/amir-logo-3.txt','./assets/amir-logo-4a.txt','./assets/amir-logo-4b.txt','./assets/amir-logo-5.txt'];
-Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)throw new Error('missing logo image part: '+path);return response.text();})))
-.then(parts=>{logoImage.src='data:image/webp;base64,'+parts.map(part=>part.trim()).join('');})
-.catch(()=>{status.textContent='LOGO IMAGE FAILED TO LOAD';});
+
 
 if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
 const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc5dc);scene.fog=new THREE.FogExp2(0x9fc5dc,.00165);
