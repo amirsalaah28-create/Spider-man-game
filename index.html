@@ -245,46 +245,50 @@ const logoImage=document.getElementById('starkLogo');
 const splash=document.getElementById('starkSplash');
 setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent=window.THREE?'SELECT A MODE':'3D ENGINE NOT LOADED — CHECK INTERNET';},850)},3200);
 if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
-// Build the AMIR INDUSTRIES mark with a custom circular, cinematic A emblem.
+// AMIR INDUSTRIES: sharp street-tech monogram, chrome lettering and a red energy slash.
 {
  const c=document.createElement('canvas');c.width=1200;c.height=420;
  const g=c.getContext('2d');
  g.clearRect(0,0,1200,420);
- const glow=g.createRadialGradient(600,190,20,600,190,570);
- glow.addColorStop(0,'rgba(125,15,31,.28)');glow.addColorStop(.55,'rgba(35,8,15,.12)');glow.addColorStop(1,'rgba(0,0,0,0)');
+ const glow=g.createRadialGradient(620,190,10,620,190,620);
+ glow.addColorStop(0,'rgba(25,85,115,.2)');glow.addColorStop(.48,'rgba(105,8,24,.16)');glow.addColorStop(1,'rgba(0,0,0,0)');
  g.fillStyle=glow;g.fillRect(0,0,1200,420);
- const metal=g.createLinearGradient(0,55,0,330);
- metal.addColorStop(0,'#fff');metal.addColorStop(.16,'#aebbc8');metal.addColorStop(.32,'#f8fbff');metal.addColorStop(.5,'#697887');metal.addColorStop(.68,'#e8edf2');metal.addColorStop(.86,'#8795a3');metal.addColorStop(1,'#f4dadd');
+ const chrome=g.createLinearGradient(0,55,0,330);
+ chrome.addColorStop(0,'#ffffff');chrome.addColorStop(.12,'#778795');chrome.addColorStop(.25,'#f5f8fc');chrome.addColorStop(.42,'#53616e');chrome.addColorStop(.57,'#eaf1f7');chrome.addColorStop(.74,'#8795a2');chrome.addColorStop(.9,'#f8fbff');chrome.addColorStop(1,'#697987');
  g.save();g.lineJoin='bevel';g.lineCap='square';
- // Circular A: a bold metallic ring with a forward-pointing break at the upper-right.
- g.shadowColor='#000';g.shadowBlur=22;g.shadowOffsetY=10;
- g.beginPath();g.arc(255,190,145,Math.PI*.22,Math.PI*1.88,false);
- g.lineWidth=19;g.strokeStyle='#300810';g.stroke();
- g.lineWidth=11;g.strokeStyle=metal;g.stroke();
- // Arrow-like terminal on the ring, angled outward.
- g.beginPath();g.moveTo(346,86);g.lineTo(414,45);g.lineTo(390,119);
- g.closePath();g.fillStyle=metal;g.fill();g.lineWidth=5;g.strokeStyle='#e8edf2';g.stroke();
- // Angular A built as a single strong monogram inside the circle.
- g.beginPath();g.moveTo(164,300);g.lineTo(254,79);g.lineTo(346,300);
- g.lineTo(302,300);g.lineTo(254,181);g.lineTo(207,300);g.closePath();
- g.fillStyle=metal;g.fill();g.lineWidth=7;g.strokeStyle='#283441';g.stroke();
- g.beginPath();g.moveTo(218,250);g.lineTo(290,250);g.lineTo(275,286);g.lineTo(232,286);g.closePath();
- g.fillStyle='#111820';g.fill();
- // MIR lettering, separated from the emblem for a clean custom wordmark.
- g.shadowColor='#000';g.shadowBlur=24;g.shadowOffsetY=12;
- g.font='italic 900 220px Arial Black, Impact, sans-serif';g.textAlign='left';g.textBaseline='middle';
- g.lineJoin='bevel';g.lineWidth=13;g.strokeStyle='#300810';g.strokeText('MIR',455,188);
- g.lineWidth=4;g.strokeStyle='#e5aeb5';g.strokeText('MIR',455,188);
- g.fillStyle=metal;g.fillText('MIR',455,188);
- g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
+ // A is a custom angular blade-shaped letter, not a ring or a standard font glyph.
+ g.shadowColor='#000';g.shadowBlur=22;g.shadowOffsetY=13;
+ g.beginPath();
+ g.moveTo(92,312);g.lineTo(207,78);g.lineTo(326,312);g.lineTo(265,312);g.lineTo(207,194);g.lineTo(151,312);g.closePath();
+ g.moveTo(177,255);g.lineTo(239,255);g.lineTo(255,286);g.lineTo(162,286);g.closePath();
+ g.fillStyle='#250710';g.fill('evenodd');
+ g.save();g.translate(-5,-6);
+ g.beginPath();
+ g.moveTo(92,312);g.lineTo(207,78);g.lineTo(326,312);g.lineTo(265,312);g.lineTo(207,194);g.lineTo(151,312);g.closePath();
+ g.moveTo(177,255);g.lineTo(239,255);g.lineTo(255,286);g.lineTo(162,286);g.closePath();
+ g.fillStyle=chrome;g.fill('evenodd');g.restore();
+ // Red diagonal speed cut and small engraved highlight.
+ g.shadowColor='#f0183d';g.shadowBlur=20;
+ g.beginPath();g.moveTo(273,77);g.lineTo(365,37);g.lineTo(329,105);g.lineTo(290,122);g.closePath();g.fillStyle='#e51d3e';g.fill();
+ g.shadowBlur=0;g.beginPath();g.moveTo(282,80);g.lineTo(348,51);g.lineTo(323,91);g.closePath();g.fillStyle='#ffb4c0';g.fill();
+ // MIR uses a heavy forward-leaning display face with a dark extruded edge.
+ g.textAlign='left';g.textBaseline='middle';g.font='italic 900 218px Arial Black, Impact, sans-serif';
+ g.lineWidth=18;g.strokeStyle='#16070c';g.strokeText('MIR',365,190);
+ g.lineWidth=5;g.strokeStyle='#c7d4df';g.strokeText('MIR',365,190);
+ g.fillStyle=chrome;g.fillText('MIR',365,190);
+ // Fine diagonal glints across the metal.
  g.globalCompositeOperation='source-atop';
- const sheen=g.createLinearGradient(0,55,0,330);sheen.addColorStop(0,'rgba(255,255,255,.38)');sheen.addColorStop(.38,'rgba(255,255,255,0)');sheen.addColorStop(.78,'rgba(110,0,20,.08)');sheen.addColorStop(1,'rgba(255,210,210,.2)');
- g.fillStyle=sheen;g.fillText('MIR',455,188);g.globalCompositeOperation='source-over';
- const rule=g.createLinearGradient(230,0,970,0);rule.addColorStop(0,'rgba(160,25,45,0)');rule.addColorStop(.18,'#7d2636');rule.addColorStop(.5,'#d8dce2');rule.addColorStop(.82,'#7d2636');rule.addColorStop(1,'rgba(160,25,45,0)');
- g.fillStyle=rule;g.fillRect(260,326,680,3);
- g.font='600 43px Arial, sans-serif';g.textAlign='center';g.letterSpacing='15px';
- const subMetal=g.createLinearGradient(0,340,0,400);subMetal.addColorStop(0,'#fff');subMetal.addColorStop(.5,'#aeb5c0');subMetal.addColorStop(1,'#656d79');
- g.fillStyle=subMetal;g.shadowColor='#9b142b';g.shadowBlur=12;g.fillText('INDUSTRIES',600,375);
+ const shine=g.createLinearGradient(0,65,0,320);shine.addColorStop(0,'rgba(255,255,255,.42)');shine.addColorStop(.3,'rgba(255,255,255,0)');shine.addColorStop(.67,'rgba(5,18,28,.12)');shine.addColorStop(1,'rgba(255,255,255,.18)');
+ g.fillStyle=shine;g.fillText('MIR',365,190);g.globalCompositeOperation='source-over';
+ // Fast, asymmetric red-and-chrome underline; subtitle sits in its own clean lane.
+ g.shadowColor='#ed153b';g.shadowBlur=14;
+ g.fillStyle='#d7193d';g.beginPath();g.moveTo(370,324);g.lineTo(1000,324);g.lineTo(977,332);g.lineTo(370,332);g.closePath();g.fill();
+ g.shadowBlur=0;g.fillStyle='#dce5ed';g.fillRect(420,338,520,2);
+ g.font='700 34px Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.letterSpacing='16px';
+ const sub=g.createLinearGradient(0,350,0,397);sub.addColorStop(0,'#fff');sub.addColorStop(.5,'#8795a2');sub.addColorStop(1,'#e7edf3');
+ g.fillStyle=sub;g.fillText('INDUSTRIES',680,372);
+ // Tiny red serial mark adds an intentional industrial signature.
+ g.fillStyle='#e51d3e';g.fillRect(1030,354,5,35);g.fillRect(1042,363,3,26);
  g.restore();
  logoImage.src=c.toDataURL('image/png');
 }
