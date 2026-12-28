@@ -42,17 +42,19 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #actions{display:grid;grid-template-columns:repeat(2,auto);gap:8px;pointer-events:auto}#actions button{min-width:70px}
 @media(min-width:800px){#stick{width:140px;height:140px}#dot{left:47px;top:47px}#actions button{font-size:14px;padding:17px 23px}}
 
-/* AMIR logo: crop the empty canvas and blend its black photo background. */
+/* AMIR Industries mark: keep the circled A, replace the duplicate A + old word with enlarged MIR. */
 #starkSplash{background:#000!important;overflow:hidden}
 #starkSplash .amirMark{position:relative;width:min(1320px,100vw);aspect-ratio:3.35 / 1;overflow:hidden;display:block}
 #starkLogo{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 41%;mix-blend-mode:screen;filter:brightness(1.08) contrast(1.08) drop-shadow(0 0 22px #c9e5ff55)}
-/* Remove the duplicate A before MIR, preserving the Avengers A in its circle. */
-#starkSplash .amirMark:after{content:"";position:absolute;left:40.8%;top:25%;width:13.2%;height:39%;background:#000;pointer-events:none}
-@media(max-width:600px){#starkSplash .amirMark{width:100vw;aspect-ratio:3.1 / 1}#starkSplash .amirMark:after{left:40.5%;top:24%;width:13.6%;height:41%}}
+#starkSplash .amirMark:after{content:"";position:absolute;left:41.5%;top:20%;width:58.5%;height:66%;background:#000;pointer-events:none}
+#starkSplash .amirMIR{position:absolute;z-index:2;left:43.5%;top:24%;width:53%;height:47%;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:Impact,"Arial Black",sans-serif;font-size:clamp(76px,15.5vw,220px);font-weight:900;font-style:italic;letter-spacing:.025em;line-height:.9;background:linear-gradient(180deg,#fff 0%,#aebdca 24%,#f5f8fb 42%,#778797 58%,#e9f0f6 77%,#788897 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 1px #fff8) drop-shadow(0 0 12px #b9d8ff55);transform:skewX(-8deg)}
+#starkSplash .amirTopLine{position:absolute;z-index:3;left:43%;top:22%;width:53%;height:2.2%;background:linear-gradient(90deg,#aab8c5,#fff,#9aa9b7);clip-path:polygon(0 0,100% 0,94% 100%,3% 100%);filter:drop-shadow(0 0 5px #dcecff)}
+#starkSplash .amirBottomLine{position:absolute;z-index:3;left:45%;top:75%;width:48%;height:1.8%;background:linear-gradient(90deg,#aab8c5,#fff,#8d9cab);clip-path:polygon(0 0,100% 0,96% 100%,2% 100%);filter:drop-shadow(0 0 5px #dcecff)}
+@media(max-width:600px){#starkSplash .amirMark{width:100vw;aspect-ratio:3.1 / 1}#starkSplash .amirMIR{font-size:clamp(68px,17vw,150px);left:43%;width:54%;top:25%}#starkSplash .amirMark:after{left:41.5%;top:20%;width:58.5%;height:66%}}
 
 </style></head><body>
 <div id="starkSplash"><div class="amirMark">
-<img id="starkLogo" alt="AMIR INDUSTRIES original metallic logo"></div></div>
+<img id="starkLogo" alt="AMIR INDUSTRIES original metallic logo"><span class="amirMIR">MIR</span><span class="amirTopLine"></span><span class="amirBottomLine"></span></div></div>
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
 <div class="menuShot active" id="shotA"></div><div class="menuShot" id="shotB"></div>
