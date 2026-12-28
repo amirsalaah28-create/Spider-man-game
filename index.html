@@ -41,6 +41,15 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #dot{position:absolute;width:42px;height:42px;border-radius:50%;background:#d9f1ff;left:35px;top:35px}
 #actions{display:grid;grid-template-columns:repeat(2,auto);gap:8px;pointer-events:auto}#actions button{min-width:70px}
 @media(min-width:800px){#stick{width:140px;height:140px}#dot{left:47px;top:47px}#actions button{font-size:14px;padding:17px 23px}}
+
+/* AMIR logo: crop the empty canvas and blend its black photo background. */
+#starkSplash{background:#000!important;overflow:hidden}
+#starkSplash .amirMark{position:relative;width:min(1320px,100vw);aspect-ratio:3.35 / 1;overflow:hidden;display:block}
+#starkLogo{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 41%;mix-blend-mode:screen;filter:brightness(1.08) contrast(1.08) drop-shadow(0 0 22px #c9e5ff55)}
+/* Remove the duplicate A before MIR, preserving the Avengers A in its circle. */
+#starkSplash .amirMark:after{content:"";position:absolute;left:40.8%;top:25%;width:13.2%;height:39%;background:#000;pointer-events:none}
+@media(max-width:600px){#starkSplash .amirMark{width:100vw;aspect-ratio:3.1 / 1}#starkSplash .amirMark:after{left:40.5%;top:24%;width:13.6%;height:41%}}
+
 </style></head><body>
 <div id="starkSplash"><div class="amirMark">
 <img id="starkLogo" alt="AMIR INDUSTRIES original metallic logo"></div></div>
