@@ -238,7 +238,7 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 const status=document.getElementById('status'),overlay=document.getElementById('start');
 const logoImage=document.getElementById('starkLogo');
 const splash=document.getElementById('starkSplash');
-setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},850)},3200);
+setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent=window.THREE?'SELECT A MODE':'3D ENGINE NOT LOADED — CHECK INTERNET';},850)},3200);
 if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
 const logoParts=['./assets/amir-logo-1.txt','./assets/amir-logo-2.txt','./assets/amir-logo-3.txt','./assets/amir-logo-4a.txt','./assets/amir-logo-4b.txt','./assets/amir-logo-5.txt'];
 Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)throw new Error('logo part missing');return response.text();})))
