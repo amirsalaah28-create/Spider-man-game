@@ -321,7 +321,7 @@ for(let n=-8;n<=8;n++){const z=n*58;const road=new THREE.Mesh(new THREE.PlaneGeo
 // Instanced Manhattan-style blocks: varied silhouettes, four-sided windows, rooftop plant and street furniture.
 let seed=2026;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 const palette=[0x465b68,0x667783,0x8a8175,0x526b78,0x777f7d,0x3f5364,0x9a9387,0x59656b];
-const dummy=new THREE.Object3D();
+const dummy=new THREE.Object3D();const cityColliders=[];
 const buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78,metalness:.18}),180);
 const windows=new THREE.InstancedMesh(new THREE.BoxGeometry(1.35,1.65,.12),windowMat,14000);
 const roofs=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),roofMat,260);
@@ -333,7 +333,8 @@ const trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.2,2.3,7),ma
 let bi=0,wi=0,ri=0,ti=0,li=0,hi=0;
 for(let gx=-5;gx<=5;gx++)for(let gz=-7;gz<=7;gz++){
  const x=gx*58+29,z=gz*58+29;if(Math.abs(x)<42&&Math.abs(z)<42)continue;
- const w=23+rand()*4,d=23+rand()*4,h=28+rand()*112; // Keep every footprint inside its own lot with clearance from neighboring buildings and sidewalks.
+ const w=23+rand()*4,d=23+rand()*4,h=28+rand()*112;
+ cityColliders.push({x,z,halfW:w/2+.85,halfD:d/2+.85}); // Keep every footprint inside its own lot with clearance from neighboring buildings and sidewalks.
  dummy.position.set(x,h/2,z);dummy.scale.set(w,h,d);dummy.rotation.set(0,0,0);dummy.updateMatrix();buildings.setMatrixAt(bi,dummy.matrix);buildings.setColorAt(bi,new THREE.Color(palette[Math.floor(rand()*palette.length)]));bi++;
  // roof cap and two small mechanical units
  dummy.position.set(x,h+.9,z);dummy.scale.set(w*.94,1.8,d*.94);dummy.updateMatrix();roofs.setMatrixAt(ri++,dummy.matrix);
@@ -484,7 +485,11 @@ stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e
 // Drag the right side of the screen to turn the camera and aim.
 let look=false,lastX=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.38){look=true;lastX=e.clientX}});addEventListener('pointerup',()=>look=false);addEventListener('pointermove',e=>{if(look){yaw-=(e.clientX-lastX)*cameraSensitivity*(invertCamera?-1:1);lastX=e.clientX}});
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);if(started){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;const fw=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)),rt=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));player.addScaledVector(fw,f*17*dt);player.addScaledVector(rt,s*17*dt);player.x=Math.max(-300,Math.min(300,player.x));player.z=Math.max(-400,Math.min(400,player.z));if(!grounded){player.y+=jumpV*dt;jumpV-=22*dt;if(player.y<=0){player.y=0;jumpV=0;grounded=true}}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);if(started){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;const fw=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)),rt=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));const moveX=(fw.x*f+rt.x*s)*17*dt,moveZ=(fw.z*f+rt.z*s)*17*dt;
+ // Solid building footprints: resolve each axis separately so Spider-Man slides along walls instead of passing through them.
+ const blocked=(x,z)=>cityColliders.some(b=>x>b.x-b.halfW&&x<b.x+b.halfW&&z>b.z-b.halfD&&z<b.z+b.halfD);
+ const nextX=Math.max(-300,Math.min(300,player.x+moveX));if(!blocked(nextX,player.z))player.x=nextX;
+ const nextZ=Math.max(-400,Math.min(400,player.z+moveZ));if(!blocked(player.x,nextZ))player.z=nextZ;if(!grounded){player.y+=jumpV*dt;jumpV-=22*dt;if(player.y<=0){player.y=0;jumpV=0;grounded=true}}
 if(pulled){const dest=player.clone().add(new THREE.Vector3(0,1.4,-2));pulled.position.lerp(dest,Math.min(1,dt*2.6));if(pulled.position.distanceTo(dest)<1.4){pulled.position.copy(dest);pulled=null;status.textContent='TARGET PULLED TO YOU · AIM AGAIN'}}
 hero.position.copy(player);hero.rotation.y=yaw;const camPos=player.clone().add(new THREE.Vector3(Math.sin(yaw)*1.2,5.2,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),yaw));camera.position.lerp(camPos,Math.min(1,dt*5));camera.lookAt(player.clone().add(new THREE.Vector3(0,1.6,-3).applyAxisAngle(new THREE.Vector3(0,1,0),yaw)));
 if(pulled){const pts=[player.clone().add(new THREE.Vector3(0,2,0)),pulled.position.clone()];if(webLine)scene.remove(webLine);webLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),webLineMat);scene.add(webLine)}else if(webLine){scene.remove(webLine);webLine.geometry.dispose();webLine=null}
