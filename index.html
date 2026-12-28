@@ -304,18 +304,74 @@ const mat=(color,rough=.65,metal=0,extra={})=>new THREE.MeshStandardMaterial({co
 // Procedural environment map for broad PBR-style reflections.
 const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d'),grad=ex.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#77a9cf');grad.addColorStop(.48,'#e2e8e5');grad.addColorStop(.6,'#87989c');grad.addColorStop(1,'#263947');ex.fillStyle=grad;ex.fillRect(0,0,512,256);for(const x of [70,190,330,455]){const g=ex.createRadialGradient(x,70,2,x,70,70);g.addColorStop(0,'rgba(255,245,215,.95)');g.addColorStop(1,'rgba(255,245,215,0)');ex.fillStyle=g;ex.fillRect(x-75,0,150,150)}const env=new THREE.CanvasTexture(ec);env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.SRGBColorSpace;scene.environment=env;scene.environmentIntensity=.85;
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),mat(0x354650,.94));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-const roadMat=mat(0x252f38,.95),sideMat=mat(0x737d80,.9),windowMat=new THREE.MeshStandardMaterial({color:0x9ecfe3,emissive:0x315d78,emissiveIntensity:.48,roughness:.22,metalness:.35});
-for(let n=-5;n<=5;n++){const road=new THREE.Mesh(new THREE.PlaneGeometry(16,900),roadMat);road.rotation.x=-Math.PI/2;road.position.set(n*58,0,0);scene.add(road);const sidewalk=new THREE.Mesh(new THREE.PlaneGeometry(5,900),sideMat);sidewalk.rotation.x=-Math.PI/2;sidewalk.position.set(n*58+11,0.015,0);scene.add(sidewalk)}
-for(let z=-420;z<=420;z+=58){const road=new THREE.Mesh(new THREE.PlaneGeometry(900,16),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,.005,z);scene.add(road)}
-// GPU instancing: one draw call for the repeated city massing and another for thousands of lit windows.
-let seed=19;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
-const palette=[0x425c70,0x61798a,0x77858b,0x4b6578,0x8a8175,0x52666a];
-const dummy=new THREE.Object3D(),buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.74,metalness:.16}),260),windows=new THREE.InstancedMesh(new THREE.BoxGeometry(1.25,1.8,.12),windowMat,3600);
-let bi=0,wi=0;
-for(let x=-290;x<=290;x+=58)for(let z=-290;z<=290;z+=58){if(Math.abs(x)<48&&Math.abs(z)<48)continue;const w=27+rand()*17,d=27+rand()*17,h=22+rand()*100;dummy.position.set(x,h/2,z);dummy.scale.set(w,h,d);dummy.updateMatrix();buildings.setMatrixAt(bi,dummy.matrix);buildings.setColorAt(bi,new THREE.Color(palette[Math.floor(rand()*palette.length)]));bi++;
-for(let y=5;y<h-3;y+=6)for(let xx=-w/2+3;xx<w/2-2;xx+=5){if(wi>=3600)break;dummy.position.set(x+xx,y,z+d/2+.08);dummy.scale.set(1,1,1);dummy.updateMatrix();windows.setMatrixAt(wi++,dummy.matrix)}
+const roadMat=mat(0x252c33,.96),sideMat=mat(0x858b8b,.9),curbMat=mat(0xb8b9ae,.92),windowMat=new THREE.MeshStandardMaterial({color:0xa8d9ee,emissive:0x47718b,emissiveIntensity:.52,roughness:.25,metalness:.22});
+const lineMat=mat(0xd8d4b8,.8),roofMat=mat(0x333d43,.85),lampMat=mat(0x202a31,.45,.55),treeMat=mat(0x315c43,.9);
+const roadGroup=new THREE.Group();scene.add(roadGroup);
+for(let n=-5;n<=5;n++){
+ const x=n*58;
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(17,1000),roadMat);road.rotation.x=-Math.PI/2;road.position.set(x,0,0);roadGroup.add(road);
+ for(const side of [-1,1]){
+  const sidewalk=new THREE.Mesh(new THREE.PlaneGeometry(5,1000),sideMat);sidewalk.rotation.x=-Math.PI/2;sidewalk.position.set(x+side*12,.018,0);roadGroup.add(sidewalk);
+  const curb=new THREE.Mesh(new THREE.BoxGeometry(.42,.22,1000),curbMat);curb.position.set(x+side*9.35,.08,0);roadGroup.add(curb);
+ }
+ const dash=new THREE.InstancedMesh(new THREE.BoxGeometry(.16,.025,4.2),lineMat,24);const o=new THREE.Object3D();let di=0;
+ for(let z=-460;z<=460;z+=38){o.position.set(x,.025,z);o.updateMatrix();dash.setMatrixAt(di++,o.matrix)}dash.count=di;roadGroup.add(dash);
 }
-buildings.count=bi;windows.count=wi;scene.add(buildings,windows);buildings.instanceMatrix.needsUpdate=true;windows.instanceMatrix.needsUpdate=true;
+for(let n=-8;n<=8;n++){const z=n*58;const road=new THREE.Mesh(new THREE.PlaneGeometry(1100,17),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,.006,z);roadGroup.add(road)}
+// Instanced Manhattan-style blocks: varied silhouettes, four-sided windows, rooftop plant and street furniture.
+let seed=2026;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+const palette=[0x465b68,0x667783,0x8a8175,0x526b78,0x777f7d,0x3f5364,0x9a9387,0x59656b];
+const dummy=new THREE.Object3D();
+const buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78,metalness:.18}),180);
+const windows=new THREE.InstancedMesh(new THREE.BoxGeometry(1.35,1.65,.12),windowMat,14000);
+const roofs=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),roofMat,260);
+const trim=new THREE.InstancedMesh(new THREE.BoxGeometry(.32,1,.22),new THREE.MeshStandardMaterial({color:0xb2b7b4,roughness:.55,metalness:.28}),2200);
+const lamps=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.13,5,8),lampMat,180);
+const lampHeads=new THREE.InstancedMesh(new THREE.BoxGeometry(.85,.14,.3),new THREE.MeshStandardMaterial({color:0xffe5a7,emissive:0xffc66b,emissiveIntensity:1.1}),180);
+const trees=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),treeMat,180);
+const trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.2,2.3,7),mat(0x594331,.95),180);
+let bi=0,wi=0,ri=0,ti=0,li=0,hi=0;
+for(let gx=-5;gx<=5;gx++)for(let gz=-7;gz<=7;gz++){
+ const x=gx*58+29,z=gz*58+29;if(Math.abs(x)<42&&Math.abs(z)<42)continue;
+ const w=27+rand()*8,d=27+rand()*8,h=28+rand()*112;
+ dummy.position.set(x,h/2,z);dummy.scale.set(w,h,d);dummy.rotation.set(0,0,0);dummy.updateMatrix();buildings.setMatrixAt(bi,dummy.matrix);buildings.setColorAt(bi,new THREE.Color(palette[Math.floor(rand()*palette.length)]));bi++;
+ // roof cap and two small mechanical units
+ dummy.position.set(x,h+.9,z);dummy.scale.set(w*.94,1.8,d*.94);dummy.updateMatrix();roofs.setMatrixAt(ri++,dummy.matrix);
+ for(let q=0;q<2;q++){dummy.position.set(x+(q?1:-1)*w*.22,h+2.2,z+(rand()-.5)*d*.3);dummy.scale.set(4,2.5,3.5);dummy.updateMatrix();roofs.setMatrixAt(ri++,dummy.matrix)}
+ // Four illuminated window elevations, spaced in a regular architectural grid.
+ for(let y=5;y<h-3;y+=6){
+  for(let xx=-w/2+3;xx<w/2-1;xx+=4.7){
+   for(const side of [-1,1]){
+    if(wi>=14000)break;
+    dummy.position.set(x+xx,y,z+side*(d/2+.08));dummy.scale.set(1.35,1.65,.12);dummy.rotation.y=0;dummy.updateMatrix();windows.setMatrixAt(wi++,dummy.matrix);
+   }
+  }
+  for(let zz=-d/2+3;zz<d/2-1;zz+=4.7){
+   for(const side of [-1,1]){
+    if(wi>=14000)break;
+    dummy.position.set(x+side*(w/2+.08),y,z+zz);dummy.scale.set(1.35,1.65,.12);dummy.rotation.y=Math.PI/2;dummy.updateMatrix();windows.setMatrixAt(wi++,dummy.matrix);
+   }
+  }
+ }
+ // Vertical facade piers add depth and break up the flat box silhouettes.
+ for(let xx=-w/2+1;xx<=w/2;xx+=9){
+  dummy.position.set(x+xx,h/2,z+d/2+.16);dummy.scale.set(.32,h,.22);dummy.rotation.y=0;dummy.updateMatrix();trim.setMatrixAt(ti++,dummy.matrix);
+ }
+ // Sidewalk trees and lamps are sparse to keep the streets readable.
+ if(gz%2===0&&gx%2===0){
+  const tx=x-w/2-4,tz=z;
+  dummy.position.set(tx,1.15,tz);dummy.scale.set(.22,1,.22);dummy.updateMatrix();trunks.setMatrixAt(li++,dummy.matrix);
+  dummy.position.set(tx,3.3,tz);dummy.scale.set(2.2,2.8,2.2);dummy.updateMatrix();trees.setMatrixAt(hi++,dummy.matrix);
+ }
+}
+for(let z=-400;z<=400;z+=116)for(let side of [-1,1]){
+ const x=side*20;
+ dummy.position.set(x,2.5,z);dummy.scale.set(1,1,1);dummy.updateMatrix();lamps.setMatrixAt((z+400)/116*2+(side===1?1:0),dummy.matrix);
+ dummy.position.set(x+.35,5,z);dummy.scale.set(1,1,1);dummy.updateMatrix();lampHeads.setMatrixAt((z+400)/116*2+(side===1?1:0),dummy.matrix);
+}
+buildings.count=bi;windows.count=wi;roofs.count=ri;trim.count=ti;trees.count=hi;trunks.count=li;lamps.count=lampHeads.count=16;
+scene.add(buildings,windows,roofs,trim,trees,trunks,lamps,lampHeads);
+for(const mesh of [buildings,windows,roofs,trim,trees,trunks,lamps,lampHeads]){mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=mesh!==windows;mesh.receiveShadow=true}
 // Atmospheric shafts: transparent light volumes (a lightweight volumetric-light approximation).
 const beamMat=new THREE.MeshBasicMaterial({color:0xffefc4,transparent:true,opacity:.075,depthWrite:false,side:THREE.DoubleSide});
 for(let i=0;i<5;i++){const beam=new THREE.Mesh(new THREE.ConeGeometry(18+i*5,170,24,1,true),beamMat);beam.position.set(-95+i*48,82,-90-i*28);beam.rotation.z=Math.PI;scene.add(beam)}
