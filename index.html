@@ -260,7 +260,7 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   const edge=ectx.createLinearGradient(0,0,296,0);
   edge.addColorStop(0,'rgba(255,255,255,1)');edge.addColorStop(.90,'rgba(255,255,255,1)');edge.addColorStop(1,'rgba(255,255,255,0)');
   ectx.fillStyle=edge;ectx.fillRect(0,0,296,320);ectx.globalCompositeOperation='source-over';
-  ctx.drawImage(emblem,0,0,296,320,95,75,205,198);
+  ctx.drawImage(emblem,0,0,296,320,85,78,195,190);
   // Keep the left area black and shorten the metallic rule above MIR.
   ctx.drawImage(original,330,72,650,34,300,72,600,25);
   // Enlarge only the original metallic MIR lettering; omit the duplicate A.
