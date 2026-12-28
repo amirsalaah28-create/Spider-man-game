@@ -1,58 +1,81 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Spider-Man — Basic Test</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Spider-Man First Light — 3D Test</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b2b;color:white;font-family:Arial}canvas{display:block;width:100%;height:100%;touch-action:none}
-#start{position:fixed;inset:0;display:grid;place-items:center;background:#071321eF;z-index:5}
-#panel{padding:28px 22px;text-align:center;background:#142b42;border:1px solid #79bce8;border-radius:18px;max-width:340px}
-button{border:0;border-radius:12px;background:#d92742;color:white;font-weight:bold;padding:15px 24px;font-size:16px;touch-action:manipulation}
-#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;font-size:13px;text-shadow:0 2px 4px #000}
-#controls{position:fixed;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8db5d0;color:white;font-family:Arial}canvas{display:block;touch-action:none}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 2px 5px #000;font-size:12px;z-index:2}
+#status{color:#bdeaff;text-align:right}#cross{position:fixed;left:50%;top:45%;width:20px;height:20px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #111}#cross:before{width:2px;height:20px;left:9px}#cross:after{height:2px;width:20px;top:9px}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#071321d9;z-index:5}#panel{padding:25px 22px;text-align:center;background:#142b42;border:1px solid #79bce8;border-radius:18px;max-width:350px;margin:18px}
+button{border:1px solid #bdeaff66;border-radius:12px;background:#d92742;color:white;font-weight:bold;padding:14px 17px;font-size:13px;touch-action:manipulation}
+#enter{font-size:16px;padding:15px 25px}
+#controls{position:fixed;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:3}
 #stick{width:116px;height:116px;border:2px solid #c5eaff99;border-radius:50%;background:#477da455;pointer-events:auto;touch-action:none;position:relative}
 #dot{position:absolute;width:42px;height:42px;border-radius:50%;background:#d9f1ff;left:35px;top:35px}
-#actions{display:flex;gap:10px;pointer-events:auto}#actions button{padding:14px 16px;font-size:12px}
-</style>
-</head>
-<body>
-<canvas id="game"></canvas>
-<div id="hud"><b>SPIDER-MAN · BASIC TEST</b><span id="status">READY</span></div>
-<div id="start"><div id="panel"><h1>FIRST LIGHT</h1><p>Temporary basic test build. Tap below to enter the city.</p><button id="enter">ENTER THE CITY</button></div></div>
-<div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB</button></div></div>
+#actions{display:grid;grid-template-columns:repeat(2,auto);gap:8px;pointer-events:auto}#actions button{min-width:70px}
+@media(min-width:800px){#stick{width:140px;height:140px}#dot{left:47px;top:47px}#actions button{font-size:14px;padding:17px 23px}}
+</style></head><body>
+<div id="hud"><b>SPIDER-MAN · FIRST LIGHT 3D</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
+<div id="start"><div id="panel"><h1>FIRST LIGHT</h1><p>Instanced city · PBR-style surfaces · atmospheric lighting · web pull test.</p><button id="enter">ENTER THE CITY</button></div></div>
+<div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=> {
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const status=document.getElementById('status'),overlay=document.getElementById('start');
-let W=0,H=0,dpr=1,started=false;
-function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener('resize',resize);resize();
-let px=0,pz=0,vy=0,jumpZ=0,webFlash=0,joy={x:0,y:0},keys={};
-const buildings=[];
-for(let z=-5;z<18;z++)for(let x=-5;x<6;x++){if(Math.abs(x)<2&&z<5)continue;buildings.push({x:x*100,z:z*95,w:55+((x*z+100)%25),h:90+Math.abs((x*37+z*19)%170)})}
-function draw(){
-ctx.clearRect(0,0,W,H);
-const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#78a9c7');sky.addColorStop(1,'#d4d5c6');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-const horizon=H*.62;ctx.fillStyle='#34434a';ctx.fillRect(0,horizon,W,H-horizon);
-const scale=Math.min(W,H)/430,camX=px,camZ=pz;
-for(const b of buildings){let dx=b.x-camX,dz=b.z-camZ+280;if(dz<20||dz>900)continue;let s=scale*260/dz;let sx=W/2+dx*s,base=horizon+(jumpZ*1.5)*s,ww=b.w*s,hh=b.h*s;if(sx+ww<0||sx-ww>W)continue;
-ctx.fillStyle='#263e54';ctx.fillRect(sx-ww/2,base-hh,ww,hh);ctx.fillStyle='#7799a8';for(let yy=base-hh+8*s;yy<base-5*s;yy+=15*s)for(let xx=sx-ww/2+5*s;xx<sx+ww/2-3*s;xx+=12*s){ctx.fillRect(xx,yy,5*s,7*s)}ctx.fillStyle='#182d40';ctx.fillRect(sx-ww/2,base-hh,ww,3*s)}
-// road perspective
-ctx.strokeStyle='#e5d8a5';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W*.5-3,horizon);ctx.lineTo(0,H);ctx.moveTo(W*.5+3,horizon);ctx.lineTo(W,H);ctx.stroke();
-const heroY=H*.70-jumpZ;
-ctx.fillStyle='#07152266';ctx.beginPath();ctx.ellipse(W/2,H*.72,20,7,0,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#c91e36';ctx.fillRect(W/2-13,heroY-48,26,32);ctx.fillStyle='#173f80';ctx.fillRect(W/2-12,heroY-17,10,22);ctx.fillRect(W/2+2,heroY-17,10,22);ctx.fillStyle='#c91e36';ctx.beginPath();ctx.arc(W/2,heroY-57,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='white';ctx.fillRect(W/2-8,heroY-60,5,3);ctx.fillRect(W/2+3,heroY-60,5,3);
-if(webFlash>0){ctx.strokeStyle='white';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2,heroY-55);ctx.lineTo(W*.72,H*.2);ctx.stroke();webFlash--}
+if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('enter').disabled=true;return}
+const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc5dc);scene.fog=new THREE.FogExp2(0x9fc5dc,.00165);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1200);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xcdeaff,0x334354,1.8));
+const sun=new THREE.DirectionalLight(0xffedcf,3.1);sun.position.set(-100,150,90);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-150;sun.shadow.camera.right=150;sun.shadow.camera.top=150;sun.shadow.camera.bottom=-150;scene.add(sun);
+const mat=(color,rough=.65,metal=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,...extra});
+// Procedural environment map for broad PBR-style reflections.
+const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d'),grad=ex.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#77a9cf');grad.addColorStop(.48,'#e2e8e5');grad.addColorStop(.6,'#87989c');grad.addColorStop(1,'#263947');ex.fillStyle=grad;ex.fillRect(0,0,512,256);for(const x of [70,190,330,455]){const g=ex.createRadialGradient(x,70,2,x,70,70);g.addColorStop(0,'rgba(255,245,215,.95)');g.addColorStop(1,'rgba(255,245,215,0)');ex.fillStyle=g;ex.fillRect(x-75,0,150,150)}const env=new THREE.CanvasTexture(ec);env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.SRGBColorSpace;scene.environment=env;scene.environmentIntensity=.85;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),mat(0x354650,.94));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+const roadMat=mat(0x252f38,.95),sideMat=mat(0x737d80,.9),windowMat=new THREE.MeshStandardMaterial({color:0x9ecfe3,emissive:0x315d78,emissiveIntensity:.48,roughness:.22,metalness:.35});
+for(let n=-5;n<=5;n++){const road=new THREE.Mesh(new THREE.PlaneGeometry(16,900),roadMat);road.rotation.x=-Math.PI/2;road.position.set(n*58,0,0);scene.add(road);const sidewalk=new THREE.Mesh(new THREE.PlaneGeometry(5,900),sideMat);sidewalk.rotation.x=-Math.PI/2;sidewalk.position.set(n*58+11,0.015,0);scene.add(sidewalk)}
+for(let z=-420;z<=420;z+=58){const road=new THREE.Mesh(new THREE.PlaneGeometry(900,16),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,.005,z);scene.add(road)}
+// GPU instancing: one draw call for the repeated city massing and another for thousands of lit windows.
+let seed=19;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+const palette=[0x425c70,0x61798a,0x77858b,0x4b6578,0x8a8175,0x52666a];
+const dummy=new THREE.Object3D(),buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.74,metalness:.16}),260),windows=new THREE.InstancedMesh(new THREE.BoxGeometry(1.25,1.8,.12),windowMat,3600);
+let bi=0,wi=0;
+for(let x=-290;x<=290;x+=58)for(let z=-290;z<=290;z+=58){if(Math.abs(x)<48&&Math.abs(z)<48)continue;const w=27+rand()*17,d=27+rand()*17,h=22+rand()*100;dummy.position.set(x,h/2,z);dummy.scale.set(w,h,d);dummy.updateMatrix();buildings.setMatrixAt(bi,dummy.matrix);buildings.setColorAt(bi,new THREE.Color(palette[Math.floor(rand()*palette.length)]));bi++;
+for(let y=5;y<h-3;y+=6)for(let xx=-w/2+3;xx<w/2-2;xx+=5){if(wi>=3600)break;dummy.position.set(x+xx,y,z+d/2+.08);dummy.scale.set(1,1,1);dummy.updateMatrix();windows.setMatrixAt(wi++,dummy.matrix)}
 }
-function frame(){if(started){let f=(keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0)-joy.y;let s=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+joy.x;pz+=f*3;px+=s*3;if(jumpZ>0||vy>0){jumpZ+=vy;vy-=.7;if(jumpZ<0){jumpZ=0;vy=0}}draw()}requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-document.getElementById('enter').addEventListener('click',()=>{started=true;overlay.remove();status.textContent='CITY LOADED · MOVE WITH JOYSTICK';draw()});
-document.getElementById('jump').addEventListener('click',()=>{if(jumpZ===0){vy=10;status.textContent='JUMP'}});document.getElementById('web').addEventListener('click',()=>{webFlash=18;status.textContent='WEB TEST'});
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'&&jumpZ===0)vy=10});addEventListener('keyup',e=>keys[e.code]=false);
+buildings.count=bi;windows.count=wi;scene.add(buildings,windows);buildings.instanceMatrix.needsUpdate=true;windows.instanceMatrix.needsUpdate=true;
+// Atmospheric shafts: transparent light volumes (a lightweight volumetric-light approximation).
+const beamMat=new THREE.MeshBasicMaterial({color:0xffefc4,transparent:true,opacity:.075,depthWrite:false,side:THREE.DoubleSide});
+for(let i=0;i<5;i++){const beam=new THREE.Mesh(new THREE.ConeGeometry(18+i*5,170,24,1,true),beamMat);beam.position.set(-95+i*48,82,-90-i*28);beam.rotation.z=Math.PI;scene.add(beam)}
+// Smooth high-segment hero geometry; browser WebGL does not expose hardware ray tracing or a true subdivision modifier.
+const hero=new THREE.Group();scene.add(hero);const suit=mat(0xb51f35,.38,.16),blue=mat(0x173e78,.42,.12),white=mat(0xf1f6ff,.2,.12);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.95,8,20),suit);torso.position.y=1.55;torso.castShadow=true;hero.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.37,32,24),suit);head.position.y=2.47;hero.add(head);
+for(const side of [-1,1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.12,20,14),white);eye.scale.set(.7,1.25,.35);eye.position.set(side*.15,2.5,.31);hero.add(eye)}
+const legs=[];for(const side of [-1,1]){const pivot=new THREE.Group();pivot.position.set(side*.22,1.05,0);hero.add(pivot);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.78,7,16),blue);leg.position.y=-.43;pivot.add(leg);legs.push(pivot)}
+for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.72,7,16),suit);arm.position.set(side*.58,1.65,0);arm.rotation.z=side*.2;hero.add(arm)}
+// A few clear web-pull targets. Aim with the center reticle; WEB PULL reels the selected object to the player.
+const targets=[];const targetMat=mat(0xe4a83a,.32,.24,{emissive:0x4b2100,emissiveIntensity:.22});
+for(let i=0;i<9;i++){const box=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.4,2.4),targetMat.clone());box.position.set((i%3-1)*10,1.2,-22-Math.floor(i/3)*17);box.castShadow=true;box.userData.webTarget=true;scene.add(box);targets.push(box)}
+const raycaster=new THREE.Raycaster();const center=new THREE.Vector2(0,0);let pulled=null,webLine=null,webLineMat=new THREE.LineBasicMaterial({color:0xffffff}),jumpV=0,grounded=true;
+let player=new THREE.Vector3(0,0,9),yaw=0,joy={x:0,y:0},keys={},started=false;
+const forward=new THREE.Vector3();
+function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(targets,false);if(!hits.length){status.textContent='AIM AT A GOLD OBJECT · THEN WEB PULL';return}pulled=hits[0].object;status.textContent='WEB ATTACHED · OBJECT REELING IN'}
+function jump(){if(grounded){jumpV=9;grounded=false}}
+document.getElementById('web').addEventListener('click',fireWeb);document.getElementById('jump').addEventListener('click',jump);
+document.getElementById('enter').addEventListener('click',()=>{started=true;overlay.remove();status.textContent='CITY READY · AIM AT A GOLD OBJECT';});
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')jump();if(e.code==='KeyE')fireWeb()});addEventListener('keyup',e=>keys[e.code]=false);
 const stick=document.getElementById('stick'),dot=document.getElementById('dot');let dragging=false;
-function setJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,m=Math.min(38,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);joy={x:Math.cos(a)*m/38,y:Math.sin(a)*m/38};dot.style.transform='translate('+joy.x*38+'px,'+joy.y*38+'px)'}
+function setJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,m=Math.min(40,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);joy={x:Math.cos(a)*m/40,y:Math.sin(a)*m/40};dot.style.transform='translate('+joy.x*40+'px,'+joy.y*40+'px)'}
 stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e.pointerId);setJoy(e)});stick.addEventListener('pointermove',e=>{if(dragging)setJoy(e)});function stop(){dragging=false;joy={x:0,y:0};dot.style.transform='translate(0,0)'}stick.addEventListener('pointerup',stop);stick.addEventListener('pointercancel',stop);
+// Drag the right side of the screen to turn the camera and aim.
+let look=false,lastX=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.38){look=true;lastX=e.clientX}});addEventListener('pointerup',()=>look=false);addEventListener('pointermove',e=>{if(look){yaw-=(e.clientX-lastX)*.006;lastX=e.clientX}});
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);if(started){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;const fw=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)),rt=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));player.addScaledVector(fw,f*17*dt);player.addScaledVector(rt,s*17*dt);player.x=Math.max(-300,Math.min(300,player.x));player.z=Math.max(-400,Math.min(400,player.z));if(!grounded){player.y+=jumpV*dt;jumpV-=22*dt;if(player.y<=0){player.y=0;jumpV=0;grounded=true}}
+if(pulled){const dest=player.clone().add(new THREE.Vector3(0,1.4,-2));pulled.position.lerp(dest,Math.min(1,dt*2.6));if(pulled.position.distanceTo(dest)<1.4){pulled.position.copy(dest);pulled=null;status.textContent='TARGET PULLED TO YOU · AIM AGAIN'}}
+hero.position.copy(player);hero.rotation.y=yaw;const camPos=player.clone().add(new THREE.Vector3(Math.sin(yaw)*1.2,5.2,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),yaw));camera.position.lerp(camPos,Math.min(1,dt*5));camera.lookAt(player.clone().add(new THREE.Vector3(0,1.6,-3).applyAxisAngle(new THREE.Vector3(0,1,0),yaw)));
+if(pulled){const pts=[player.clone().add(new THREE.Vector3(0,2,0)),pulled.position.clone()];if(webLine)scene.remove(webLine);webLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),webLineMat);scene.add(webLine)}else if(webLine){scene.remove(webLine);webLine.geometry.dispose();webLine=null}
+}renderer.render(scene,camera)}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
-</script>
-</body></html>
+</script></body></html>
