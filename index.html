@@ -257,7 +257,7 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   ctx.drawImage(original,0,76,1000,34,0,76,1000,34);
   // Composite the emblem from the same source, feathering its join so it blends into MIR instead of looking pasted on.
   const emblem=document.createElement('canvas');emblem.width=330;emblem.height=320;
-  const ectx=emblem.getContext('2d');ectx.drawImage(original,0,0,330,320);
+  const ectx=emblem.getContext('2d');ectx.drawImage(original,0,0,330,320,0,0,330,320);
   ectx.globalCompositeOperation='destination-in';
   const edge=ectx.createLinearGradient(0,0,330,0);
   edge.addColorStop(0,'rgba(255,255,255,1)');edge.addColorStop(.94,'rgba(255,255,255,1)');edge.addColorStop(1,'rgba(255,255,255,0)');
