@@ -260,9 +260,9 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   const edge=ectx.createLinearGradient(0,0,296,0);
   edge.addColorStop(0,'rgba(255,255,255,1)');edge.addColorStop(.90,'rgba(255,255,255,1)');edge.addColorStop(1,'rgba(255,255,255,0)');
   ectx.fillStyle=edge;ectx.fillRect(0,0,296,320);ectx.globalCompositeOperation='source-over';
-  ctx.drawImage(emblem,0,0,296,320,8,49,258,250);
-  // Restore the thin metallic rule above MIR from the original artwork.
-  ctx.drawImage(original,330,72,650,34,300,72,650,34);
+  ctx.drawImage(emblem,0,0,296,320,0,75,205,198);
+  // Extend the metallic rule leftward so it meets the circled A opening.
+  ctx.drawImage(original,330,72,650,34,205,72,745,34);
   // Enlarge only the original metallic MIR lettering; omit the duplicate A.
   ctx.drawImage(original,460,108,450,122,300,101,600,146);
   // Keep INDUSTRIES from the untouched source at its original baseline.
