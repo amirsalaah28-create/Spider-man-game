@@ -221,8 +221,18 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #starkSplash{position:fixed!important;inset:0!important;z-index:20000!important;display:grid!important;place-items:center!important;background:#000!important;opacity:1;transition:opacity .8s ease!important}
 #starkLogo{position:relative!important;inset:auto!important;display:block!important;width:min(1120px,96vw)!important;height:auto!important;max-height:78vh!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;mix-blend-mode:normal!important;filter:none!important}
 @media(max-width:600px){#starkLogo{width:98vw!important;max-height:70vh!important;clip-path:none!important}}
+/* Restore the original Stark Industries atom insignia from the first intro design. */
+#starkSplash{background:#000!important;display:grid!important;place-items:center!important}
+#starkLogo{display:none!important}
+#originalStarkLogo{display:block;width:min(430px,78vw);height:auto;filter:drop-shadow(0 0 12px #9ecfff55)}
 </style></head><body>
-<div id="starkSplash"><img id="starkLogo" alt="AMIR Industries metallic logo"></div>
+<div id="starkSplash"><img id="starkLogo" alt="" aria-hidden="true"><svg id="originalStarkLogo" viewBox="0 0 520 230" role="img" aria-label="Stark Industries logo">
+<g fill="none" stroke="#f4f8ff" stroke-width="5">
+<circle cx="260" cy="83" r="62"/><circle cx="260" cy="83" r="48" stroke-width="2.5"/>
+<path d="M260 20V146M197 83H323M215 38L305 128M305 38L215 128" stroke-width="2.5"/>
+<path d="M260 33L274 70L312 83L274 96L260 133L246 96L208 83L246 70Z" stroke-width="3"/>
+<path d="M160 166H360M180 178H340" stroke-width="3"/>
+</g><text x="260" y="211" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7" text-anchor="middle">STARK INDUSTRIES</text></svg></div>
 
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
