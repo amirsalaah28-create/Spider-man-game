@@ -253,10 +253,13 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
  original.onload=()=>{
   const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=320;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,1000,320);
-  ctx.drawImage(original,0,0,1000,320);
-  // Keep the circled A; move the complete original M-I-R artwork, rules and INDUSTRIES line left as one untouched crop.
-  ctx.fillStyle='#000';ctx.fillRect(330,0,670,320);
-  ctx.drawImage(original,470,0,530,320,330,0,530,320);
+  // Keep the original metallic top rule, but scale the Avengers-style A emblem down so it clears INDUSTRIES.
+  ctx.drawImage(original,0,76,1000,34,0,76,1000,34);
+  ctx.drawImage(original,0,0,330,320,12,29,270,262);
+  // Remove the duplicate A completely; enlarge only the original metallic MIR lettering.
+  ctx.drawImage(original,460,108,450,122,300,101,600,146);
+  // Restore INDUSTRIES from the untouched source at its original size and baseline.
+  ctx.drawImage(original,320,230,620,62,350,230,620,62);
   logoImage.src=canvas.toDataURL('image/png');
  };
  original.onerror=()=>{logoImage.style.display='none';};
