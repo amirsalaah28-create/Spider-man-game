@@ -260,16 +260,33 @@ const status=document.getElementById('status'),overlay=document.getElementById('
 let gameLanguage='en';
 const languageNames={en:'English',ar:'العربية',fr:'Français',es:'Español'};
 const translations={
- en:{'FREE SWINGING':'FREE SWINGING','STORY MODE':'STORY MODE','BATTLE MODE':'BATTLE MODE','SUITS':'SUITS','JUMP':'JUMP','WEB PULL':'WEB PULL','GAME SETTINGS':'GAME SETTINGS','GRAPHICS':'GRAPHICS','Choose the visual quality and shadow detail for the game.':'Choose the visual quality and shadow detail for the game.','CAMERA':'CAMERA','Adjust how quickly the camera turns while you drag the screen.':'Adjust how quickly the camera turns while you drag the screen.','Sensitivity':'Sensitivity','Reverse horizontal look':'Reverse horizontal look','MAIN MENU':'MAIN MENU','BACK TO GAME':'BACK TO GAME','LOW':'LOW','MEDIUM':'MEDIUM','HIGH':'HIGH','BACK':'BACK','START STORY':'START STORY','TRAINING':'TRAINING','CLASSIC SUIT · SELECTED':'CLASSIC SUIT · SELECTED','Story mode is being built. Your choices will shape the story and its ending.':'Story mode is being built. Your choices will shape the story and its ending.','Combat training arena · coming in the next gameplay build.':'Combat training arena · coming in the next gameplay build.','Suit selection preview. More suits will be added as the game grows.':'Suit selection preview. More suits will be added as the game grows.','SELECT A MODE':'SELECT A MODE','FREE SWINGING · CITY READY':'FREE SWINGING · CITY READY','AIM AT A GOLD OBJECT · THEN WEB PULL':'AIM AT A GOLD OBJECT · THEN WEB PULL','WEB ATTACHED · OBJECT REELING IN':'WEB ATTACHED · OBJECT REELING IN','LANGUAGE':'LANGUAGE'},
- ar:{'FREE SWINGING':'التجول الحر','STORY MODE':'طور القصة','BATTLE MODE':'طور القتال','SUITS':'الأزياء','JUMP':'قفز','WEB PULL':'سحب بالشبكة','GAME SETTINGS':'إعدادات اللعبة','GRAPHICS':'الجرافيكس','Choose the visual quality and shadow detail for the game.':'اختر جودة الرسومات والظلال في اللعبة.','CAMERA':'الكاميرا','Adjust how quickly the camera turns while you drag the screen.':'تحكم في سرعة دوران الكاميرا عند سحب الشاشة.','Sensitivity':'الحساسية','Reverse horizontal look':'عكس حركة الكاميرا الأفقية','MAIN MENU':'القائمة الرئيسية','BACK TO GAME':'العودة إلى اللعبة','LOW':'منخفض','MEDIUM':'متوسط','HIGH':'مرتفع','BACK':'رجوع','START STORY':'ابدأ القصة','TRAINING':'التدريب','CLASSIC SUIT · SELECTED':'الزي الكلاسيكي · محدد','Story mode is being built. Your choices will shape the story and its ending.':'طور القصة ما زال قيد التطوير. اختياراتك ستؤثر في أحداث القصة ونهايتها.','Combat training arena · coming in the next gameplay build.':'ساحة التدريب القتالي ستتوفر في تحديث قادم.','Suit selection preview. More suits will be added as the game grows.':'معاينة اختيار الأزياء. ستُضاف أزياء أخرى لاحقًا.','SELECT A MODE':'اختر طور اللعب','FREE SWINGING · CITY READY':'التجول الحر · المدينة جاهزة','AIM AT A GOLD OBJECT · THEN WEB PULL':'وجّه المؤشر نحو جسم ذهبي ثم اسحبه بالشبكة','WEB ATTACHED · OBJECT REELING IN':'تم ربط الشبكة · يتم سحب الجسم','LANGUAGE':'اللغة'},
- fr:{'FREE SWINGING':'BALANCEMENT LIBRE','STORY MODE':'MODE HISTOIRE','BATTLE MODE':'MODE COMBAT','SUITS':'COSTUMES','JUMP':'SAUT','WEB PULL':'ATTIRER AVEC LA TOILE','GAME SETTINGS':'PARAMÈTRES DU JEU','GRAPHICS':'GRAPHISMES','Choose the visual quality and shadow detail for the game.':'Choisissez la qualité visuelle et les ombres du jeu.','CAMERA':'CAMÉRA','Adjust how quickly the camera turns while you drag the screen.':'Réglez la vitesse de rotation de la caméra en faisant glisser l’écran.','Sensitivity':'Sensibilité','Reverse horizontal look':'Inverser la caméra horizontalement','MAIN MENU':'MENU PRINCIPAL','BACK TO GAME':'RETOUR AU JEU','LOW':'FAIBLE','MEDIUM':'MOYEN','HIGH':'ÉLEVÉ','BACK':'RETOUR','START STORY':'COMMENCER','TRAINING':'ENTRAÎNEMENT','CLASSIC SUIT · SELECTED':'COSTUME CLASSIQUE · SÉLECTIONNÉ','Story mode is being built. Your choices will shape the story and its ending.':'Le mode histoire est en développement. Vos choix façonneront son déroulement et sa fin.','Combat training arena · coming in the next gameplay build.':'Arène de combat · disponible dans une prochaine mise à jour.','Suit selection preview. More suits will be added as the game grows.':'Aperçu des costumes. D’autres costumes seront ajoutés.','SELECT A MODE':'CHOISISSEZ UN MODE','FREE SWINGING · CITY READY':'BALANCEMENT LIBRE · VILLE PRÊTE','AIM AT A GOLD OBJECT · THEN WEB PULL':'Visez un objet doré puis attirez-le avec la toile','WEB ATTACHED · OBJECT REELING IN':'Toile attachée · objet attiré','LANGUAGE':'LANGUE'},
- es:{'FREE SWINGING':' balanceo libre','STORY MODE':'MODO HISTORIA','BATTLE MODE':'MODO COMBATE','SUITS':'TRAJES','JUMP':'SALTAR','WEB PULL':'ATRAER CON TELARAÑA','GAME SETTINGS':'AJUSTES DEL JUEGO','GRAPHICS':'GRÁFICOS','Choose the visual quality and shadow detail for the game.':'Elige la calidad visual y las sombras del juego.','CAMERA':'CÁMARA','Adjust how quickly the camera turns while you drag the screen.':'Ajusta la velocidad de giro de la cámara al deslizar la pantalla.','Sensitivity':'Sensibilidad','Reverse horizontal look':'Invertir cámara horizontal','MAIN MENU':'MENÚ PRINCIPAL','BACK TO GAME':'VOLVER AL JUEGO','LOW':'BAJO','MEDIUM':'MEDIO','HIGH':'ALTO','BACK':'VOLVER','START STORY':'INICIAR HISTORIA','TRAINING':'ENTRENAMIENTO','CLASSIC SUIT · SELECTED':'TRAJE CLÁSICO · SELECCIONADO','Story mode is being built. Your choices will shape the story and its ending.':'El modo historia está en desarrollo. Tus decisiones darán forma a la historia y su final.','Combat training arena · coming in the next gameplay build.':'Arena de combate · llegará en una próxima actualización.','Suit selection preview. More suits will be added as the game grows.':'Vista previa de trajes. Se añadirán más trajes.','SELECT A MODE':'ELIGE UN MODO','FREE SWINGING · CITY READY':'BALANCEO LIBRE · CIUDAD LISTA','AIM AT A GOLD OBJECT · THEN WEB PULL':'Apunta a un objeto dorado y atráelo con la telaraña','WEB ATTACHED · OBJECT REELING IN':'Telaraña conectada · atrayendo objeto','LANGUAGE':'IDIOMA'}
+ en:{'FREE SWINGING':'FREE SWINGING','STORY MODE':'STORY MODE','BATTLE MODE':'BATTLE MODE','SUITS':'SUITS','JUMP':'JUMP','WEB PULL':'WEB PULL','GAME SETTINGS':'GAME SETTINGS','GRAPHICS':'GRAPHICS','Choose the visual quality and shadow detail for the game.':'Choose the visual quality and shadow detail for the game.','CAMERA':'CAMERA','Adjust how quickly the camera turns while you drag the screen.':'Adjust how quickly the camera turns while you drag the screen.','Sensitivity':'Sensitivity','Reverse horizontal look':'Reverse horizontal look','MAIN MENU':'MAIN MENU','BACK TO GAME':'BACK TO GAME','LOW':'LOW','MEDIUM':'MEDIUM','HIGH':'HIGH','BACK':'BACK','START STORY':'START STORY','TRAINING':'TRAINING','CLASSIC SUIT · SELECTED':'CLASSIC SUIT · SELECTED','Story mode is being built. Your choices will shape the story and its ending.':'Story mode is being built. Your choices will shape the story and its ending.','Combat training arena · coming in the next gameplay build.':'Combat training arena · coming in the next gameplay build.','Suit selection preview. More suits will be added as the game grows.':'Suit selection preview. More suits will be added as the game grows.','SELECT A MODE':'SELECT A MODE','FREE SWINGING · CITY READY':'FREE SWINGING · CITY READY','AIM AT A GOLD OBJECT · THEN WEB PULL':'AIM AT A GOLD OBJECT · THEN WEB PULL','WEB ATTACHED · OBJECT REELING IN':'WEB ATTACHED · OBJECT REELING IN','LANGUAGE':'LANGUAGE','FIRST LIGHT · NEW YORK':'FIRST LIGHT · NEW YORK','Settings':'Settings','Toggle fullscreen':'Toggle fullscreen','LOADING 3D CITY…':'LOADING 3D CITY…','3D ENGINE NOT LOADED — CHECK INTERNET':'3D ENGINE NOT LOADED — CHECK INTERNET','SPIDER-MAN · FIRST LIGHT':'SPIDER-MAN · FIRST LIGHT'},
+ ar:{'FREE SWINGING':'التجول الحر','STORY MODE':'طور القصة','BATTLE MODE':'طور القتال','SUITS':'الأزياء','JUMP':'قفز','WEB PULL':'سحب بالشبكة','GAME SETTINGS':'إعدادات اللعبة','GRAPHICS':'الجرافيكس','Choose the visual quality and shadow detail for the game.':'اختر جودة الرسومات والظلال في اللعبة.','CAMERA':'الكاميرا','Adjust how quickly the camera turns while you drag the screen.':'تحكم في سرعة دوران الكاميرا عند سحب الشاشة.','Sensitivity':'الحساسية','Reverse horizontal look':'عكس حركة الكاميرا الأفقية','MAIN MENU':'القائمة الرئيسية','BACK TO GAME':'العودة إلى اللعبة','LOW':'منخفض','MEDIUM':'متوسط','HIGH':'مرتفع','BACK':'رجوع','START STORY':'ابدأ القصة','TRAINING':'التدريب','CLASSIC SUIT · SELECTED':'الزي الكلاسيكي · محدد','Story mode is being built. Your choices will shape the story and its ending.':'طور القصة ما زال قيد التطوير. اختياراتك ستؤثر في أحداث القصة ونهايتها.','Combat training arena · coming in the next gameplay build.':'ساحة التدريب القتالي ستتوفر في تحديث قادم.','Suit selection preview. More suits will be added as the game grows.':'معاينة اختيار الأزياء. ستُضاف أزياء أخرى لاحقًا.','SELECT A MODE':'اختر طور اللعب','FREE SWINGING · CITY READY':'التجول الحر · المدينة جاهزة','AIM AT A GOLD OBJECT · THEN WEB PULL':'وجّه المؤشر نحو جسم ذهبي ثم اسحبه بالشبكة','WEB ATTACHED · OBJECT REELING IN':'تم ربط الشبكة · يتم سحب الجسم','LANGUAGE':'اللغة','FIRST LIGHT · NEW YORK':'الانطلاقة الأولى · نيويورك','Settings':'الإعدادات','Toggle fullscreen':'ملء الشاشة','LOADING 3D CITY…':'جاري تحميل المدينة ثلاثية الأبعاد…','3D ENGINE NOT LOADED — CHECK INTERNET':'محرك 3D لم يعمل — تحقق من الإنترنت','SPIDER-MAN · FIRST LIGHT':'سبايدر مان · الانطلاقة الأولى'},
+ fr:{'FREE SWINGING':'BALANCEMENT LIBRE','STORY MODE':'MODE HISTOIRE','BATTLE MODE':'MODE COMBAT','SUITS':'COSTUMES','JUMP':'SAUT','WEB PULL':'ATTIRER AVEC LA TOILE','GAME SETTINGS':'PARAMÈTRES DU JEU','GRAPHICS':'GRAPHISMES','Choose the visual quality and shadow detail for the game.':'Choisissez la qualité visuelle et les ombres du jeu.','CAMERA':'CAMÉRA','Adjust how quickly the camera turns while you drag the screen.':'Réglez la vitesse de rotation de la caméra en faisant glisser l’écran.','Sensitivity':'Sensibilité','Reverse horizontal look':'Inverser la caméra horizontalement','MAIN MENU':'MENU PRINCIPAL','BACK TO GAME':'RETOUR AU JEU','LOW':'FAIBLE','MEDIUM':'MOYEN','HIGH':'ÉLEVÉ','BACK':'RETOUR','START STORY':'COMMENCER','TRAINING':'ENTRAÎNEMENT','CLASSIC SUIT · SELECTED':'COSTUME CLASSIQUE · SÉLECTIONNÉ','Story mode is being built. Your choices will shape the story and its ending.':'Le mode histoire est en développement. Vos choix façonneront son déroulement et sa fin.','Combat training arena · coming in the next gameplay build.':'Arène de combat · disponible dans une prochaine mise à jour.','Suit selection preview. More suits will be added as the game grows.':'Aperçu des costumes. D’autres costumes seront ajoutés.','SELECT A MODE':'CHOISISSEZ UN MODE','FREE SWINGING · CITY READY':'BALANCEMENT LIBRE · VILLE PRÊTE','AIM AT A GOLD OBJECT · THEN WEB PULL':'Visez un objet doré puis attirez-le avec la toile','WEB ATTACHED · OBJECT REELING IN':'Toile attachée · objet attiré','LANGUAGE':'LANGUE','FIRST LIGHT · NEW YORK':'PREMIÈRE AUBE · NEW YORK','Settings':'Paramètres','Toggle fullscreen':'Plein écran','LOADING 3D CITY…':'CHARGEMENT DE LA VILLE 3D…','3D ENGINE NOT LOADED — CHECK INTERNET':'MOTEUR 3D NON CHARGÉ — VÉRIFIEZ INTERNET','SPIDER-MAN · FIRST LIGHT':'SPIDER-MAN · PREMIÈRE AUBE'},
+ es:{'FREE SWINGING':' balanceo libre','STORY MODE':'MODO HISTORIA','BATTLE MODE':'MODO COMBATE','SUITS':'TRAJES','JUMP':'SALTAR','WEB PULL':'ATRAER CON TELARAÑA','GAME SETTINGS':'AJUSTES DEL JUEGO','GRAPHICS':'GRÁFICOS','Choose the visual quality and shadow detail for the game.':'Elige la calidad visual y las sombras del juego.','CAMERA':'CÁMARA','Adjust how quickly the camera turns while you drag the screen.':'Ajusta la velocidad de giro de la cámara al deslizar la pantalla.','Sensitivity':'Sensibilidad','Reverse horizontal look':'Invertir cámara horizontal','MAIN MENU':'MENÚ PRINCIPAL','BACK TO GAME':'VOLVER AL JUEGO','LOW':'BAJO','MEDIUM':'MEDIO','HIGH':'ALTO','BACK':'VOLVER','START STORY':'INICIAR HISTORIA','TRAINING':'ENTRENAMIENTO','CLASSIC SUIT · SELECTED':'TRAJE CLÁSICO · SELECCIONADO','Story mode is being built. Your choices will shape the story and its ending.':'El modo historia está en desarrollo. Tus decisiones darán forma a la historia y su final.','Combat training arena · coming in the next gameplay build.':'Arena de combate · llegará en una próxima actualización.','Suit selection preview. More suits will be added as the game grows.':'Vista previa de trajes. Se añadirán más trajes.','SELECT A MODE':'ELIGE UN MODO','FREE SWINGING · CITY READY':'BALANCEO LIBRE · CIUDAD LISTA','AIM AT A GOLD OBJECT · THEN WEB PULL':'Apunta a un objeto dorado y atráelo con la telaraña','WEB ATTACHED · OBJECT REELING IN':'Telaraña conectada · atrayendo objeto','LANGUAGE':'IDIOMA','FIRST LIGHT · NEW YORK':'PRIMERA LUZ · NUEVA YORK','Settings':'Ajustes','Toggle fullscreen':'Pantalla completa','LOADING 3D CITY…':'CARGANDO CIUDAD 3D…','3D ENGINE NOT LOADED — CHECK INTERNET':'MOTOR 3D NO CARGADO — REVISA INTERNET','SPIDER-MAN · FIRST LIGHT':'SPIDER-MAN · PRIMERA LUZ'}
 };
 function translateUI(root=document){
- const dict=translations[gameLanguage]||translations.en,walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
- let node;while((node=walker.nextNode())){const raw=node.nodeValue.trim();if(dict[raw])node.nodeValue=node.nodeValue.replace(raw,dict[raw]);}
- root.querySelectorAll('[aria-label]').forEach(el=>{const v=el.getAttribute('aria-label');if(dict[v])el.setAttribute('aria-label',dict[v]);});
- if(root===document){document.documentElement.lang=gameLanguage;document.querySelectorAll('#mainMenu,#menuPanel').forEach(el=>el.style.textAlign=gameLanguage==='ar'?'right':'left');}
+ const dict=translations[gameLanguage]||translations.en;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  const raw=node.nodeValue.trim();
+  if(dict[raw])node.nodeValue=node.nodeValue.replace(raw,dict[raw]);
+ }
+ root.querySelectorAll('[aria-label],[title]').forEach(el=>{
+  for(const attr of ['aria-label','title']){
+   const value=el.getAttribute(attr);
+   if(value&&dict[value])el.setAttribute(attr,dict[value]);
+  }
+ });
+ if(root===document){
+  document.documentElement.lang=gameLanguage;
+  document.documentElement.dir=gameLanguage==='ar'?'rtl':'ltr';
+  document.querySelectorAll('#mainMenu,#menuPanel').forEach(el=>{
+   el.style.textAlign=gameLanguage==='ar'?'right':'left';
+   el.style.direction=gameLanguage==='ar'?'rtl':'ltr';
+  });
+ }
 }
 document.addEventListener('contextmenu',e=>{if(e.target.closest('button,#controls,#menuPanel,#mainMenu'))e.preventDefault();});
 document.addEventListener('selectstart',e=>{if(e.target.closest('button,#controls,#menuPanel,#mainMenu'))e.preventDefault();});
@@ -320,7 +337,7 @@ if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';d
 
 const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc5dc);scene.fog=new THREE.FogExp2(0x9fc5dc,.00165);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1200);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.physicallyCorrectLights=true;document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xcdeaff,0x334354,1.8));
 const sun=new THREE.DirectionalLight(0xffedcf,3.1);sun.position.set(-100,150,90);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-150;sun.shadow.camera.right=150;sun.shadow.camera.top=150;sun.shadow.camera.bottom=-150;scene.add(sun);
 
@@ -348,45 +365,50 @@ const photoTextureLoader=new THREE.TextureLoader();
 photoTextureLoader.setCrossOrigin('anonymous');
 function loadPhotoPBR(asset,sourceResolution,targetSize,targets){
  const base='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+sourceResolution+'/';
- const loadMap=(suffix)=>new Promise((resolve,reject)=>photoTextureLoader.load(base+asset+'_'+suffix+'_'+sourceResolution+'.jpg',resolve,undefined,reject));
+ const loadMap=(suffix)=>new Promise((resolve,reject)=>{
+  photoTextureLoader.load(base+asset+'_'+suffix+'_'+sourceResolution+'.jpg',resolve,undefined,reject);
+ });
  Promise.all([loadMap('diff'),loadMap('nor_gl'),loadMap('rough')]).then(([albedo,normal,rough])=>{
   const resized=new Map();
-  const prep=(source,isColor=false)=>{
+  const makeMap=(source,target,isColor=false)=>{
    let image=source.image;
    if(targetSize&&image.width!==targetSize){
-    const canvas=document.createElement('canvas');canvas.width=canvas.height=targetSize;
-    const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(image,0,0,targetSize,targetSize);image=canvas;
+    let canvas=resized.get(image);
+    if(!canvas){
+     canvas=document.createElement('canvas');canvas.width=canvas.height=targetSize;
+     const ctx=canvas.getContext('2d',{alpha:false});
+     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+     ctx.drawImage(image,0,0,targetSize,targetSize);
+     resized.set(image,canvas);
+    }
+    image=canvas;
    }
-   const t=source.clone();t.image=image;t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;
-   t.repeat.set(targets[0].repeatX,targets[0].repeatY);
-   t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-   if(isColor)t.colorSpace=THREE.SRGBColorSpace;
-   return t;
+   const texture=source.clone();
+   texture.image=image;texture.needsUpdate=true;
+   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+   texture.repeat.set(target.repeatX,target.repeatY);
+   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   texture.generateMipmaps=true;
+   texture.minFilter=THREE.LinearMipmapLinearFilter;
+   texture.magFilter=THREE.LinearFilter;
+   if(isColor)texture.colorSpace=THREE.SRGBColorSpace;
+   return texture;
   };
   for(const target of targets){
-   const prepTarget=(source,isColor=false)=>{
-    let image=source.image;
-    if(targetSize&&image.width!==targetSize){
-     let canvas=resized.get(image);
-     if(!canvas){canvas=document.createElement('canvas');canvas.width=canvas.height=targetSize;canvas.getContext('2d',{alpha:false}).drawImage(image,0,0,targetSize,targetSize);resized.set(image,canvas);}
-     image=canvas;
-    }
-    const t=source.clone();t.image=image;t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;
-    t.repeat.set(target.repeatX,target.repeatY);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-    if(isColor)t.colorSpace=THREE.SRGBColorSpace;
-    return t;
-   };
-   target.material.map=prepTarget(albedo,true);
-   target.material.normalMap=prepTarget(normal);
-   target.material.roughnessMap=prepTarget(rough);
-   target.material.bumpMap=null;target.material.normalScale.set(.8,.8);target.material.needsUpdate=true;
+   target.material.map=makeMap(albedo,target,true);
+   target.material.normalMap=makeMap(normal,target);
+   target.material.roughnessMap=makeMap(rough,target);
+   target.material.bumpMap=null;
+   target.material.normalScale.set(.95,.95);
+   target.material.needsUpdate=true;
   }
- }).catch(err=>console.warn('Photographic PBR texture unavailable; keeping lightweight fallback:',asset,err));
+  console.info('PBR ready:',asset,targetSize+'px');
+ }).catch(err=>console.warn('Photographic PBR texture unavailable; keeping procedural fallback:',asset,err));
 }
 
 // Procedural environment map for broad PBR-style reflections.
-const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d'),grad=ex.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#77a9cf');grad.addColorStop(.48,'#e2e8e5');grad.addColorStop(.6,'#87989c');grad.addColorStop(1,'#263947');ex.fillStyle=grad;ex.fillRect(0,0,512,256);for(const x of [70,190,330,455]){const g=ex.createRadialGradient(x,70,2,x,70,70);g.addColorStop(0,'rgba(255,245,215,.95)');g.addColorStop(1,'rgba(255,245,215,0)');ex.fillStyle=g;ex.fillRect(x-75,0,150,150)}const env=new THREE.CanvasTexture(ec);env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.SRGBColorSpace;scene.environment=env;scene.environmentIntensity=.85;
-const groundMat=mat(0x354650,.94,0,{...concretePBR}),roadMat=mat(0x252c33,.96,0,{...asphaltPBR}),sideMat=mat(0x858b8b,.9,0,{...concretePBR}),curbMat=mat(0xb8b9ae,.92,0,{...concretePBR}),windowMat=new THREE.MeshStandardMaterial({color:0xa8d9ee,emissive:0x47718b,emissiveIntensity:.52,roughness:.25,metalness:.22});
+const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d'),grad=ex.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#77a9cf');grad.addColorStop(.48,'#e2e8e5');grad.addColorStop(.6,'#87989c');grad.addColorStop(1,'#263947');ex.fillStyle=grad;ex.fillRect(0,0,512,256);for(const x of [70,190,330,455]){const g=ex.createRadialGradient(x,70,2,x,70,70);g.addColorStop(0,'rgba(255,245,215,.95)');g.addColorStop(1,'rgba(255,245,215,0)');ex.fillStyle=g;ex.fillRect(x-75,0,150,150)}const env=new THREE.CanvasTexture(ec);env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.SRGBColorSpace;scene.environment=env;scene.environmentIntensity=1.05;
+const groundMat=mat(0x59636a,.92,.02,{...concretePBR}),roadMat=mat(0x343a40,.88,.06,{...asphaltPBR}),sideMat=mat(0x9a9b96,.88,.02,{...concretePBR}),curbMat=mat(0xc0bfb4,.9,.02,{...concretePBR}),windowMat=new THREE.MeshStandardMaterial({color:0xa8d9ee,emissive:0x47718b,emissiveIntensity:.52,roughness:.25,metalness:.22});
 const lineMat=mat(0xd8d4b8,.8),roofMat=mat(0x333d43,.85),lampMat=mat(0x202a31,.45,.55),treeMat=mat(0x315c43,.9);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
 const roadGroup=new THREE.Group();scene.add(roadGroup);
@@ -403,9 +425,9 @@ for(let n=-5;n<=5;n++){
 for(let n=-8;n<=8;n++){const z=n*58;const road=new THREE.Mesh(new THREE.PlaneGeometry(1100,17),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,.006,z);roadGroup.add(road)}
 // Instanced Manhattan-style blocks: varied silhouettes, four-sided windows, rooftop plant and street furniture.
 let seed=2026;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
-const palette=[0x465b68,0x667783,0x8a8175,0x526b78,0x777f7d,0x3f5364,0x9a9387,0x59656b];
+const palette=[0xb5aaa0,0x9caab0,0xc0b6a7,0x9eaaa7,0xb7b1a4,0x9ba6b1,0xc0b9ad,0xa7a9a2];
 const dummy=new THREE.Object3D();const cityColliders=[];
-const buildingMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78,metalness:.08,...brickPBR});
+const buildingMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.72,metalness:.1,...brickPBR});
 const buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),buildingMat,180);
 // High-resolution photographic PBR: 3K facade maps (downsampled from Poly Haven 4K source)
 // and 2K ground/road maps. Downloads remain asynchronous; procedural fallbacks render first.
@@ -538,10 +560,16 @@ document.getElementById('suitsMode').onclick=()=>openPanel('SUITS','Suit selecti
 let cameraSensitivity=0.006,invertCamera=false,currentQuality='MEDIUM';
 function applyGraphics(level){
  currentQuality=level;
- const cfg={LOW:{ratio:1,shadows:false},MEDIUM:{ratio:1.25,shadows:true},HIGH:{ratio:Math.min(devicePixelRatio||1,1.7),shadows:true}}[level];
- renderer.setPixelRatio(cfg.ratio);renderer.shadowMap.enabled=cfg.shadows;renderer.shadowMap.needsUpdate=true;
+ const cfg={LOW:{ratio:1,shadows:false,shadowSize:512},MEDIUM:{ratio:1.25,shadows:true,shadowSize:1024},HIGH:{ratio:Math.min(devicePixelRatio||1,1.7),shadows:true,shadowSize:2048}}[level];
+ renderer.setPixelRatio(cfg.ratio);renderer.shadowMap.enabled=cfg.shadows;
+ if(sun.shadow.mapSize.x!==cfg.shadowSize||sun.shadow.mapSize.y!==cfg.shadowSize){
+  sun.shadow.mapSize.set(cfg.shadowSize,cfg.shadowSize);
+  if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
+  sun.shadow.needsUpdate=true;
+ }
+ renderer.shadowMap.needsUpdate=true;
  panelContent.querySelectorAll('[data-quality]').forEach(btn=>btn.classList.toggle('active',btn.dataset.quality===level));
- const tag=panelContent.querySelector('#qualityStatus');if(tag)tag.textContent=level+' GRAPHICS';
+ const tag=panelContent.querySelector('#qualityStatus');if(tag){const dict=translations[gameLanguage]||translations.en;tag.textContent=(dict[level]||level)+' '+(dict.GRAPHICS||'GRAPHICS');}
 }
 function openSettingsMenu(){
  panelContent.innerHTML=`
@@ -558,7 +586,7 @@ function openSettingsMenu(){
  </div>
  <div class="settingsActions"><button class="settingsAction" id="mainMenuAction">MAIN MENU</button><button class="settingsAction" id="backToGame">BACK TO GAME</button></div>`;
  panel.style.display='grid';
- const languageSelect=panelContent.querySelector('#gameLanguage');languageSelect.value=gameLanguage;languageSelect.addEventListener('change',()=>{gameLanguage=languageSelect.value;openSettingsMenu();});
+ const languageSelect=panelContent.querySelector('#gameLanguage');languageSelect.value=gameLanguage;languageSelect.addEventListener('change',()=>{gameLanguage=languageSelect.value;translateUI(document);openSettingsMenu();});
  translateUI(panelContent);
  panelContent.querySelectorAll('[data-quality]').forEach(btn=>btn.addEventListener('click',()=>applyGraphics(btn.dataset.quality)));
  applyGraphics(currentQuality);translateUI(panelContent);
@@ -569,7 +597,7 @@ function openSettingsMenu(){
  panelContent.querySelector('#mainMenuAction').onclick=()=>{panel.style.display='none';started=false;overlay.style.display='grid';status.textContent='MAIN MENU';};
 }
 document.getElementById('settingsBtn').onclick=openSettingsMenu;
-translateUI(document.getElementById('start'));translateUI(document.getElementById('controls'));
+translateUI(document);
 document.getElementById('menuPanel').addEventListener('click',e=>{if(e.target.id==='storyStart')openPanel('STORY MODE','The story campaign is not playable yet. This is a menu preview, not a finished campaign.','');if(e.target.id==='battleStart')openPanel('BATTLE MODE','Battle arena is not playable yet.','');if(e.target.id==='classicSuit')openPanel('SUITS','Classic suit selected. Suit changes will be added with character models.','');if(e.target.id==='qualityHigh'){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));openPanel('SETTINGS','High quality selected.','');}if(e.target.id==='qualityLow'){renderer.setPixelRatio(1);openPanel('SETTINGS','Performance mode selected.','');}if(e.target.id==='soundToggle')openPanel('SETTINGS','Sound is currently off.','');});
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')jump();if(e.code==='KeyE')fireWeb()});addEventListener('keyup',e=>keys[e.code]=false);
 const stick=document.getElementById('stick'),dot=document.getElementById('dot');let dragging=false;
