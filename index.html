@@ -402,3 +402,7 @@ animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
 </script></body></html>
+/* Final logo display override: show the complete composited artwork, centered. */
+#starkSplash{display:grid!important;place-items:center!important}
+#starkLogo{position:relative!important;inset:auto!important;display:block!important;width:min(1120px,96vw)!important;height:auto!important;max-height:78vh!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;mix-blend-mode:normal!important;filter:none!important}
+@media(max-width:600px){#starkLogo{width:98vw!important;max-height:70vh!important}}
