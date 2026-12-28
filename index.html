@@ -7,7 +7,7 @@
 #cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #111}#cross:before{width:2px;height:20px;left:9px}#cross:after{height:2px;width:20px;top:9px}
 #start{position:fixed;inset:0;min-height:100dvh;display:none;place-items:center;background:#02060b;z-index:5;overflow:hidden}
 #starkSplash{position:fixed;inset:0;min-height:100dvh;background:#000;display:grid;place-items:center;z-index:20;opacity:1;transition:opacity 1s ease;touch-action:manipulation}
-#starkLogo{width:min(820px,94vw);height:auto;filter:drop-shadow(0 0 22px #d7e4f355)}\n#starkSplash .amirMark{width:100%;display:grid;place-items:center}\n#fullscreenBtn{position:fixed;right:22px;bottom:calc(env(safe-area-inset-bottom, 0px) + 92px);z-index:10000;width:58px;height:58px;padding:0;border:1px solid #d5e5f5aa;border-radius:50%;background:#071321eF;color:#fff;box-shadow:0 0 18px #9bcfff55;display:grid;place-items:center;font-size:24px;backdrop-filter:blur(8px)}\n#fullscreenBtn:active{transform:scale(.94);filter:brightness(1.3)}\n@media(max-height:520px){#fullscreenBtn{bottom:calc(env(safe-area-inset-bottom, 0px) + 58px)}}\n#fullscreenBtn svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#starkLogo{width:min(1120px,96vw);height:auto;filter:drop-shadow(0 18px 34px #000) drop-shadow(0 0 24px #d7e4f355)}\n#starkSplash .amirMark{width:100%;display:grid;place-items:center}\n#fullscreenBtn{position:fixed;right:72px;top:14px;bottom:auto;z-index:10000;width:46px;height:46px;padding:0;border:1px solid #d5e5f5aa;border-radius:50%;background:#071321eF;color:#fff;box-shadow:0 0 18px #9bcfff55;display:grid;place-items:center;font-size:24px;backdrop-filter:blur(8px)}\n#fullscreenBtn:active{transform:scale(.94);filter:brightness(1.3)}\n#fullscreenBtn{border:1px solid #9fdfff88;border-radius:50%;background:#071321dd;color:#fff;box-shadow:0 0 16px #9bcfff33}\n@media(max-height:520px){#fullscreenBtn{top:10px;right:66px}}\n@media(max-height:520px){#fullscreenBtn{bottom:calc(env(safe-area-inset-bottom, 0px) + 58px)}}\n#fullscreenBtn svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #starkSplash .vm1rMark{width:100%;display:grid;place-items:center}
 #starkSplash .vm1rName{display:none}
 #menuBackdrop{position:absolute;inset:0;overflow:hidden;background:#07101b}
@@ -43,22 +43,54 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 @media(min-width:800px){#stick{width:140px;height:140px}#dot{left:47px;top:47px}#actions button{font-size:14px;padding:17px 23px}}
 </style></head><body>
 <div id="starkSplash"><div class="amirMark">
-<svg id="starkLogo" viewBox="0 0 1100 330" role="img" aria-label="AMIR Industries chrome emblem">
+<svg id="starkLogo" viewBox="0 0 1536 864" role="img" aria-label="AMIR Industries cinematic chrome logo">
 <defs>
- <linearGradient id="amirSteel" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#ffffff"/><stop offset=".22" stop-color="#aeb8c4"/><stop offset=".48" stop-color="#f9fcff"/><stop offset=".72" stop-color="#7e8997"/><stop offset="1" stop-color="#eaf0f7"/></linearGradient>
- <filter id="amirGlow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="chromeFace" x1="0" y1="0" x2=".12" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".16" stop-color="#dce3eb"/><stop offset=".32" stop-color="#7b8795"/><stop offset=".48" stop-color="#f9fcff"/><stop offset=".66" stop-color="#929eac"/><stop offset=".82" stop-color="#eef3f8"/><stop offset="1" stop-color="#687482"/>
+ </linearGradient>
+ <linearGradient id="chromeEdge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#485462"/><stop offset="1" stop-color="#eaf1f8"/></linearGradient>
+ <filter id="metalTexture" x="-25%" y="-30%" width="150%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="19" result="grain"/>
+  <feColorMatrix in="grain" type="saturate" values="0" result="mono"/>
+  <feComponentTransfer in="mono" result="contrast"><feFuncA type="table" tableValues="0 .18 .38 .58 .78"/></feComponentTransfer>
+  <feBlend in="SourceGraphic" in2="contrast" mode="soft-light" result="textured"/>
+  <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="shadowBlur"/>
+  <feOffset in="shadowBlur" dx="0" dy="9" result="shadowOffset"/>
+  <feComponentTransfer in="shadowOffset" result="shadow"><feFuncA type="linear" slope=".75"/></feComponentTransfer>
+  <feMerge><feMergeNode in="shadow"/><feMergeNode in="textured"/></feMerge>
+ </filter>
+ <filter id="chromeGlow" x="-35%" y="-35%" width="170%" height="180%">
+  <feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <filter id="lightFlare" x="-100%" y="-400%" width="300%" height="900%">
+  <feGaussianBlur stdDeviation="13"/>
+ </filter>
 </defs>
-<!-- The ring and angular A form the first letter of AMIR; only MIR is typeset beside it. -->
-<g fill="none" stroke="url(#amirSteel)" stroke-linecap="square" stroke-linejoin="miter">
- <path d="M95 236 A116 116 0 1 1 280 91" stroke-width="10"/>
- <path d="M106 246 A116 116 0 0 0 280 244" stroke-width="10"/>
- <path d="M105 252 L192 43 L279 252 M143 164 H241" stroke-width="23" filter="url(#amirGlow)"/>
- <!-- Open ring becomes the long upper blade and its angled R-like finish. -->
- <path d="M260 78 H1020 L960 142" stroke-width="12" filter="url(#amirGlow)"/>
+<g transform="translate(0 0)" filter="url(#metalTexture)">
+ <!-- Large circular A emblem, with an intentional opening at the upper right. -->
+ <path d="M450 260 A175 175 0 1 0 455 604" fill="none" stroke="url(#chromeEdge)" stroke-width="16"/>
+ <path d="M438 276 A157 157 0 1 0 438 586" fill="none" stroke="#f4f8fc" stroke-width="4" opacity=".7"/>
+ <path d="M290 625 L450 235 L610 625 L552 625 L450 373 L348 625Z" fill="url(#chromeFace)" stroke="url(#chromeEdge)" stroke-width="7" stroke-linejoin="bevel"/>
+ <path d="M365 500 H535 L510 545 H390Z" fill="#0a0e14" stroke="#c5d0dc" stroke-width="5"/>
+ <!-- Sweeping upper blade continues from the open ring and finishes over the R. -->
+ <path d="M455 260 H1370 L1302 325" fill="none" stroke="url(#chromeFace)" stroke-width="18" stroke-linecap="square" stroke-linejoin="bevel"/>
+ <path d="M470 250 H1350" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
+ <!-- Large metallic wordmark; the emblem is deliberately separate as in supplied reference. -->
+ <text x="635" y="590" font-family="Arial Black,Impact,sans-serif" font-size="250" font-weight="900" letter-spacing="-8" fill="url(#chromeFace)" stroke="#dfe7ef" stroke-width="3" paint-order="stroke" filter="url(#chromeGlow)">AMIR</text>
+ <path d="M640 635 H1320 L1288 659 H665Z" fill="url(#chromeFace)" stroke="#e7edf4" stroke-width="3"/>
+ <text x="980" y="715" text-anchor="middle" font-family="Arial,sans-serif" font-size="67" font-weight="800" letter-spacing="25" fill="url(#chromeFace)" stroke="#dfe7ef" stroke-width="1" paint-order="stroke">INDUSTRIES</text>
 </g>
-<text x="285" y="222" fill="url(#amirSteel)" stroke="#dce5ee" stroke-width="1.1" paint-order="stroke" font-family="Arial Black,Impact,sans-serif" font-size="174" font-weight="900" letter-spacing="-5" textLength="650" lengthAdjust="spacingAndGlyphs">AMIR</text>
-<path d="M285 251 H965 L935 266 H305Z" fill="url(#amirSteel)" opacity=".94"/>
-<text x="625" y="309" text-anchor="middle" fill="url(#amirSteel)" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="15">INDUSTRIES</text>
+<!-- Cinematic glints and horizontal anamorphic streaks. -->
+<g fill="#fff">
+ <path d="M100 450 H1436" stroke="#dcecff" stroke-width="2" opacity=".24"/>
+ <path d="M235 452 H520" stroke="#fff" stroke-width="3" opacity=".5"/>
+ <path d="M1090 255 H1510" stroke="#fff" stroke-width="2" opacity=".3"/>
+ <circle cx="300" cy="450" r="12" opacity=".85" filter="url(#lightFlare)"/>
+ <circle cx="300" cy="450" r="4"/>
+ <circle cx="1095" cy="255" r="10" opacity=".8" filter="url(#lightFlare)"/>
+ <circle cx="1095" cy="255" r="3"/>
+ <circle cx="1320" cy="650" r="8" opacity=".8" filter="url(#lightFlare)"/>
+</g>
 </svg></div></div>
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
