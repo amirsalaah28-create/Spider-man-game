@@ -330,7 +330,6 @@ const shotA=document.getElementById('shotA'),shotB=document.getElementById('shot
 shotA.style.backgroundImage='url("'+menuShots[0]+'")';shotB.style.backgroundImage='url("'+menuShots[1]+'")';
 function rotateMenuShot(){shotIndex=(shotIndex+1)%menuShots.length;const incoming=showA?shotB:shotA;incoming.style.backgroundImage='url("'+menuShots[shotIndex]+'")';incoming.classList.add('active');(showA?shotA:shotB).classList.remove('active');showA=!showA;}
 setInterval(rotateMenuShot,6500);
-const splash=document.getElementById('starkSplash');
 setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},850)},3200);
 const panel=document.getElementById('menuPanel'),panelContent=document.getElementById('panelContent');
 const modeHint=document.getElementById('modeHint');
