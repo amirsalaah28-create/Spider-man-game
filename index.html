@@ -297,7 +297,8 @@ document.addEventListener('selectstart',e=>{if(e.target.closest('button,#control
 
 const logoImage=document.getElementById('starkLogo');
 const splash=document.getElementById('starkSplash');
-setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent=window.THREE?'SELECT A MODE':'3D ENGINE NOT LOADED — CHECK INTERNET';},850)},3200);
+const revealStart=()=>{if(!splash.isConnected)return;splash.style.opacity='0';setTimeout(()=>{if(splash.isConnected)splash.remove();overlay.style.display='grid';status.textContent=window.THREE?'SELECT A MODE':'3D ENGINE NOT LOADED — CHECK INTERNET';},450)};
+const splashFailsafe=setTimeout(revealStart,12000);
 if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
 // AMIR INDUSTRIES: original silver cinematic insignia with an extended apex beam.
 {
@@ -693,7 +694,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
 if(pulled){const dest=player.clone().add(new THREE.Vector3(0,1.65,-2));pulled.position.lerp(dest,Math.min(1,dt*2.6));if(pulled.position.distanceTo(dest)<1.4){pulled.position.copy(dest);pulled=null;status.textContent=gameLanguage==='ar'?'تم سحب الهدف إليك · وجّه مجددًا':gameLanguage==='fr'?'Cible attirée · visez à nouveau':gameLanguage==='es'?'Objetivo atraído · apunta otra vez':'TARGET PULLED TO YOU · AIM AGAIN'}}
 hero.position.copy(player);hero.rotation.y=yaw;const camPos=player.clone().add(new THREE.Vector3(Math.sin(yaw)*1.2,5.2,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),yaw));camera.position.lerp(camPos,Math.min(1,dt*5));camera.lookAt(player.clone().add(new THREE.Vector3(0,1.85,-3).applyAxisAngle(new THREE.Vector3(0,1,0),yaw)));
 if(pulled){const pts=[player.clone().add(new THREE.Vector3(0,2,0)),pulled.position.clone()];if(webLine)scene.remove(webLine);webLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),webLineMat);scene.add(webLine)}else if(webLine){scene.remove(webLine);webLine.geometry.dispose();webLine=null}
-}renderer.render(scene,camera)}
+}renderer.render(scene,camera);if(!window.__firstGameFrame){window.__firstGameFrame=true;clearTimeout(splashFailsafe);revealStart();}}
 animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
