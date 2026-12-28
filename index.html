@@ -256,7 +256,7 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   // Keep the circled A only; softly fade its far-right rim before the old duplicate A begins.
   // Place the circled A directly beside the M; trim the lower source edge to remove the stray A leg.
   ctx.save();ctx.globalCompositeOperation='screen';
-  ctx.drawImage(original,0,0,330,286,105,78,195,190);
+  ctx.drawImage(original,0,0,330,286,75,78,195,190);
   ctx.restore();
   // Keep the left area black and shorten the metallic rule above MIR.
   ctx.drawImage(original,330,72,650,34,300,72,600,25);
