@@ -254,9 +254,9 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=320;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,1000,320);
   // Keep the circled A only; softly fade its far-right rim before the old duplicate A begins.
-  // Draw only the circled A artwork: screen blending leaves the black rectangular source background untouched.
+  // Place the circled A directly beside the M; trim the lower source edge to remove the stray A leg.
   ctx.save();ctx.globalCompositeOperation='screen';
-  ctx.drawImage(original,0,0,330,320,133,78,195,190);
+  ctx.drawImage(original,0,0,330,286,105,78,195,190);
   ctx.restore();
   // Keep the left area black and shorten the metallic rule above MIR.
   ctx.drawImage(original,330,72,650,34,300,72,600,25);
