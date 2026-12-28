@@ -225,6 +225,12 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #starkSplash{background:#000!important;display:grid!important;place-items:center!important}
 #starkLogo{display:none!important}
 #originalStarkLogo{display:block;width:min(430px,78vw);height:auto;filter:drop-shadow(0 0 12px #9ecfff55)}
+
+/* Prevent browser text selection/translation popups while using touch controls. */
+button,#hud,#mainMenu,#menuPanel,#controls,#gameTopButtons{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none; }
+button{ -webkit-tap-highlight-color:transparent; }
+#languageSetting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#dcebf6;font-size:12px}
+#languageSetting select{max-width:58%;padding:9px 12px;border-radius:8px;background:#071827;color:#fff;border:1px solid #79b7df88;font-weight:700}
 </style></head><body>
 <div id="starkSplash"><img id="starkLogo" alt="" aria-hidden="true"><svg id="originalStarkLogo" viewBox="0 0 520 230" role="img" aria-label="Amir Industries logo">
 <g fill="none" stroke="#f4f8ff" stroke-width="5">
@@ -246,11 +252,28 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 <button class="menuBtn" id="suitsMode">SUITS</button>
 </div></div></div>
 <div id="menuPanel"><div class="inner" id="panelContent"></div></div>
-<div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div><div id="gameTopButtons"><button id="settingsBtn" aria-label="Settings" title="Settings">⚙</button><button id="fullscreenBtn" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button></div>
+<div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div><div id="gameTopButtons"><button id="settingsBtn" aria-label="Settings" >⚙</button><button id="fullscreenBtn" aria-label="Toggle fullscreen" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=> {
 const status=document.getElementById('status'),overlay=document.getElementById('start');
+let gameLanguage='en';
+const languageNames={en:'English',ar:'العربية',fr:'Français',es:'Español'};
+const translations={
+ en:{'FREE SWINGING':'FREE SWINGING','STORY MODE':'STORY MODE','BATTLE MODE':'BATTLE MODE','SUITS':'SUITS','JUMP':'JUMP','WEB PULL':'WEB PULL','GAME SETTINGS':'GAME SETTINGS','GRAPHICS':'GRAPHICS','Choose the visual quality and shadow detail for the game.':'Choose the visual quality and shadow detail for the game.','CAMERA':'CAMERA','Adjust how quickly the camera turns while you drag the screen.':'Adjust how quickly the camera turns while you drag the screen.','Sensitivity':'Sensitivity','Reverse horizontal look':'Reverse horizontal look','MAIN MENU':'MAIN MENU','BACK TO GAME':'BACK TO GAME','LOW':'LOW','MEDIUM':'MEDIUM','HIGH':'HIGH','BACK':'BACK','START STORY':'START STORY','TRAINING':'TRAINING','CLASSIC SUIT · SELECTED':'CLASSIC SUIT · SELECTED','Story mode is being built. Your choices will shape the story and its ending.':'Story mode is being built. Your choices will shape the story and its ending.','Combat training arena · coming in the next gameplay build.':'Combat training arena · coming in the next gameplay build.','Suit selection preview. More suits will be added as the game grows.':'Suit selection preview. More suits will be added as the game grows.','SELECT A MODE':'SELECT A MODE','FREE SWINGING · CITY READY':'FREE SWINGING · CITY READY','AIM AT A GOLD OBJECT · THEN WEB PULL':'AIM AT A GOLD OBJECT · THEN WEB PULL','WEB ATTACHED · OBJECT REELING IN':'WEB ATTACHED · OBJECT REELING IN','LANGUAGE':'LANGUAGE'},
+ ar:{'FREE SWINGING':'التجول الحر','STORY MODE':'طور القصة','BATTLE MODE':'طور القتال','SUITS':'الأزياء','JUMP':'قفز','WEB PULL':'سحب بالشبكة','GAME SETTINGS':'إعدادات اللعبة','GRAPHICS':'الجرافيكس','Choose the visual quality and shadow detail for the game.':'اختر جودة الرسومات والظلال في اللعبة.','CAMERA':'الكاميرا','Adjust how quickly the camera turns while you drag the screen.':'تحكم في سرعة دوران الكاميرا عند سحب الشاشة.','Sensitivity':'الحساسية','Reverse horizontal look':'عكس حركة الكاميرا الأفقية','MAIN MENU':'القائمة الرئيسية','BACK TO GAME':'العودة إلى اللعبة','LOW':'منخفض','MEDIUM':'متوسط','HIGH':'مرتفع','BACK':'رجوع','START STORY':'ابدأ القصة','TRAINING':'التدريب','CLASSIC SUIT · SELECTED':'الزي الكلاسيكي · محدد','Story mode is being built. Your choices will shape the story and its ending.':'طور القصة ما زال قيد التطوير. اختياراتك ستؤثر في أحداث القصة ونهايتها.','Combat training arena · coming in the next gameplay build.':'ساحة التدريب القتالي ستتوفر في تحديث قادم.','Suit selection preview. More suits will be added as the game grows.':'معاينة اختيار الأزياء. ستُضاف أزياء أخرى لاحقًا.','SELECT A MODE':'اختر طور اللعب','FREE SWINGING · CITY READY':'التجول الحر · المدينة جاهزة','AIM AT A GOLD OBJECT · THEN WEB PULL':'وجّه المؤشر نحو جسم ذهبي ثم اسحبه بالشبكة','WEB ATTACHED · OBJECT REELING IN':'تم ربط الشبكة · يتم سحب الجسم','LANGUAGE':'اللغة'},
+ fr:{'FREE SWINGING':'BALANCEMENT LIBRE','STORY MODE':'MODE HISTOIRE','BATTLE MODE':'MODE COMBAT','SUITS':'COSTUMES','JUMP':'SAUT','WEB PULL':'ATTIRER AVEC LA TOILE','GAME SETTINGS':'PARAMÈTRES DU JEU','GRAPHICS':'GRAPHISMES','Choose the visual quality and shadow detail for the game.':'Choisissez la qualité visuelle et les ombres du jeu.','CAMERA':'CAMÉRA','Adjust how quickly the camera turns while you drag the screen.':'Réglez la vitesse de rotation de la caméra en faisant glisser l’écran.','Sensitivity':'Sensibilité','Reverse horizontal look':'Inverser la caméra horizontalement','MAIN MENU':'MENU PRINCIPAL','BACK TO GAME':'RETOUR AU JEU','LOW':'FAIBLE','MEDIUM':'MOYEN','HIGH':'ÉLEVÉ','BACK':'RETOUR','START STORY':'COMMENCER','TRAINING':'ENTRAÎNEMENT','CLASSIC SUIT · SELECTED':'COSTUME CLASSIQUE · SÉLECTIONNÉ','Story mode is being built. Your choices will shape the story and its ending.':'Le mode histoire est en développement. Vos choix façonneront son déroulement et sa fin.','Combat training arena · coming in the next gameplay build.':'Arène de combat · disponible dans une prochaine mise à jour.','Suit selection preview. More suits will be added as the game grows.':'Aperçu des costumes. D’autres costumes seront ajoutés.','SELECT A MODE':'CHOISISSEZ UN MODE','FREE SWINGING · CITY READY':'BALANCEMENT LIBRE · VILLE PRÊTE','AIM AT A GOLD OBJECT · THEN WEB PULL':'Visez un objet doré puis attirez-le avec la toile','WEB ATTACHED · OBJECT REELING IN':'Toile attachée · objet attiré','LANGUAGE':'LANGUE'},
+ es:{'FREE SWINGING':' balanceo libre','STORY MODE':'MODO HISTORIA','BATTLE MODE':'MODO COMBATE','SUITS':'TRAJES','JUMP':'SALTAR','WEB PULL':'ATRAER CON TELARAÑA','GAME SETTINGS':'AJUSTES DEL JUEGO','GRAPHICS':'GRÁFICOS','Choose the visual quality and shadow detail for the game.':'Elige la calidad visual y las sombras del juego.','CAMERA':'CÁMARA','Adjust how quickly the camera turns while you drag the screen.':'Ajusta la velocidad de giro de la cámara al deslizar la pantalla.','Sensitivity':'Sensibilidad','Reverse horizontal look':'Invertir cámara horizontal','MAIN MENU':'MENÚ PRINCIPAL','BACK TO GAME':'VOLVER AL JUEGO','LOW':'BAJO','MEDIUM':'MEDIO','HIGH':'ALTO','BACK':'VOLVER','START STORY':'INICIAR HISTORIA','TRAINING':'ENTRENAMIENTO','CLASSIC SUIT · SELECTED':'TRAJE CLÁSICO · SELECCIONADO','Story mode is being built. Your choices will shape the story and its ending.':'El modo historia está en desarrollo. Tus decisiones darán forma a la historia y su final.','Combat training arena · coming in the next gameplay build.':'Arena de combate · llegará en una próxima actualización.','Suit selection preview. More suits will be added as the game grows.':'Vista previa de trajes. Se añadirán más trajes.','SELECT A MODE':'ELIGE UN MODO','FREE SWINGING · CITY READY':'BALANCEO LIBRE · CIUDAD LISTA','AIM AT A GOLD OBJECT · THEN WEB PULL':'Apunta a un objeto dorado y atráelo con la telaraña','WEB ATTACHED · OBJECT REELING IN':'Telaraña conectada · atrayendo objeto','LANGUAGE':'IDIOMA'}
+};
+function translateUI(root=document){
+ const dict=translations[gameLanguage]||translations.en,walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;while((node=walker.nextNode())){const raw=node.nodeValue.trim();if(dict[raw])node.nodeValue=node.nodeValue.replace(raw,dict[raw]);}
+ root.querySelectorAll('[aria-label]').forEach(el=>{const v=el.getAttribute('aria-label');if(dict[v])el.setAttribute('aria-label',dict[v]);});
+ if(root===document){document.documentElement.lang=gameLanguage;document.querySelectorAll('#mainMenu,#menuPanel').forEach(el=>el.style.textAlign=gameLanguage==='ar'?'right':'left');}
+}
+document.addEventListener('contextmenu',e=>{if(e.target.closest('button,#controls,#menuPanel,#mainMenu'))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(e.target.closest('button,#controls,#menuPanel,#mainMenu'))e.preventDefault();});
+
 const logoImage=document.getElementById('starkLogo');
 const splash=document.getElementById('starkSplash');
 setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent=window.THREE?'SELECT A MODE':'3D ENGINE NOT LOADED — CHECK INTERNET';},850)},3200);
@@ -455,7 +478,7 @@ for(let i=0;i<9;i++){const box=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.4,2.4)
 const raycaster=new THREE.Raycaster();const center=new THREE.Vector2(0,0);let pulled=null,webLine=null,webLineMat=new THREE.LineBasicMaterial({color:0xffffff}),jumpV=0,grounded=true;
 let player=new THREE.Vector3(0,0,9),yaw=0,joy={x:0,y:0},keys={},started=false;
 const forward=new THREE.Vector3();
-function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(targets,false);if(!hits.length){status.textContent='AIM AT A GOLD OBJECT · THEN WEB PULL';return}pulled=hits[0].object;status.textContent='WEB ATTACHED · OBJECT REELING IN'}
+function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(targets,false);if(!hits.length){status.textContent=translations[gameLanguage]['AIM AT A GOLD OBJECT · THEN WEB PULL'];return}pulled=hits[0].object;status.textContent=translations[gameLanguage]['WEB ATTACHED · OBJECT REELING IN']}
 function jump(){if(grounded){jumpV=9;grounded=false}}
 document.getElementById('web').addEventListener('click',fireWeb);document.getElementById('jump').addEventListener('click',jump);
 
@@ -507,8 +530,8 @@ modeButtons.forEach(btn=>{
  btn.addEventListener('click',e=>{if(longHeld){e.preventDefault();e.stopImmediatePropagation();longHeld=false;}},true);
 });
 
-function openPanel(title,body,buttons){panelContent.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+buttons+'<p><button id="panelBack">BACK</button></p>';panel.style.display='grid';document.getElementById('panelBack').onclick=()=>panel.style.display='none';}
-document.getElementById('freeSwing').onclick=()=>{started=true;overlay.style.display='none';status.textContent='FREE SWINGING · CITY READY';};
+function openPanel(title,body,buttons){panelContent.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+buttons+'<p><button id="panelBack">BACK</button></p>';panel.style.display='grid';translateUI(panelContent);document.getElementById('panelBack').onclick=()=>panel.style.display='none';}
+document.getElementById('freeSwing').onclick=()=>{started=true;overlay.style.display='none';status.textContent=translations[gameLanguage]['FREE SWINGING · CITY READY'];};
 document.getElementById('storyMode').onclick=()=>openPanel('STORY MODE','Story mode is being built. Your choices will shape the story and its ending.','<button id="storyStart">START STORY</button>');
 document.getElementById('battleMode').onclick=()=>openPanel('BATTLE MODE','Combat training arena · coming in the next gameplay build.','<button id="battleStart">TRAINING</button>');
 document.getElementById('suitsMode').onclick=()=>openPanel('SUITS','Suit selection preview. More suits will be added as the game grows.','<button id="classicSuit">CLASSIC SUIT · SELECTED</button>');
@@ -523,6 +546,7 @@ function applyGraphics(level){
 function openSettingsMenu(){
  panelContent.innerHTML=`
  <div class="settingsHead"><div><div class="settingsEyebrow">AMIR INDUSTRIES · SYSTEM</div><div class="settingsTitle">GAME SETTINGS</div></div><div class="settingsTag" id="qualityStatus">${currentQuality} GRAPHICS</div></div>
+ <label id="languageSetting"><span>LANGUAGE</span><select id="gameLanguage"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option></select></label>
  <div class="settingsGrid">
   <section class="settingsCard"><h3>GRAPHICS</h3><p>Choose the visual quality and shadow detail for the game.</p>
    <div class="qualityChoices"><button class="settingsChoice" data-quality="LOW">LOW</button><button class="settingsChoice" data-quality="MEDIUM">MEDIUM</button><button class="settingsChoice" data-quality="HIGH">HIGH</button></div>
@@ -534,8 +558,10 @@ function openSettingsMenu(){
  </div>
  <div class="settingsActions"><button class="settingsAction" id="mainMenuAction">MAIN MENU</button><button class="settingsAction" id="backToGame">BACK TO GAME</button></div>`;
  panel.style.display='grid';
+ const languageSelect=panelContent.querySelector('#gameLanguage');languageSelect.value=gameLanguage;languageSelect.addEventListener('change',()=>{gameLanguage=languageSelect.value;openSettingsMenu();});
+ translateUI(panelContent);
  panelContent.querySelectorAll('[data-quality]').forEach(btn=>btn.addEventListener('click',()=>applyGraphics(btn.dataset.quality)));
- applyGraphics(currentQuality);
+ applyGraphics(currentQuality);translateUI(panelContent);
  const sensitivity=panelContent.querySelector('#cameraSensitivity');
  sensitivity.addEventListener('input',()=>{cameraSensitivity=Number(sensitivity.value)/1000;panelContent.querySelector('#cameraValue').textContent=sensitivity.value;});
  panelContent.querySelector('#invertCamera').addEventListener('change',e=>{invertCamera=e.target.checked;});
@@ -543,6 +569,7 @@ function openSettingsMenu(){
  panelContent.querySelector('#mainMenuAction').onclick=()=>{panel.style.display='none';started=false;overlay.style.display='grid';status.textContent='MAIN MENU';};
 }
 document.getElementById('settingsBtn').onclick=openSettingsMenu;
+translateUI(document.getElementById('start'));translateUI(document.getElementById('controls'));
 document.getElementById('menuPanel').addEventListener('click',e=>{if(e.target.id==='storyStart')openPanel('STORY MODE','The story campaign is not playable yet. This is a menu preview, not a finished campaign.','');if(e.target.id==='battleStart')openPanel('BATTLE MODE','Battle arena is not playable yet.','');if(e.target.id==='classicSuit')openPanel('SUITS','Classic suit selected. Suit changes will be added with character models.','');if(e.target.id==='qualityHigh'){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));openPanel('SETTINGS','High quality selected.','');}if(e.target.id==='qualityLow'){renderer.setPixelRatio(1);openPanel('SETTINGS','Performance mode selected.','');}if(e.target.id==='soundToggle')openPanel('SETTINGS','Sound is currently off.','');});
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')jump();if(e.code==='KeyE')fireWeb()});addEventListener('keyup',e=>keys[e.code]=false);
 const stick=document.getElementById('stick'),dot=document.getElementById('dot');let dragging=false;
@@ -556,7 +583,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  const blocked=(x,z)=>cityColliders.some(b=>x>b.x-b.halfW&&x<b.x+b.halfW&&z>b.z-b.halfD&&z<b.z+b.halfD);
  const nextX=Math.max(-300,Math.min(300,player.x+moveX));if(!blocked(nextX,player.z))player.x=nextX;
  const nextZ=Math.max(-400,Math.min(400,player.z+moveZ));if(!blocked(player.x,nextZ))player.z=nextZ;if(!grounded){player.y+=jumpV*dt;jumpV-=22*dt;if(player.y<=0){player.y=0;jumpV=0;grounded=true}}
-if(pulled){const dest=player.clone().add(new THREE.Vector3(0,1.4,-2));pulled.position.lerp(dest,Math.min(1,dt*2.6));if(pulled.position.distanceTo(dest)<1.4){pulled.position.copy(dest);pulled=null;status.textContent='TARGET PULLED TO YOU · AIM AGAIN'}}
+if(pulled){const dest=player.clone().add(new THREE.Vector3(0,1.4,-2));pulled.position.lerp(dest,Math.min(1,dt*2.6));if(pulled.position.distanceTo(dest)<1.4){pulled.position.copy(dest);pulled=null;status.textContent=gameLanguage==='ar'?'تم سحب الهدف إليك · وجّه مجددًا':gameLanguage==='fr'?'Cible attirée · visez à nouveau':gameLanguage==='es'?'Objetivo atraído · apunta otra vez':'TARGET PULLED TO YOU · AIM AGAIN'}}
 hero.position.copy(player);hero.rotation.y=yaw;const camPos=player.clone().add(new THREE.Vector3(Math.sin(yaw)*1.2,5.2,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),yaw));camera.position.lerp(camPos,Math.min(1,dt*5));camera.lookAt(player.clone().add(new THREE.Vector3(0,1.6,-3).applyAxisAngle(new THREE.Vector3(0,1,0),yaw)));
 if(pulled){const pts=[player.clone().add(new THREE.Vector3(0,2,0)),pulled.position.clone()];if(webLine)scene.remove(webLine);webLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),webLineMat);scene.add(webLine)}else if(webLine){scene.remove(webLine);webLine.geometry.dispose();webLine=null}
 }renderer.render(scene,camera)}
