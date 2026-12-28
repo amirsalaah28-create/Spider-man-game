@@ -255,7 +255,7 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,1000,320);
   // Keep the original metallic top rule, but scale the Avengers-style A emblem down so it clears INDUSTRIES.
   ctx.drawImage(original,0,76,1000,34,0,76,1000,34);
-  ctx.drawImage(original,0,0,330,320,12,29,270,262);
+  ctx.drawImage(original,0,0,330,320,12,49,258,250);
   // Remove the duplicate A completely; enlarge only the original metallic MIR lettering.
   ctx.drawImage(original,460,108,450,122,300,101,600,146);
   // Restore INDUSTRIES from the untouched source at its original size and baseline.
