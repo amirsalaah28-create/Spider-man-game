@@ -7,7 +7,7 @@
 #cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #111}#cross:before{width:2px;height:20px;left:9px}#cross:after{height:2px;width:20px;top:9px}
 #start{position:fixed;inset:0;min-height:100dvh;display:none;place-items:center;background:#02060b;z-index:5;overflow:hidden}
 #starkSplash{position:fixed;inset:0;min-height:100dvh;background:#000;display:grid;place-items:center;z-index:20;opacity:1;transition:opacity 1s ease;touch-action:manipulation}
-#starkLogo{width:min(760px,92vw);height:auto;filter:drop-shadow(0 0 24px #16dfff55) drop-shadow(0 0 42px #765cff33)}
+#starkLogo{width:min(820px,94vw);height:auto;filter:drop-shadow(0 0 22px #d7e4f355)}\n#starkSplash .amirMark{width:100%;display:grid;place-items:center}\n#fullscreenBtn{position:fixed;right:18px;bottom:18px;z-index:30;width:54px;height:54px;padding:0;border:1px solid #d5e5f5aa;border-radius:50%;background:#071321eF;color:#fff;box-shadow:0 0 18px #9bcfff55;display:grid;place-items:center;font-size:24px;backdrop-filter:blur(8px)}\n#fullscreenBtn:active{transform:scale(.94);filter:brightness(1.3)}\n#fullscreenBtn svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #starkSplash .vm1rMark{width:100%;display:grid;place-items:center}
 #starkSplash .vm1rName{display:none}
 #menuBackdrop{position:absolute;inset:0;overflow:hidden;background:#07101b}
@@ -42,22 +42,24 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #actions{display:grid;grid-template-columns:repeat(2,auto);gap:8px;pointer-events:auto}#actions button{min-width:70px}
 @media(min-width:800px){#stick{width:140px;height:140px}#dot{left:47px;top:47px}#actions button{font-size:14px;padding:17px 23px}}
 </style></head><body>
-<div id="starkSplash"><div class="vm1rMark">
-<svg id="starkLogo" viewBox="0 0 1000 300" role="img" aria-label="VM1R Industries original futuristic logo">
+<div id="starkSplash"><div class="amirMark">
+<svg id="starkLogo" viewBox="0 0 1000 300" role="img" aria-label="AMIR Industries chrome emblem">
 <defs>
- <linearGradient id="vmChrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".24" stop-color="#9cecff"/><stop offset=".52" stop-color="#f4f8ff"/><stop offset=".76" stop-color="#7d8fff"/><stop offset="1" stop-color="#e9faff"/></linearGradient>
- <linearGradient id="vmAccent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00e5ff"/><stop offset=".52" stop-color="#6677ff"/><stop offset="1" stop-color="#ff3f83"/></linearGradient>
- <filter id="vmGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="amirSteel" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="#aeb9c5"/><stop offset=".53" stop-color="#f7fbff"/><stop offset=".78" stop-color="#8996a5"/><stop offset="1" stop-color="#edf3fa"/></linearGradient>
+ <filter id="amirGlow" x="-30%" y="-35%" width="160%" height="170%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<g transform="translate(0 5)">
- <path d="M90 65H910" fill="none" stroke="url(#vmAccent)" stroke-width="4" opacity=".9" filter="url(#vmGlow)"/>
- <path d="M110 75L150 35H850L890 75" fill="none" stroke="#b9f5ff" stroke-width="2" opacity=".55"/>
- <text x="500" y="190" text-anchor="middle" fill="url(#vmChrome)" stroke="#dffaff" stroke-width="1.2" paint-order="stroke" font-family="Arial Black,Impact,sans-serif" font-size="150" font-weight="900" letter-spacing="10">VM1R</text>
- <path d="M150 216H850L805 239H195Z" fill="url(#vmAccent)" filter="url(#vmGlow)"/>
- <text x="500" y="280" text-anchor="middle" fill="#eaf8ff" font-family="Arial, sans-serif" font-size="37" font-weight="700" letter-spacing="20">INDUSTRIES</text>
- <circle cx="110" cy="216" r="6" fill="#00e5ff"/><circle cx="890" cy="216" r="6" fill="#ff3f83"/>
-</g></svg>
-<div class="starkName">VM1R INDUSTRIES</div></div></div>
+<g fill="none" stroke="url(#amirSteel)" stroke-linecap="square" stroke-linejoin="miter">
+ <!-- The Avengers-inspired A is the A in AMIR: one emblem, no duplicate letter. -->
+ <path d="M78 225 A112 112 0 1 1 280 91" stroke-width="9" opacity=".9"/>
+ <path d="M95 236 A112 112 0 0 0 282 235" stroke-width="9" opacity=".9"/>
+ <path d="M105 242 L190 45 L275 242 M145 158 H235" stroke-width="25" filter="url(#amirGlow)"/>
+ <!-- The ring's open end becomes the top streak, finishing in an R-like downstroke. -->
+ <path d="M260 77 H925 L866 132" stroke-width="12" filter="url(#amirGlow)"/>
+</g>
+<text x="330" y="218" fill="url(#amirSteel)" stroke="#dce5ee" stroke-width="1" paint-order="stroke" font-family="Arial Black,Impact,sans-serif" font-size="174" font-weight="900" letter-spacing="3">MIR</text>
+<path d="M325 245 H875 L850 258 H340Z" fill="url(#amirSteel)" opacity=".88"/>
+<text x="605" y="292" text-anchor="middle" fill="#dce5ee" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="17">INDUSTRIES</text>
+</svg></div></div>
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
 <div class="menuShot active" id="shotA"></div><div class="menuShot" id="shotB"></div>
@@ -70,7 +72,7 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 <button class="menuBtn" id="suitsMode">SUITS</button>
 </div></div></div>
 <div id="menuPanel"><div class="inner" id="panelContent"></div></div>
-<div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div>
+<div id="controls"><div id="stick"><div id="dot"></div></div><div id="actions"><button id="jump">JUMP</button><button id="web">WEB PULL</button></div></div><button id="fullscreenBtn" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=> {
@@ -117,6 +119,19 @@ function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.i
 function jump(){if(grounded){jumpV=9;grounded=false}}
 document.getElementById('web').addEventListener('click',fireWeb);document.getElementById('jump').addEventListener('click',jump);
 const splash=document.getElementById('starkSplash');
+const fullscreenBtn=document.getElementById('fullscreenBtn');
+fullscreenBtn.addEventListener('click',async()=>{
+ try{
+  if(document.fullscreenElement){await document.exitFullscreen();}
+  else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen({navigationUI:'hide'});}
+  else {status.textContent='USE BROWSER MENU · ADD TO HOME SCREEN FOR IMMERSIVE VIEW';}
+ }catch(err){status.textContent='FULLSCREEN NOT AVAILABLE IN THIS BROWSER';}
+});
+document.addEventListener('fullscreenchange',()=>{
+ fullscreenBtn.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen');
+ fullscreenBtn.title=document.fullscreenElement?'Exit fullscreen':'Fullscreen';
+});
+
 let immersiveRequested=false;
 function enterImmersive(){
  if(immersiveRequested)return;
