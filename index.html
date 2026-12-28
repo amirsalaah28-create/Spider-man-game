@@ -52,6 +52,14 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #starkSplash .amirBottomLine{position:absolute;z-index:3;left:45%;top:75%;width:48%;height:1.8%;background:linear-gradient(90deg,#aab8c5,#fff,#8d9cab);clip-path:polygon(0 0,100% 0,96% 100%,2% 100%);filter:drop-shadow(0 0 5px #dcecff)}
 @media(max-width:600px){#starkSplash .amirMark{width:100vw;aspect-ratio:3.1 / 1}#starkSplash .amirMIR{font-size:clamp(68px,17vw,150px);left:43%;width:54%;top:25%}#starkSplash .amirMark:after{left:41.5%;top:20%;width:58.5%;height:66%}}
 
+
+/* Match the fullscreen touch target exactly to Settings and keep the pair together. */
+#settingsBtn,#fullscreenBtn{width:46px!important;height:46px!important;min-width:46px;min-height:46px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center}
+#settingsBtn{right:16px!important;top:14px!important}
+#fullscreenBtn{position:fixed!important;right:70px!important;top:14px!important;bottom:auto!important;z-index:10000!important;padding:0!important;font-size:22px!important}
+#fullscreenBtn svg{width:23px;height:23px}
+@media(max-height:520px){#fullscreenBtn{right:70px!important;top:10px!important;bottom:auto!important}#settingsBtn{top:10px!important}}
+
 </style></head><body>
 <div id="starkSplash"><div class="amirMark">
 <img id="starkLogo" alt="AMIR INDUSTRIES original metallic logo"><span class="amirMIR">MIR</span><span class="amirTopLine"></span><span class="amirBottomLine"></span></div></div>
