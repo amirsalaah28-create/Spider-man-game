@@ -216,6 +216,11 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 #starkSplash{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:#000;opacity:1;transition:opacity .8s ease;touch-action:manipulation}
 #starkLogo{display:block;width:min(1120px,96vw);height:auto;max-height:78vh;object-fit:contain;filter:none}
 @media(max-width:600px){#starkLogo{width:98vw;max-height:70vh}}
+
+/* Final mobile + desktop logo fix: never crop the complete composed image. */
+#starkSplash{position:fixed!important;inset:0!important;z-index:20000!important;display:grid!important;place-items:center!important;background:#000!important;opacity:1;transition:opacity .8s ease!important}
+#starkLogo{position:relative!important;inset:auto!important;display:block!important;width:min(1120px,96vw)!important;height:auto!important;max-height:78vh!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;mix-blend-mode:normal!important;filter:none!important}
+@media(max-width:600px){#starkLogo{width:98vw!important;max-height:70vh!important;clip-path:none!important}}
 </style></head><body>
 <div id="starkSplash"><img id="starkLogo" alt="AMIR Industries metallic logo"></div>
 
@@ -402,7 +407,3 @@ animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
 </script></body></html>
-/* Final logo display override: show the complete composited artwork, centered. */
-#starkSplash{display:grid!important;place-items:center!important}
-#starkLogo{position:relative!important;inset:auto!important;display:block!important;width:min(1120px,96vw)!important;height:auto!important;max-height:78vh!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;mix-blend-mode:normal!important;filter:none!important}
-@media(max-width:600px){#starkLogo{width:98vw!important;max-height:70vh!important}}
