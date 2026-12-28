@@ -319,11 +319,29 @@ function surfaceMaps(kind,repeatX=4,repeatY=4){
  return {map:color,roughnessMap:rough,bumpMap:color,bumpScale:kind==='asphalt'?.055:kind==='brick'?.09:.035};
 }
 const concretePBR=surfaceMaps('concrete',3,3),brickPBR=surfaceMaps('brick',2,3),asphaltPBR=surfaceMaps('asphalt',9,40);
+// Photographic, tileable CC0 PBR maps from Poly Haven. Keep procedural maps as instant fallbacks;
+// the real albedo, OpenGL normal and roughness maps replace them asynchronously after the scene opens.
+const photoTextureLoader=new THREE.TextureLoader();
+photoTextureLoader.setCrossOrigin('anonymous');
+function loadPhotoPBR(asset,resolution,targets,bumpScale=.12){
+ const base='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+resolution+'/';
+ const loadMap=(suffix)=>new Promise((resolve,reject)=>photoTextureLoader.load(base+asset+'_'+suffix+'_'+resolution+'.jpg',resolve,undefined,reject));
+ Promise.all([loadMap('diff'),loadMap('nor_gl'),loadMap('rough')]).then(([albedo,normal,rough])=>{
+  for(const target of targets){
+   const prep=(source,isColor=false)=>{const t=source.clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(target.repeatX,target.repeatY);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());if(isColor)t.colorSpace=THREE.SRGBColorSpace;return t;};
+   target.material.map=prep(albedo,true);
+   target.material.normalMap=prep(normal);
+   target.material.roughnessMap=prep(rough);
+   target.material.bumpMap=null;
+   target.material.normalScale.set(.8,.8);
+   target.material.needsUpdate=true;
+  }
+ }).catch(err=>console.warn('Photographic PBR texture unavailable; keeping lightweight fallback:',asset,err));
+}
 
 // Procedural environment map for broad PBR-style reflections.
 const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d'),grad=ex.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#77a9cf');grad.addColorStop(.48,'#e2e8e5');grad.addColorStop(.6,'#87989c');grad.addColorStop(1,'#263947');ex.fillStyle=grad;ex.fillRect(0,0,512,256);for(const x of [70,190,330,455]){const g=ex.createRadialGradient(x,70,2,x,70,70);g.addColorStop(0,'rgba(255,245,215,.95)');g.addColorStop(1,'rgba(255,245,215,0)');ex.fillStyle=g;ex.fillRect(x-75,0,150,150)}const env=new THREE.CanvasTexture(ec);env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.SRGBColorSpace;scene.environment=env;scene.environmentIntensity=.85;
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),mat(0x354650,.94,0,{...concretePBR}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-const roadMat=mat(0x252c33,.96,0,{...asphaltPBR}),sideMat=mat(0x858b8b,.9,0,{...concretePBR}),curbMat=mat(0xb8b9ae,.92,0,{...concretePBR}),windowMat=new THREE.MeshStandardMaterial({color:0xa8d9ee,emissive:0x47718b,emissiveIntensity:.52,roughness:.25,metalness:.22});
+const groundMat=mat(0x354650,.94,0,{...concretePBR}),roadMat=mat(0x252c33,.96,0,{...asphaltPBR}),sideMat=mat(0x858b8b,.9,0,{...concretePBR}),curbMat=mat(0xb8b9ae,.92,0,{...concretePBR}),windowMat=new THREE.MeshStandardMaterial({color:0xa8d9ee,emissive:0x47718b,emissiveIntensity:.52,roughness:.25,metalness:.22});
 const lineMat=mat(0xd8d4b8,.8),roofMat=mat(0x333d43,.85),lampMat=mat(0x202a31,.45,.55),treeMat=mat(0x315c43,.9);
 const roadGroup=new THREE.Group();scene.add(roadGroup);
 for(let n=-5;n<=5;n++){
@@ -341,7 +359,13 @@ for(let n=-8;n<=8;n++){const z=n*58;const road=new THREE.Mesh(new THREE.PlaneGeo
 let seed=2026;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 const palette=[0x465b68,0x667783,0x8a8175,0x526b78,0x777f7d,0x3f5364,0x9a9387,0x59656b];
 const dummy=new THREE.Object3D();const cityColliders=[];
-const buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78,metalness:.18,...brickPBR}),180);
+const buildingMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78,metalness:.08,...brickPBR});
+const buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),buildingMat,180);
+// Load photographic maps without blocking gameplay: asphalt/concrete at 1K for tablet performance,
+// brick masonry at 2K for visible building facades.
+loadPhotoPBR('aerial_asphalt_01','1k',[{material:roadMat,repeatX:2,repeatY:90}],.07);
+loadPhotoPBR('concrete','1k',[{material:groundMat,repeatX:9,repeatY:9},{material:sideMat,repeatX:2,repeatY:90},{material:curbMat,repeatX:1,repeatY:90}],.055);
+loadPhotoPBR('brick_wall_005','2k',[{material:buildingMat,repeatX:1.5,repeatY:2.4}],.11);
 const windows=new THREE.InstancedMesh(new THREE.BoxGeometry(1.35,1.65,.12),windowMat,14000);
 const roofs=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),roofMat,260);
 const trim=new THREE.InstancedMesh(new THREE.BoxGeometry(.32,1,.22),new THREE.MeshStandardMaterial({color:0xb2b7b4,roughness:.55,metalness:.28}),2200);
