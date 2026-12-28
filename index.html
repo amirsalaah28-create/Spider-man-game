@@ -21,7 +21,7 @@
 #start:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,8,16,.94) 0%,rgba(3,10,20,.76) 31%,rgba(3,10,20,.2) 72%,rgba(3,10,20,.28) 100%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 48%,rgba(0,0,0,.18));pointer-events:none}
 #mainMenu{position:absolute;z-index:1;left:clamp(22px,6vw,92px);top:50%;transform:translateY(-50%);width:min(340px,82vw);padding:16px 10px;text-align:left;background:transparent;border:0;box-shadow:none;clip-path:none}
 #mainMenu h1{font-size:clamp(27px,5vw,43px);letter-spacing:.1em;margin:5px 0 4px;text-shadow:0 0 18px #42b8ff99}
-#mainMenu .sub{color:#c0d9ee;letter-spacing:.25em;font-size:10px;margin-bottom:23px}
+#mainMenu .sub{color:#c0d9ee;letter-spacing:.25em;font-size:10px;margin-bottom:23px}\n#mainMenu h1{animation:menuTitleIn .8s both}\n@keyframes menuTitleIn{from{opacity:0;transform:translateX(-24px);filter:blur(5px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}\n.menuBtn{display:flex;align-items:center;gap:15px;min-height:58px;transition:transform .22s,filter .22s,background .22s,border-color .22s}\n.menuBtn:hover,.menuBtn:focus-visible{transform:translateX(9px);filter:brightness(1.35);border-left-color:#ff5268;background:linear-gradient(90deg,rgba(190,25,51,.98),rgba(105,18,38,.88) 70%,rgba(7,25,42,.55));outline:none}\n.menuBtn .menuNo{font-size:10px;letter-spacing:.08em;color:#ffb8c4;opacity:.9}\n.menuBtn .menuLabel{font-size:14px}\n#modeHint{min-height:48px;margin-top:15px;padding:10px 13px;border-left:2px solid #e73b55;background:#06101bbd;color:#d7e8f5;font-size:11px;line-height:1.55;letter-spacing:.04em;opacity:0;transform:translateY(6px);transition:.2s;backdrop-filter:blur(7px)}\n#modeHint.visible{opacity:1;transform:translateY(0)}
 #menuButtons{display:grid;gap:10px;width:100%;margin:0}
 .menuBtn{position:relative;overflow:hidden;text-align:left;padding:15px 18px 15px 26px;border:0;border-left:4px solid #d9efff;border-radius:0;background:linear-gradient(90deg,rgba(160,20,43,.94),rgba(90,16,34,.8) 70%,rgba(7,25,42,.35));font-size:14px;letter-spacing:.14em;box-shadow:0 5px 18px #0006;backdrop-filter:blur(5px)}
 .menuBtn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff1c 50%,transparent 65%);transform:translateX(-120%);transition:transform .5s}
@@ -111,19 +111,32 @@ function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.i
 function jump(){if(grounded){jumpV=9;grounded=false}}
 document.getElementById('web').addEventListener('click',fireWeb);document.getElementById('jump').addEventListener('click',jump);
 const splash=document.getElementById('starkSplash');
-// Self-contained illustrated game-style backdrops: no remote image host required.
-const svgScene=(kind)=>{const common='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081426"/><stop offset=".58" stop-color="#263b56"/><stop offset="1" stop-color="#d05a50"/></linearGradient><linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffcb8c" stop-opacity=".85"/><stop offset="1" stop-color="#ff795c" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sky)"/><circle cx="1220" cy="210" r="145" fill="url(#glow)"/>';let scene='';
-if(kind===0){scene='<g fill="#101c2b"><path d="M0 500h150v-210h100v130h90V260h120v240h90V330h100v170h100V220h120v280h90V310h110v190h130V270h100v230h110v400H0Z"/><path d="M720 520l110-260 110 260Z" fill="#24374c"/></g><g stroke="#e6b58b" stroke-width="7" opacity=".5"><path d="M80 550h145m-145 45h145M390 540h110m-110 50h110M1050 540h120m-120 50h120"/></g><g transform="translate(780 240) rotate(-22)"><path d="M-18 5L-70 80 -32 100 5 42 60 95 92 72 35 0Z" fill="#b51f35"/><circle cy="-28" r="28" fill="#b51f35"/><path d="M-4 -35l-18 10 18 7 18-7Z" fill="#eaf4ff"/><path d="M-12 20L-100 -160" stroke="#fff" stroke-width="3" fill="none"/></g><path d="M0 800Q400 690 800 800T1600 770" fill="none" stroke="#e9a18a" stroke-width="4" opacity=".5"/>'}
-else if(kind===1){scene='<g fill="#14243a"><rect x="130" y="130" width="950" height="560" rx="18"/><rect x="1080" y="180" width="400" height="510" rx="12"/></g><g stroke="#8bb4d1" stroke-width="12" fill="#233b55"><rect x="190" y="190" width="400" height="250"/><rect x="630" y="190" width="390" height="250"/></g><path d="M190 440h830" stroke="#9fc4df" stroke-width="10"/><g fill="#b6c9d9"><rect x="240" y="490" width="320" height="22" rx="8"/><rect x="650" y="490" width="300" height="22" rx="8"/></g><g transform="translate(1220 570)"><circle cx="0" cy="-155" r="54" fill="#c38c6b"/><path d="M-52-110Q0-150 55-110L90 100H-90Z" fill="#1d3555"/><path d="M-38-166l30 10 30-10" stroke="#18283d" stroke-width="12" fill="none"/></g><g fill="#f2c36d"><circle cx="1180" cy="170" r="7"/><circle cx="1240" cy="170" r="7"/><circle cx="1300" cy="170" r="7"/></g>'}
-else{scene='<g fill="#13253a"><path d="M0 530h160v-270h130v270h100V180h150v350h110V290h150v240h100V210h150v320h100V320h150v210h200v370H0Z"/></g><path d="M0 720L1600 610" stroke="#e4a6a0" stroke-width="8" opacity=".4"/><g transform="translate(880 370) rotate(18)"><circle cy="-55" r="35" fill="#b91e35"/><path d="M-35-25L-75 90 -25 115 15 25 85 95 120 60 40-30Z" fill="#b91e35"/><path d="M-5-60l-24 12 24 9 24-9Z" fill="#eaf4ff"/><path d="M-12-20L-190-260" stroke="#fff" stroke-width="4" fill="none"/></g><path d="M690 0Q770 180 850 300" stroke="#eaf4ff" stroke-width="3" fill="none" opacity=".7"/>'}
-return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">'+common+scene+'</svg>')};
-const menuShots=[svgScene(0),svgScene(1),svgScene(2)];
+// Real in-game screenshots used as cinematic menu backgrounds.
+const menuShots=[
+'https://images.cgames.de/images/gsgp/226/spider-man_6042386.jpg',
+'https://image.jeuxvideo.com/medias-crop-1200-675/153753/1537534178-20-card.jpg',
+'https://cdn.mos.cms.futurecdn.net/q2XPzw4SRNuc93t4LeA9YU.jpg'
+];
 const shotA=document.getElementById('shotA'),shotB=document.getElementById('shotB');let shotIndex=0,showA=true;
 shotA.style.backgroundImage='url("'+menuShots[0]+'")';shotB.style.backgroundImage='url("'+menuShots[1]+'")';
 function rotateMenuShot(){shotIndex=(shotIndex+1)%menuShots.length;const incoming=showA?shotB:shotA;incoming.style.backgroundImage='url("'+menuShots[shotIndex]+'")';incoming.classList.add('active');(showA?shotA:shotB).classList.remove('active');showA=!showA;}
 setInterval(rotateMenuShot,6500);
-setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},950)},10000);
+setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},950)},4000);
 const panel=document.getElementById('menuPanel'),panelContent=document.getElementById('panelContent');
+const modeHint=document.getElementById('modeHint');
+const modeButtons=[...document.querySelectorAll('.menuBtn')];
+function showModeHint(btn){modeHint.textContent=btn.dataset.title+' — '+btn.dataset.desc;modeHint.classList.add('visible');}
+modeButtons.forEach(btn=>{
+ btn.addEventListener('mouseenter',()=>showModeHint(btn));
+ btn.addEventListener('focus',()=>showModeHint(btn));
+ btn.addEventListener('mouseleave',()=>{if(!modeButtons.includes(document.activeElement))modeHint.classList.remove('visible')});
+ let holdTimer=null,longHeld=false;
+ btn.addEventListener('pointerdown',()=>{longHeld=false;holdTimer=setTimeout(()=>{longHeld=true;showModeHint(btn);if(navigator.vibrate)navigator.vibrate(25);},550);});
+ const cancelHold=()=>{if(holdTimer)clearTimeout(holdTimer);holdTimer=null;};
+ btn.addEventListener('pointerup',cancelHold);btn.addEventListener('pointercancel',cancelHold);btn.addEventListener('pointerleave',cancelHold);
+ btn.addEventListener('click',e=>{if(longHeld){e.preventDefault();e.stopImmediatePropagation();longHeld=false;}},true);
+});
+
 function openPanel(title,body,buttons){panelContent.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+buttons+'<p><button id="panelBack">BACK</button></p>';panel.style.display='grid';document.getElementById('panelBack').onclick=()=>panel.style.display='none';}
 document.getElementById('freeSwing').onclick=()=>{started=true;overlay.style.display='none';status.textContent='FREE SWINGING · CITY READY';};
 document.getElementById('storyMode').onclick=()=>openPanel('STORY MODE','Story mode is being built. Your choices will shape the story and its ending.','<button id="storyStart">START STORY</button>');
