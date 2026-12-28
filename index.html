@@ -211,7 +211,13 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 /* Original metallic image, with the duplicate A removed by shifting its own MIR artwork left. */
 #starkSplash{background:#000!important;display:grid;place-items:center}
 #starkLogo{display:block;width:min(1120px,96vw);height:auto;max-height:78vh;object-fit:contain;filter:none}
+
+/* AMIR Industries opening mark: original metallic artwork, with the duplicate A removed. */
+#starkSplash{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:#000;opacity:1;transition:opacity .8s ease;touch-action:manipulation}
+#starkLogo{display:block;width:min(1120px,96vw);height:auto;max-height:78vh;object-fit:contain;filter:none}
+@media(max-width:600px){#starkLogo{width:98vw;max-height:70vh}}
 </style></head><body>
+<div id="starkSplash"><img id="starkLogo" alt="AMIR Industries metallic logo"></div>
 
 <div id="hud"><b>SPIDER-MAN · FIRST LIGHT</b><span id="status">LOADING 3D CITY…</span></div><div id="cross"></div>
 <div id="start"><div id="menuBackdrop">
@@ -230,6 +236,29 @@ button{border:1px solid #bdeaff66;border-radius:8px;background:#b91f37;color:whi
 <script>
 (()=> {
 const status=document.getElementById('status'),overlay=document.getElementById('start');
+const logoImage=document.getElementById('starkLogo');
+const logoParts=['./assets/amir-logo-1.txt','./assets/amir-logo-2.txt','./assets/amir-logo-3.txt','./assets/amir-logo-4a.txt','./assets/amir-logo-4b.txt','./assets/amir-logo-5.txt'];
+Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)throw new Error('logo part missing');return response.text();})))
+.then(parts=>{
+ const source='data:image/webp;base64,'+parts.map(part=>part.trim()).join('');
+ const original=new Image();
+ original.onload=()=>{
+  const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=320;
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,1000,320);
+  ctx.drawImage(original,0,0,1000,320);
+  // Remove the second, uncircled A and shift the original MIR artwork directly beside the circled A.
+  ctx.fillStyle='#000';ctx.fillRect(330,0,670,320);
+  ctx.drawImage(original,470,0,530,230,330,0,530,230);
+  // Retain the original metallic top rule and INDUSTRIES baseline from the source artwork.
+  ctx.drawImage(original,330,55,670,45,330,55,670,45);
+  ctx.drawImage(original,330,230,670,90,330,230,670,90);
+  logoImage.src=canvas.toDataURL('image/png');
+ };
+ original.onerror=()=>{document.getElementById('status').textContent='LOGO IMAGE FAILED TO LOAD';};
+ original.src=source;
+})
+.catch(()=>{document.getElementById('status').textContent='LOGO IMAGE FAILED TO LOAD';});
+
 if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
 const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc5dc);scene.fog=new THREE.FogExp2(0x9fc5dc,.00165);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1200);
@@ -304,7 +333,8 @@ const shotA=document.getElementById('shotA'),shotB=document.getElementById('shot
 shotA.style.backgroundImage='url("'+menuShots[0]+'")';shotB.style.backgroundImage='url("'+menuShots[1]+'")';
 function rotateMenuShot(){shotIndex=(shotIndex+1)%menuShots.length;const incoming=showA?shotB:shotA;incoming.style.backgroundImage='url("'+menuShots[shotIndex]+'")';incoming.classList.add('active');(showA?shotA:shotB).classList.remove('active');showA=!showA;}
 setInterval(rotateMenuShot,6500);
-setTimeout(()=>{overlay.style.display='grid';status.textContent='SELECT A MODE';},500);
+const splash=document.getElementById('starkSplash');
+setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>{splash.remove();overlay.style.display='grid';status.textContent='SELECT A MODE';},850)},3200);
 const panel=document.getElementById('menuPanel'),panelContent=document.getElementById('panelContent');
 const modeHint=document.getElementById('modeHint');
 const modeButtons=[...document.querySelectorAll('.menuBtn')];
