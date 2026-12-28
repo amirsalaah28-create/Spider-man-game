@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Spider-Man First Light — 3D Test</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#02060b"><title>Spider-Man First Light — 3D Test</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8db5d0;color:white;font-family:Arial}canvas{display:block;touch-action:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100dvh;overflow:hidden;background:#02060b;color:white;font-family:Arial}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}canvas{display:block;touch-action:none}
 #hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 2px 5px #000;font-size:12px;z-index:2}
 #status{color:#bdeaff;text-align:right}#cross{position:fixed;left:50%;top:45%;width:20px;height:20px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
 #cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #111}#cross:before{width:2px;height:20px;left:9px}#cross:after{height:2px;width:20px;top:9px}
-#start{position:fixed;inset:0;display:none;place-items:center;background:linear-gradient(115deg,#06101bfa,#10283deF 58%,#050b13fa);z-index:5;overflow:hidden}
-#starkSplash{position:fixed;inset:0;background:#000;display:grid;place-items:center;z-index:20;opacity:1;transition:opacity 1s ease}
+#start{position:fixed;inset:0;min-height:100dvh;display:none;place-items:center;background:#02060b;z-index:5;overflow:hidden}
+#starkSplash{position:fixed;inset:0;min-height:100dvh;background:#000;display:grid;place-items:center;z-index:20;opacity:1;transition:opacity 1s ease;touch-action:manipulation}
 #starkLogo{width:min(620px,86vw);height:auto;filter:drop-shadow(0 3px 12px #aab8c8aa)}
 #starkSplash .starkMark{width:100%;display:grid;place-items:center}
 #starkSplash .starkName{display:none}
@@ -111,6 +111,15 @@ function fireWeb(){raycaster.setFromCamera(center,camera);const hits=raycaster.i
 function jump(){if(grounded){jumpV=9;grounded=false}}
 document.getElementById('web').addEventListener('click',fireWeb);document.getElementById('jump').addEventListener('click',jump);
 const splash=document.getElementById('starkSplash');
+let immersiveRequested=false;
+function enterImmersive(){
+ if(immersiveRequested)return;
+ immersiveRequested=true;
+ const root=document.documentElement;
+ if(root.requestFullscreen){root.requestFullscreen({navigationUI:'hide'}).catch(()=>{immersiveRequested=false;});}
+}
+document.addEventListener('pointerdown',enterImmersive,{once:true,passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='F11')enterImmersive();});
 // Real in-game screenshots used as cinematic menu backgrounds.
 const menuShots=[
 'https://images.cgames.de/images/gsgp/226/spider-man_6042386.jpg',
