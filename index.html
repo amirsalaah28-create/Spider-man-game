@@ -300,7 +300,18 @@ const logoImage=document.getElementById('starkLogo');
 const splash=document.getElementById('starkSplash');
 const revealStart=()=>{if(!splash.isConnected)return;splash.style.opacity='0';setTimeout(()=>{if(splash.isConnected)splash.remove();overlay.style.display='grid';status.textContent=window.THREE?'SELECT A MODE':'3D ENGINE NOT LOADED — CHECK INTERNET';},450)};
 const splashFailsafe=setTimeout(revealStart,12000);
-if(!window.THREE){status.textContent='3D ENGINE NOT LOADED — CHECK INTERNET';document.getElementById('freeSwing').disabled=true;return}
+if(!window.THREE){
+ status.textContent='3D ENGINE NOT LOADED — GAMEPLAY UNAVAILABLE';
+ const panel=document.getElementById('menuPanel'),content=document.getElementById('panelContent');
+ const show=(title,body)=>{content.innerHTML='<h2>'+title+'</h2><p>'+body+'</p><button id="fallbackBack">BACK</button>';panel.style.display='grid';document.getElementById('fallbackBack').onclick=()=>panel.style.display='none';};
+ document.getElementById('freeSwing').onclick=()=>show('3D ENGINE NOT LOADED','The game engine could not be downloaded. The menu works, but 3D gameplay needs the engine file.');
+ document.getElementById('storyMode').onclick=()=>show('STORY MODE','Story mode is not playable yet.');
+ document.getElementById('battleMode').onclick=()=>show('BATTLE MODE','Battle mode is not playable yet.');
+ document.getElementById('suitsMode').onclick=()=>show('SUITS','Suit selection preview.');
+ document.getElementById('settingsBtn').onclick=()=>show('SETTINGS','The 3D engine did not load, so graphics settings are unavailable.');
+ document.getElementById('fullscreenBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(e){status.textContent='FULLSCREEN NOT AVAILABLE IN THIS BROWSER';}};
+ return;
+}
 // AMIR INDUSTRIES: original silver cinematic insignia with an extended apex beam.
 {
  const c=document.createElement('canvas');c.width=1200;c.height=420;
