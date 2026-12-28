@@ -254,7 +254,7 @@ Promise.all(logoParts.map(path=>fetch(path).then(response=>{if(!response.ok)thro
   const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=320;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,1000,320);
   // Keep the original metallic top rule, but scale the Avengers-style A emblem down so it clears INDUSTRIES.
-  ctx.drawImage(original,0,76,1000,34,0,76,1000,34);
+  // Do not reuse a full-width source strip here: it contains fragments of the old duplicate lettering.
   // Composite the emblem from the same source, feathering its join so it blends into MIR instead of looking pasted on.
   const emblem=document.createElement('canvas');emblem.width=330;emblem.height=320;
   const ectx=emblem.getContext('2d');ectx.drawImage(original,0,0,330,320,0,0,330,320);
