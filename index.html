@@ -250,8 +250,13 @@ button,#hud,#mainMenu,#menuPanel,#controls,#gameTopButtons{ -webkit-user-select:
 button{ -webkit-tap-highlight-color:transparent; }
 #languageSetting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#dcebf6;font-size:12px}
 #languageSetting select{max-width:58%;padding:9px 12px;border-radius:8px;background:#071827;color:#fff;border:1px solid #79b7df88;font-weight:700}
+
+/* Use the uploaded original AMIR INDUSTRIES artwork for the intro. */
+#starkLogo{display:block!important;position:relative!important;inset:auto!important;width:min(1120px,96vw)!important;height:auto!important;max-height:78vh!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;mix-blend-mode:normal!important;filter:none!important}
+#originalStarkLogo{display:none!important}
+@media(max-width:600px){#starkLogo{width:98vw!important;max-height:70vh!important}}
 </style></head><body>
-<div id="starkSplash"><img id="starkLogo" alt="" aria-hidden="true"><svg id="originalStarkLogo" viewBox="0 0 520 230" role="img" aria-label="Amir Industries logo">
+<div id="starkSplash"><img id="starkLogo" src="./amir-industries.webp" alt="AMIR INDUSTRIES" fetchpriority="high"><svg id="originalStarkLogo" viewBox="0 0 520 230" role="img" aria-label="Amir Industries logo">
 <g fill="none" stroke="#f4f8ff" stroke-width="5">
 <circle cx="260" cy="83" r="62"/><circle cx="260" cy="83" r="48" stroke-width="2.5"/>
 <path d="M260 20V146M197 83H323M215 38L305 128M305 38L215 128" stroke-width="2.5"/>
